@@ -91,7 +91,7 @@
 /* Hero headline (Serif/Display 108). */
 @utility text-display {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.35rem + 6vw, 6.75rem);
+  font-size: clamp(2.5rem, 1.1rem + 6vw, 6.75rem);
   line-height: 0.94;
   letter-spacing: -0.014em;
   font-weight: 400;

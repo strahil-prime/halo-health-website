@@ -87,10 +87,11 @@ export function PageHero({
         className="pointer-events-none relative z-10 container-page pt-32 pb-12 md:pb-16"
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
-        {/* Everything sits in the left two thirds; the slideshow controls
-            keep the bottom-right corner to themselves (top right below lg),
-            so nothing can overlap at any width. */}
-        <div className="lg:max-w-[66%]">
+        {/* The headline may use the full width (so lines break naturally);
+            the text and buttons below it stay in the left part, and the
+            slideshow controls keep the bottom-right corner to themselves
+            (top right below lg), so nothing can overlap at any width. */}
+        <div>
           {crumbs ? (
             <Breadcrumbs
               items={crumbs}
@@ -113,6 +114,7 @@ export function PageHero({
             <RevealLines lines={title} italic={[1]} immediate delay={0.25} />
           </h1>
           <motion.div
+            className="lg:max-w-[60%]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6, ease }}
