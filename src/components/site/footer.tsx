@@ -1,91 +1,89 @@
+'use client';
+
+import { useLenis } from 'lenis/react';
+import Link from 'next/link';
+import { ArrowUp } from '@/components/brand/icons';
 import { Logo } from '@/components/brand/logo';
+import { Pill } from '@/components/brand/pill';
+import { LanguageMenu } from '@/components/site/language';
+import { useLocale } from '@/components/site/locale-provider';
 import { Reveal } from '@/components/motion/reveal';
-import { FooterWordmark } from '@/components/site/footer-wordmark';
-import { LanguageSwitch } from '@/components/site/notice-bar';
-import { cta, footer, notice } from '@/content/home';
-import { contactLink, platformLink } from '@/lib/env';
+import { localize } from '@/lib/i18n';
 
+/** Site footer (Figma "12 Footer" 140:799). */
 export function Footer() {
+  const { lang, copy } = useLocale();
+  const lenis = useLenis();
+  const f = copy.footer;
+
+  function toTop() {
+    if (lenis) lenis.scrollTo(0, { duration: 1.6 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   return (
-    <footer className="inset-x pt-3 pb-(--inset-gutter)">
-      <div className="theme-ink overflow-hidden rounded-3xl band-x pt-12 lg:pt-14">
-        <div className="mx-auto flex max-w-[85rem] flex-col gap-12 lg:gap-14">
-          <Reveal className="flex flex-wrap justify-between gap-x-10 gap-y-12">
-            <div className="flex flex-[1_1_20rem] flex-col items-start gap-5">
-              <a href="#top" aria-label="Halo Health, back to top">
-                <Logo className="h-[6.5rem]" />
-              </a>
-              <p className="max-w-[18.75rem] text-sm leading-[1.6] text-muted-foreground">
-                {footer.tagline}
-              </p>
-            </div>
+    <footer className="theme-navy relative overflow-hidden pt-20 pb-10 md:pt-[5.5rem]">
+      <div className="container-page flex flex-col items-center text-center">
+        <Link
+          href={localize(lang, '/')}
+          aria-label={copy.menu.home}
+          className="group"
+        >
+          <Logo animated className="h-7 md:h-[30px]" />
+        </Link>
 
-            {footer.columns.map((column) => (
-              <nav
-                key={column.title}
-                aria-label={column.title}
-                className="min-w-[9.375rem]"
-              >
-                <h2 className="text-eyebrow text-muted-foreground">
-                  {column.title}
-                </h2>
-                <ul className="mt-3 flex flex-col text-sm lg:mt-5 lg:gap-3">
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="flex min-h-11 items-center link-underline max-lg:bg-none lg:inline lg:min-h-0 lg:py-1"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-
-            <nav aria-label="Get started" className="min-w-[11.875rem]">
-              <h2 className="text-eyebrow text-muted-foreground">
-                Get started
+        <Reveal className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-4 md:gap-24">
+          {f.columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="text-caption text-mist md:text-label">
+                {column.title}
               </h2>
-              <ul className="mt-3 flex flex-col text-sm lg:mt-5 lg:gap-3">
-                <li>
-                  <a
-                    href={platformLink('/')}
-                    className="flex min-h-11 items-center link-underline max-lg:bg-none lg:inline lg:min-h-0 lg:py-1"
-                  >
-                    {cta.primary}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={platformLink('/')}
-                    className="flex min-h-11 items-center link-underline max-lg:bg-none lg:inline lg:min-h-0 lg:py-1"
-                  >
-                    {cta.signIn}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={contactLink('Talk to the Halo Health team')}
-                    className="flex min-h-11 items-center link-underline max-lg:bg-none lg:inline lg:min-h-0 lg:py-1"
-                  >
-                    {cta.team}
-                  </a>
-                </li>
+              <ul className="mt-4 space-y-1.5 md:mt-6">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={localize(lang, link.href)}
+                      className="inline-block link-underline py-0.5 text-[15px] leading-[1.2] tracking-[-0.01em] text-cream md:text-2xl md:tracking-[-0.04em]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
-          </Reveal>
+          ))}
+        </Reveal>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t pt-5 text-xs text-muted-foreground">
-            <p>
-              © {new Date().getFullYear()} {footer.rights}
-            </p>
-            <p>{notice.short}</p>
-            <LanguageSwitch className="text-foreground" />
-          </div>
+        <Reveal
+          delay={0.1}
+          className="mt-14 flex w-full max-w-[35.5rem] flex-col items-center gap-4 rounded-2xl bg-cream/6 p-5 text-center md:flex-row md:justify-between md:py-3.5 md:pr-3.5 md:pl-6 md:text-left"
+        >
+          <p className="text-label text-cream/90">
+            {f.tagline[0]}
+            <br className="hidden md:block" /> {f.tagline[1]}
+          </p>
+          <Pill href="platform:assessment" variant="cream" size="md">
+            {copy.cta.assessment}
+          </Pill>
+        </Reveal>
+
+        <div className="mt-14 flex flex-col items-center gap-3 text-caption text-mist">
+          <LanguageMenu tone="dark" />
+          <p className="text-label">{f.contact}</p>
+          <p className="max-w-md">{f.emergency}</p>
+          <p>{f.rights}</p>
         </div>
-        <FooterWordmark>{footer.wordmark}</FooterWordmark>
+
+        <button
+          type="button"
+          onClick={toTop}
+          className="group mt-10 flex items-center gap-2 text-caption text-mist transition-colors hover:text-cream"
+        >
+          <span className="grid size-9 place-items-center rounded-full border border-navy-line transition-transform duration-500 ease-brand group-hover:-translate-y-1">
+            <ArrowUp />
+          </span>
+          {f.backToTop}
+        </button>
       </div>
     </footer>
   );

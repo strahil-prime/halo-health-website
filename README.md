@@ -1,23 +1,25 @@
-# Halo Health website
+# CADIEUX website
 
-Public marketing site for Halo Health / CADIEUX.
+Public marketing site for CADIEUX: preventive health and longevity care.
 
 This repo is **marketing only**. It holds no health data, no accounts and no
-forms that collect personal information. Every call to action links into the
-platform app ([wanio/halo-health](https://github.com/wanio/halo-health)), which
-owns sign-up, the HSA questionnaire and all health data.
+forms that send or store personal information. Every call to action links into
+the platform app ([wanio/halo-health](https://github.com/wanio/halo-health)),
+which owns sign-up, the assessment and all health data.
+
+Live (soft launch, `noindex`): https://halo-health-website.vercel.app
 
 ## Stack
 
-| Concern    | Library                                                                 |
-| ---------- | ----------------------------------------------------------------------- |
-| Framework  | [Next.js 15](https://nextjs.org) (App Router) + TypeScript              |
-| Styling    | [Tailwind CSS v4](https://tailwindcss.com) (CSS-first config)           |
-| Components | [shadcn/ui](https://ui.shadcn.com) + [Magic UI](https://magicui.design) |
-| Animation  | [Motion](https://motion.dev) (Framer Motion), [GSAP](https://gsap.com)  |
-| Numbers    | [NumberFlow](https://number-flow.barvian.me)                            |
-| UI state   | [XState v5](https://stately.ai/docs/xstate)                             |
-| Tooling    | pnpm 10, Node 24, ESLint 9, Prettier 3                                  |
+| Concern   | Library                                                                |
+| --------- | ---------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router) + TypeScript             |
+| Styling   | [Tailwind CSS v4](https://tailwindcss.com) (CSS-first config)          |
+| Animation | [Motion](https://motion.dev) (Framer Motion), [GSAP](https://gsap.com) |
+| Scroll    | [Lenis](https://lenis.darkroom.engineering) smooth scroll              |
+| 3D        | [Three.js](https://threejs.org) + React Three Fiber, lazy-loaded       |
+| UI state  | [XState v5](https://stately.ai/docs/xstate)                            |
+| Tooling   | pnpm 10, Node 24, ESLint 9, Prettier 3                                 |
 
 ## Getting started
 
@@ -34,7 +36,7 @@ pnpm dev                 # http://localhost:3000
 
 | Script              | What it does                                |
 | ------------------- | ------------------------------------------- |
-| `pnpm dev`          | Dev server with Turbopack                   |
+| `pnpm dev`          | Dev server (Turbopack)                      |
 | `pnpm build`        | Production build                            |
 | `pnpm start`        | Serve the production build                  |
 | `pnpm lint`         | ESLint, zero warnings allowed               |
@@ -52,62 +54,38 @@ every push to `main` and every pull request.
 See `.env.example`. Only `NEXT_PUBLIC_*` values are used, because nothing on
 this site is secret.
 
-| Variable                    | Purpose                                        |
-| --------------------------- | ---------------------------------------------- |
-| `NEXT_PUBLIC_PLATFORM_URL`  | Base URL of the platform app that CTAs link to |
-| `NEXT_PUBLIC_SITE_URL`      | Canonical URL of this site (metadata, OG tags) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Address behind the "Talk to our team" links    |
+| Variable                    | Purpose                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_PLATFORM_URL`  | Platform app that CTAs link to (default: the clickable demo) |
+| `NEXT_PUBLIC_SITE_URL`      | Canonical URL of this site (metadata, OG tags)               |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact page address and form target (empty: placeholder)    |
 
 ## Project layout
 
 ```
 src/
-  app/                 routes (App Router), layout, globals.css
+  app/[lang]/          routes for en (unprefixed), sr and ru; layout, 404
+  proxy.ts             language routing (Next 16 "proxy", ex-middleware)
   components/
-    brand/             logo, pill buttons, headline parts
-    site/              notice bar, header, footer
-    home/              homepage sections
-    motion/            shared animation primitives (Reveal, RevealLines…)
-    ui/                shadcn/ui components (owned code, edit freely)
-    magicui/           Magic UI components (owned code, edit freely)
-  assets/home/         homepage photography (static imports)
-  content/home.ts      all homepage copy
-  machines/            XState machines
-  lib/                 utils (cn), env + platformLink() + contactLink()
-  fonts/               self-hosted fonts (OFL)
-  styles/tokens.css    design tokens
+    brand/             logo, flags, pill buttons, icons, SmartLink
+    site/              header, mobile menu, language switcher, footer, closing
+    home/              homepage sections (hero, mission helix, programmes…)
+    sections/          inner-page building blocks (PageHero, SplitFeature…)
+    motion/            animation primitives (Reveal, Slideshow, Carousel…)
+    three/             the live glass helix (lazy, still fallback)
+  assets/photos/       photography (static imports)
+  content/             all copy: site, home, programmes, organisations,
+                       journal, legal
+  lib/                 cn, env + platformLink(), i18n, metadata
+  styles/              tokens.css (Mineral Spring Blue), fonts.css
+  hooks/               useMotionBudget (full, lite or reduced motion)
 ```
 
-## Adding components
+## Before the public launch
 
-```bash
-pnpm dlx shadcn@latest add dialog                 # shadcn/ui
-pnpm dlx shadcn@latest add @magicui/marquee        # Magic UI (registry in components.json)
-```
-
-Components land in `src/components/ui` or `src/components/magicui`. Check that
-new components use the semantic tokens (`bg-primary`, not hex values).
-
-## Design system
-
-Tokens live in `src/styles/tokens.css` and are mapped into Tailwind in
-`src/app/globals.css`. They grew out of the brand style guide (black, white,
-NUDE `#E7D7C9`) into a warm editorial palette: ivory ground, noir bands, nude
-accents and photography on rounded cards. Semantic token names match the
-platform app so the two can later share one package. See `AGENTS.md` for how
-to use them.
-
-Before the public launch:
-
-- **Search engines.** `src/app/layout.tsx` sets `robots: noindex` for the soft
-  launch. Remove it when the site should be found.
-- **Photography.** The images in `src/assets/home` are generated stand-ins.
-  Replace them with licensed or commissioned photography (same file names).
-
-Two things still need brand assets:
-
-- **Display font.** The style guide specifies The Seasons, which needs a web
-  licence. Cormorant Garamond stands in. To switch, add the licensed `.woff2`
-  files to `src/fonts` and point `seasons` in `src/app/layout.tsx` at them.
-- **Logo.** `public/brand/halo-health-logo.svg` was traced from the style guide
-  PDF. Replace it with the original vector file when available.
+- **Search engines.** `src/app/[lang]/layout.tsx` sets `robots: noindex`.
+  Remove it when the site should be found.
+- **Placeholders.** Search for `[PLACEHOLDER` and `[CONTACT EMAIL]`.
+- **Translations.** Inner pages are English only (SR/RU visitors see a notice).
+- **Hero film.** Set `heroVideo` in `src/content/home.ts`.
+- **Photography** is AI-generated stand-in imagery from the Figma board.
