@@ -67,7 +67,7 @@ export function PageHero({
         {slides.length > 1 ? (
           <Slideshow
             slides={slides}
-            controlsClassName="bottom-8 right-[var(--page-gutter)] md:bottom-14"
+            controlsClassName="top-28 right-[var(--page-gutter)] lg:top-auto lg:bottom-16"
           />
         ) : (
           <Image
@@ -87,41 +87,43 @@ export function PageHero({
         className="pointer-events-none relative z-10 container-page pt-32 pb-12 md:pb-16"
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            {crumbs ? (
-              <Breadcrumbs
-                items={crumbs}
-                className="pointer-events-auto mb-8 hidden md:flex"
-              />
-            ) : null}
-            <motion.p
-              className="flex items-center gap-2 text-label"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.15, ease }}
-            >
-              <span
-                aria-hidden="true"
-                className="size-1 rounded-full bg-current"
-              />
-              {eyebrow}
-            </motion.p>
-            <h1 id="page-title" className="mt-5 text-display md:mt-7">
-              <RevealLines lines={title} italic={[1]} immediate delay={0.25} />
-            </h1>
-          </div>
+        {/* Everything sits in the left two thirds; the slideshow controls
+            keep the bottom-right corner to themselves (top right below lg),
+            so nothing can overlap at any width. */}
+        <div className="lg:max-w-[66%]">
+          {crumbs ? (
+            <Breadcrumbs
+              items={crumbs}
+              className="pointer-events-auto mb-8 hidden md:flex"
+            />
+          ) : null}
+          <motion.p
+            className="flex items-center gap-2 text-label"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.15, ease }}
+          >
+            <span
+              aria-hidden="true"
+              className="size-1 rounded-full bg-current"
+            />
+            {eyebrow}
+          </motion.p>
+          <h1 id="page-title" className="mt-5 text-display md:mt-7">
+            <RevealLines lines={title} italic={[1]} immediate delay={0.25} />
+          </h1>
           <motion.div
-            className="lg:col-span-4"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6, ease }}
           >
             {body ? (
-              <p className="max-w-[28rem] text-body-l text-cream/90">{body}</p>
+              <p className="mt-6 max-w-[34rem] text-body-l text-cream/90 md:mt-8">
+                {body}
+              </p>
             ) : null}
             {actions.length ? (
-              <div className="pointer-events-auto mt-6 flex flex-wrap gap-2.5">
+              <div className="pointer-events-auto mt-7 flex flex-wrap gap-2.5">
                 {actions.map((a, i) => (
                   <Magnetic key={a.href} strength={0.2}>
                     <Pill

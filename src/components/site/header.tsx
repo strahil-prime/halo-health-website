@@ -117,7 +117,7 @@ export function Header() {
           {/* Desktop links */}
           <nav
             aria-label="Main"
-            className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
+            className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block"
             onMouseLeave={() => setHovered(null)}
           >
             <ul className="flex items-center">
@@ -131,7 +131,7 @@ export function Header() {
                       onMouseEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
                       className={cn(
-                        'relative flex h-9 items-center px-3.5 text-label whitespace-nowrap transition-opacity duration-300 xl:px-4',
+                        'relative flex h-9 items-center px-2.5 text-label whitespace-nowrap transition-opacity duration-300 min-[1360px]:px-4',
                         activeHref && !active && 'opacity-50 hover:opacity-100',
                       )}
                     >
@@ -157,7 +157,7 @@ export function Header() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <LanguageMenu />
             <span aria-hidden="true" className="h-4 w-px bg-line" />
             <SmartLink
@@ -172,7 +172,7 @@ export function Header() {
           </div>
 
           {/* Mobile actions */}
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex items-center gap-1 xl:hidden">
             {!menuOpen ? (
               <button
                 type="button"
@@ -237,7 +237,7 @@ function MobileMenu({
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="theme-navy fixed inset-0 z-40 flex flex-col overflow-y-auto px-5 pt-24 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
+          className="theme-navy fixed inset-0 z-40 flex flex-col overflow-y-auto px-5 pt-24 pb-[max(1.5rem,env(safe-area-inset-bottom))] xl:hidden"
           initial={{ clipPath: 'circle(0% at calc(100% - 44px) 40px)' }}
           animate={{ clipPath: 'circle(150% at calc(100% - 44px) 40px)' }}
           exit={{ clipPath: 'circle(0% at calc(100% - 44px) 40px)' }}

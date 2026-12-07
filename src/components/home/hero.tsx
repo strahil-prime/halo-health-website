@@ -51,7 +51,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
           <Slideshow
             slides={homePhotos.hero}
             video={heroVideo}
-            controlsClassName="bottom-[13.5rem] right-[var(--page-gutter)]"
+            controlsClassName="top-28 right-[var(--page-gutter)] xl:top-auto xl:bottom-[13.5rem]"
           />
           <div className="pointer-events-none absolute inset-0 z-[3] scrim-hero" />
           <motion.div

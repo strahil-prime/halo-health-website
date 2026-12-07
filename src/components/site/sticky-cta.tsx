@@ -32,7 +32,7 @@ export function StickyCta() {
     <AnimatePresence>
       {shown ? (
         <motion.div
-          className="fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] xl:hidden"
           initial={{ y: '120%' }}
           animate={{ y: 0 }}
           exit={{ y: '120%' }}

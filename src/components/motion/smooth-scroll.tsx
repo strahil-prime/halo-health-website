@@ -1,8 +1,8 @@
 'use client';
 
-import { ReactLenis, type LenisRef } from 'lenis/react';
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { ReactLenis, useLenis } from 'lenis/react';
+import { useSyncExternalStore, type ReactNode } from 'react';
+import { ScrollTrigger } from '@/lib/gsap';
 
 const reduceQuery = '(prefers-reduced-motion: reduce)';
 
@@ -19,40 +19,30 @@ function useReducedMotionPreference() {
 }
 
 /**
- * Smooth scrolling (Lenis), driven by GSAP's clock so ScrollTrigger and the
- * scroll position never drift apart. Turned off for visitors who reduce
- * motion: they get the browser's native scroll.
+ * Smooth scrolling (Lenis), with ScrollTrigger kept in step. Turned off for
+ * visitors who reduce motion: they get the browser's native scroll.
  *
  * To pause it (for example behind a modal), call `useLenis()` from
  * `lenis/react` and use `lenis.stop()` / `lenis.start()`.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduce = useReducedMotionPreference();
-  const lenisRef = useRef<LenisRef>(null);
-
-  useEffect(() => {
-    if (reduce) return;
-    const lenis = lenisRef.current?.lenis;
-    if (!lenis) return;
-    const tick = (time: number) => lenis.raf(time * 1000);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      lenis.off('scroll', ScrollTrigger.update);
-      gsap.ticker.remove(tick);
-    };
-  }, [reduce]);
-
   if (reduce) return children;
 
+  // Lenis runs its own animation frame loop (autoRaf). An earlier version
+  // drove it from GSAP's ticker from a parent effect, which could run before
+  // Lenis existed: Lenis then swallowed wheel events and never moved the page
+  // (seen in Safari, reproducible in Chromium).
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{ autoRaf: false, lerp: 0.1, anchors: true }}
-    >
+    <ReactLenis root options={{ autoRaf: true, lerp: 0.1, anchors: true }}>
+      <ScrollTriggerSync />
       {children}
     </ReactLenis>
   );
+}
+
+/** Keeps GSAP ScrollTrigger in step with Lenis. */
+function ScrollTriggerSync() {
+  useLenis(() => ScrollTrigger.update());
+  return null;
 }
