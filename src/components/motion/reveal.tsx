@@ -130,7 +130,7 @@ export function RevealLines({
         {lines.map((line, i) => (
           <span
             key={line}
-            className="-mx-[0.1em] -mb-[0.18em] block overflow-hidden px-[0.1em] pb-[0.18em]"
+            className="-mx-[0.1em] -mb-[0.18em] block overflow-hidden px-[0.1em] pb-[0.18em] text-balance"
           >
             <motion.span
               className={cn(

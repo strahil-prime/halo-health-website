@@ -50,14 +50,14 @@ export function CollageHero({
     >
       <div className="container-page">
         {crumbs ? <Breadcrumbs items={crumbs} className="mb-8" /> : null}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5 lg:pt-10">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 id="page-title" className="mt-5 text-display md:mt-7">
-              <RevealLines lines={title} italic={[1]} immediate delay={0.15} />
-            </h1>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1 id="page-title" className="mt-5 text-display md:mt-7">
+          <RevealLines lines={title} italic={[1]} immediate delay={0.15} />
+        </h1>
+        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4 lg:pt-6">
             <motion.p
-              className="mt-7 max-w-[26rem] text-body-l text-muted-foreground"
+              className="max-w-[26rem] text-body-l text-muted-foreground"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.5, ease }}
@@ -65,7 +65,7 @@ export function CollageHero({
               {body}
             </motion.p>
           </div>
-          <div className="grid grid-cols-3 gap-2.5 md:gap-4 lg:col-span-7">
+          <div className="grid grid-cols-3 gap-2.5 md:gap-4 lg:col-span-8 lg:-mt-24">
             {people.map((p, i) => (
               <motion.figure
                 key={p.photo}
@@ -92,7 +92,7 @@ export function CollageHero({
                     alt={photos[p.photo].alt}
                     fill
                     priority
-                    sizes="(min-width: 1024px) 260px, 33vw"
+                    sizes="(min-width: 1024px) 300px, 33vw"
                     placeholder="blur"
                     className="object-cover"
                   />

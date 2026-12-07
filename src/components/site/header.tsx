@@ -7,11 +7,19 @@ import {
   useMotionValueEvent,
   useScroll,
 } from 'motion/react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { photos } from '@/assets/photos';
 import { Flag } from '@/components/brand/flag';
-import { ArrowRight, Chevron, Close, Menu } from '@/components/brand/icons';
+import {
+  ArrowRight,
+  Chevron,
+  Close,
+  Menu,
+  Plus,
+} from '@/components/brand/icons';
 import { Logo } from '@/components/brand/logo';
 import { Pill } from '@/components/brand/pill';
 import { SmartLink } from '@/components/brand/smart-link';
@@ -21,6 +29,7 @@ import {
   LanguageSheet,
 } from '@/components/site/language';
 import { useLocale } from '@/components/site/locale-provider';
+import { MegaMenu, menusFor } from '@/components/site/mega-menu';
 import { localeMeta, localize, splitLocale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -119,6 +128,7 @@ export function Header() {
             aria-label="Main"
             className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block"
             onMouseLeave={() => setHovered(null)}
+            onKeyDown={(event) => event.key === 'Escape' && setHovered(null)}
           >
             <ul className="flex items-center">
               {copy.nav.map((item) => {
@@ -131,8 +141,12 @@ export function Header() {
                       onMouseEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
                       className={cn(
-                        'relative flex h-9 items-center px-2.5 text-label whitespace-nowrap transition-opacity duration-300 min-[1360px]:px-4',
-                        activeHref && !active && 'opacity-50 hover:opacity-100',
+                        'relative flex h-9 items-center px-2.5 text-label whitespace-nowrap transition-colors duration-300 min-[1360px]:px-4',
+                        // Inactive items stay comfortably readable (about
+                        // 6:1 on cream); the active one is full ink + dot.
+                        activeHref && !active
+                          ? 'text-navy/72 hover:text-navy'
+                          : 'text-navy',
                       )}
                     >
                       {hovered === item.href ? (
@@ -154,6 +168,10 @@ export function Header() {
                 );
               })}
             </ul>
+            <MegaMenu
+              open={hidden ? null : hovered}
+              onNavigate={() => setHovered(null)}
+            />
           </nav>
 
           {/* Desktop actions */}
@@ -229,8 +247,10 @@ function MobileMenu({
   activeHref?: string;
 }) {
   const { lang, copy } = useLocale();
+  const menus = menusFor(lang, copy.cta);
+  const [expanded, setExpanded] = useState<string | null>(null);
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => setExpanded(null)}>
       {open ? (
         <motion.div
           id="mobile-menu"
@@ -262,21 +282,28 @@ function MobileMenu({
                   }}
                   className="border-b border-navy-line"
                 >
-                  <Link
-                    href={localize(lang, item.href)}
-                    aria-current={item.href === activeHref ? 'page' : undefined}
-                    className="group flex items-center justify-between gap-4 py-4 active:opacity-70"
-                  >
-                    <span>
-                      <span className="block font-display text-[2rem] leading-none tracking-[-0.01em]">
-                        {item.label}
-                      </span>
-                      <span className="mt-1.5 block text-caption text-mist">
-                        {item.hint}
-                      </span>
-                    </span>
-                    <ArrowRight className="size-5 transition-transform duration-300 group-active:translate-x-1" />
-                  </Link>
+                  {expandable.includes(item.href) && menus[item.href] ? (
+                    <MobileGroup
+                      item={item}
+                      active={item.href === activeHref}
+                      open={expanded === item.href}
+                      onToggle={() =>
+                        setExpanded((e) => (e === item.href ? null : item.href))
+                      }
+                      menu={menus[item.href]!}
+                    />
+                  ) : (
+                    <Link
+                      href={localize(lang, item.href)}
+                      aria-current={
+                        item.href === activeHref ? 'page' : undefined
+                      }
+                      className="group flex items-center justify-between gap-4 py-4 active:opacity-70"
+                    >
+                      <MobileLabel item={item} />
+                      <ArrowRight className="size-5 transition-transform duration-300 group-active:translate-x-1" />
+                    </Link>
+                  )}
                 </motion.li>
               ))}
             </motion.ul>
@@ -309,5 +336,121 @@ function MobileMenu({
         </motion.div>
       ) : null}
     </AnimatePresence>
+  );
+}
+
+/** Nav items that open into their sub-pages in the mobile menu. */
+const expandable = ['/programmes', '/organisations'];
+
+type NavItem = { href: string; label: string; hint: string };
+
+function MobileLabel({ item }: { item: NavItem }) {
+  return (
+    <span>
+      <span className="block font-display text-[2rem] leading-none tracking-[-0.01em]">
+        {item.label}
+      </span>
+      <span className="mt-1.5 block text-caption text-mist">{item.hint}</span>
+    </span>
+  );
+}
+
+/**
+ * A main menu row that expands in place to list its sub-pages, so a
+ * specific programme or organisation type is one tap away.
+ */
+function MobileGroup({
+  item,
+  active,
+  open,
+  onToggle,
+  menu,
+}: {
+  item: NavItem;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  menu: ReturnType<typeof menusFor>[string];
+}) {
+  const id = `mobile-sub-${item.href.slice(1)}`;
+  return (
+    <div>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-current={active ? 'page' : undefined}
+        onClick={onToggle}
+        className="flex w-full items-center justify-between gap-4 py-4 text-left active:opacity-70"
+      >
+        <MobileLabel item={item} />
+        <span
+          className={cn(
+            'grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-cream/25 transition-[transform,background-color] duration-500 ease-brand',
+            open && 'rotate-45 bg-cream/10',
+          )}
+        >
+          <Plus className="size-4" />
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            id={id}
+            key="sub"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.5, ease }}
+            className="overflow-hidden"
+          >
+            <ul className="grid gap-1 pb-4">
+              {menu.items.map((sub, i) => (
+                <motion.li
+                  key={sub.href}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05 * i + 0.08, ease }}
+                >
+                  <SmartLink
+                    href={sub.href}
+                    className="flex items-center gap-3.5 rounded-2xl p-2 transition-colors active:bg-cream/10"
+                  >
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-xl">
+                      <Image
+                        src={photos[sub.photo].src}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        placeholder="blur"
+                        className="object-cover"
+                      />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[1.25rem] leading-tight">
+                        {sub.title}
+                      </span>
+                      <span className="mt-0.5 block truncate text-caption text-mist">
+                        {sub.line}
+                      </span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 opacity-70" />
+                  </SmartLink>
+                </motion.li>
+              ))}
+              <li>
+                <SmartLink
+                  href={menu.more.href}
+                  className="mt-1 flex items-center justify-between rounded-2xl bg-cream/8 px-4 py-3 text-label active:bg-cream/15"
+                >
+                  {menu.more.label}
+                  <ArrowRight className="size-3.5" />
+                </SmartLink>
+              </li>
+            </ul>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }
