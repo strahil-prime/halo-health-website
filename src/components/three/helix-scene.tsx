@@ -33,7 +33,7 @@ export interface HelixInput {
   pointer: { x: number; y: number };
   /** Extra turn in radians, from scroll or touch (phones). */
   spin: number;
-  /** One-off kicks (a click): added to the spin velocity, then cleared. */
+  /** Running total of kicks (clicks, swipes); only ever add to it. */
   impulse: number;
 }
 
@@ -45,7 +45,25 @@ export interface HelixSceneProps {
   background: string;
 }
 
-const helix = { turns: 3.2, radius: 1.25, height: 17, rungs: 34 } as const;
+const helix = { turns: 2.6, radius: 1.25, height: 17, rungs: 28 } as const;
+/** Outer diameter of the helix (strand radius plus tube). */
+const DIAMETER = 2 * (helix.radius + 0.17);
+
+/** The still photograph behind the live scene (mission-helix.jpg). */
+const PHOTO_ASPECT = 1536 / 864;
+
+/**
+ * Where the two glass helixes sit in the still photograph, in photo
+ * coordinates (0–1 across and down), with their thickness as a share of the
+ * photo height and the axis angle below horizontal. The live helixes are
+ * placed with the same `object-fit: cover` maths as the image, so the
+ * crossfade lines up at any section size.
+ */
+const placements = [
+  { u: 0.885, v: 0.15, d: 0.3, angle: 29, phase: 0.6, idle: 1 },
+  { u: 0.22, v: 0.74, d: 0.38, angle: 27, phase: 2.1, idle: -1 },
+] as const;
+type Placement = (typeof placements)[number];
 
 function strandPoint(t: number, strand: 0 | 1) {
   const angle = t * helix.turns * Math.PI * 2 + strand * Math.PI;
@@ -57,31 +75,40 @@ function strandPoint(t: number, strand: 0 | 1) {
 }
 
 function useGlass() {
-  return useMemo(
-    () =>
-      new MeshPhysicalMaterial({
-        color: new Color('#e8f1f5'),
-        metalness: 0,
-        roughness: 0.1,
-        // Glass in front of deep navy would read as navy; keep some body
-        // colour and a pale sheen so the strands stay luminous.
-        transmission: 0.9,
-        thickness: 0.5,
-        ior: 1.42,
-        attenuationColor: new Color('#d3e4ec'),
-        attenuationDistance: 6,
-        sheen: 0.45,
-        sheenColor: new Color('#bfd8e6'),
-        sheenRoughness: 0.35,
-        clearcoat: 1,
-        clearcoatRoughness: 0.04,
-        iridescence: 0.55,
-        iridescenceIOR: 1.3,
-        specularIntensity: 1,
-        envMapIntensity: 2.2,
-      }),
-    [],
-  );
+  return useMemo(() => {
+    const material = new MeshPhysicalMaterial({
+      // Clear glass over deep water: mostly see-through, carried by bright
+      // reflections, a clear coat and a hint of iridescence, like the
+      // helixes in the still photograph.
+      color: new Color('#eaf4f8'),
+      metalness: 0.05,
+      roughness: 0.04,
+      transparent: true,
+      opacity: 0.22,
+      clearcoat: 1,
+      clearcoatRoughness: 0.03,
+      iridescence: 0.7,
+      iridescenceIOR: 1.35,
+      specularIntensity: 1,
+      sheen: 0.6,
+      sheenColor: new Color('#cfe6f2'),
+      sheenRoughness: 0.25,
+      envMapIntensity: 3.2,
+      depthWrite: false,
+    });
+    // A Fresnel rim: glass edges catch the light and turn bright and opaque
+    // while the middle stays clear, which is how the photographed helix reads.
+    material.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2);
+        gl_FragColor.rgb += rim * vec3(0.78, 0.9, 0.97);
+        gl_FragColor.a = clamp(gl_FragColor.a + rim * 0.75, 0.0, 1.0);
+        #include <dithering_fragment>`,
+      );
+    };
+    return material;
+  }, []);
 }
 
 /** Image-based lighting from a generated studio room: no files to download. */
@@ -258,7 +285,21 @@ function Motes() {
  * Motion with weight: the helix leans toward the pointer through a damped
  * spring, keeps a slow idle turn, and takes a click as a gentle push.
  */
-function Rig({ input }: { input: React.RefObject<HelixInput> }) {
+function Rig({
+  input,
+  place,
+}: {
+  input: React.RefObject<HelixInput>;
+  place: Placement;
+}) {
+  const { width, height } = useThree((state) => state.viewport);
+  // object-fit: cover, centred: the photo fills the wider of the two sides.
+  const photoW = Math.max(width, height * PHOTO_ASPECT);
+  const photoH = photoW / PHOTO_ASPECT;
+  const x = (place.u - 0.5) * photoW;
+  const y = (0.5 - place.v) * photoH;
+  const scale = (place.d * photoH) / DIAMETER;
+  const tiltZ = MathUtils.degToRad(90 - place.angle);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
   const state = useRef({
@@ -266,8 +307,9 @@ function Rig({ input }: { input: React.RefObject<HelixInput> }) {
     ry: 0,
     vx: 0,
     vy: 0,
-    turn: 0,
+    turn: place.phase,
     turnV: 0,
+    taken: -1,
     scroll: 0,
   });
 
@@ -290,18 +332,21 @@ function Rig({ input }: { input: React.RefObject<HelixInput> }) {
     tilt.current.rotation.y = s.ry;
 
     // Idle turn plus click impulses, eased back to the idle speed.
-    if (io.impulse) {
-      s.turnV += io.impulse;
-      io.impulse = 0;
+    // `impulse` only ever grows; each helix takes what it has not seen yet.
+    if (s.taken < 0) s.taken = io.impulse;
+    const fresh = io.impulse - s.taken;
+    if (fresh) {
+      s.turnV += fresh * place.idle;
+      s.taken = io.impulse;
     }
-    s.turnV = MathUtils.damp(s.turnV, 0.16, 1.6, delta);
+    s.turnV = MathUtils.damp(s.turnV, 0.16 * place.idle, 1.6, delta);
     s.turn += s.turnV * delta;
     s.scroll = MathUtils.damp(s.scroll, io.spin, 5, delta);
     spin.current.rotation.y = s.turn + s.scroll;
   });
 
   return (
-    <group rotation={[0, 0, -0.62]} position={[3.2, 0, -1.5]}>
+    <group rotation={[0, 0, tiltZ]} position={[x, y, 0]} scale={scale}>
       <group ref={tilt}>
         <group ref={spin}>
           <Strands />
@@ -347,7 +392,9 @@ export default function HelixScene({
       <fog attach="fog" args={[background, 12, 26]} />
       <Lighting />
       <Motes />
-      <Rig input={input} />
+      {placements.map((place, i) => (
+        <Rig key={i} input={input} place={place} />
+      ))}
       <Warmup onReady={onReady} />
     </Canvas>
   );

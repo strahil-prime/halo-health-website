@@ -229,7 +229,7 @@ export function LanguageSheet({
   return (
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-[70] lg:hidden">
+        <div className="fixed inset-0 z-[70] xl:hidden">
           <motion.button
             type="button"
             aria-label={copy.menu.close}
