@@ -1,62 +1,124 @@
+'use client';
+
 import Image from 'next/image';
-import { photos } from '@/assets/home';
-import { Eyebrow, Segments } from '@/components/brand/headline';
-import { Reveal } from '@/components/motion/reveal';
-import { journal } from '@/content/home';
+import { photos } from '@/assets/photos';
+import { Eyebrow } from '@/components/brand/eyebrow';
+import { ArrowUpRight } from '@/components/brand/icons';
+import { Pill } from '@/components/brand/pill';
+import { SmartLink } from '@/components/brand/smart-link';
+import { Carousel } from '@/components/motion/carousel';
+import {
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  RevealLines,
+} from '@/components/motion/reveal';
+import { useLocale } from '@/components/site/locale-provider';
+import type { HomeCopy } from '@/content/home';
+import { articles, type Article } from '@/content/journal';
 
-/**
- * Journal preview. The journal has not launched, so the cards are not links
- * yet: wrap each article in an anchor when the first pieces are published.
- */
-export function Journal() {
+/** Journal (Figma "07 Journal"): two featured notes. */
+export function Journal({ copy }: { copy: HomeCopy['journal'] }) {
+  const { copy: site } = useLocale();
+  const featured = articles.slice(0, 2);
   return (
-    <section
-      id="journal"
-      aria-labelledby="journal-title"
-      className="container-page section-t"
-    >
-      <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-        <div className="flex flex-col gap-5">
-          <Eyebrow index="06">{journal.eyebrow}</Eyebrow>
-          <h2 id="journal-title" className="text-display-xl">
-            <Segments segments={journal.title} />
-          </h2>
+    <section aria-labelledby="journal-title" className="section-y">
+      <div className="container-page">
+        <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>{copy.eyebrow}</Eyebrow>
+            <h2 id="journal-title" className="mt-5 text-h2 md:mt-6">
+              <RevealLines lines={copy.title} italic={[1]} />
+            </h2>
+          </div>
+          <Reveal delay={0.2} className="hidden md:block">
+            <Pill href="/journal" variant="outline">
+              {site.cta.allArticles}
+            </Pill>
+          </Reveal>
         </div>
-        <p className="flex min-h-[3.125rem] items-center gap-2.5 rounded-full border border-foreground/40 px-6 text-sm font-medium">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-accent"
-          />
-          {journal.status}
-        </p>
-      </Reveal>
 
-      <ul className="grid gap-x-4 gap-y-9 md:grid-cols-3">
-        {journal.articles.map((article, i) => (
-          <li key={article.title}>
-            <Reveal delay={i * 0.08}>
-              <article className="group/photo flex flex-col gap-[1.125rem]">
-                <div className="theme-ink relative aspect-[3/2] overflow-hidden rounded-2xl">
-                  <Image
-                    src={photos[article.image]}
-                    alt={article.imageAlt}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-[1600ms] ease-brand group-hover/photo:scale-[1.06]"
-                  />
-                </div>
-                <div className="flex flex-col gap-2.5 px-1.5">
-                  <p className="text-eyebrow text-muted-foreground">
-                    {article.topic}
-                  </p>
-                  <h3 className="text-display-sm">{article.title}</h3>
-                </div>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+        <RevealGroup
+          className="mt-14 hidden gap-6 md:grid lg:grid-cols-2"
+          stagger={0.12}
+        >
+          {featured.map((a) => (
+            <RevealItem key={a.slug}>
+              <ArticleCard article={a} horizontal />
+            </RevealItem>
+          ))}
+        </RevealGroup>
+
+        <Carousel label={copy.eyebrow} className="mt-10 md:hidden">
+          {articles.slice(0, 4).map((a) => (
+            <ArticleCard key={a.slug} article={a} />
+          ))}
+        </Carousel>
+        <Pill
+          href="/journal"
+          variant="outline"
+          className="mt-8 w-full md:hidden"
+        >
+          {site.cta.allArticles}
+        </Pill>
+      </div>
     </section>
+  );
+}
+
+export function ArticleCard({
+  article,
+  horizontal = false,
+  sizes = '(min-width: 1024px) 300px, 82vw',
+}: {
+  article: Article;
+  horizontal?: boolean;
+  sizes?: string;
+}) {
+  const { copy } = useLocale();
+  const p = photos[article.photo];
+  return (
+    <SmartLink
+      href={`/journal/${article.slug}`}
+      data-cursor={copy.cta.readArticle}
+      className={
+        horizontal
+          ? 'group grid h-full grid-cols-2 overflow-hidden rounded-3xl bg-card'
+          : 'group flex h-full flex-col overflow-hidden rounded-2xl bg-card'
+      }
+    >
+      <span
+        className={
+          horizontal
+            ? 'relative min-h-[22rem] overflow-hidden'
+            : 'relative aspect-[4/3] overflow-hidden'
+        }
+      >
+        <Image
+          src={p.src}
+          alt={p.alt}
+          fill
+          sizes={sizes}
+          placeholder="blur"
+          className="object-cover transition-transform duration-[1.6s] ease-brand group-hover-fine:scale-[1.06]"
+        />
+      </span>
+      <span className="flex flex-1 flex-col p-5 md:p-7">
+        <span className="flex items-center justify-between text-caption text-muted-foreground">
+          <span>{article.category}</span>
+          <span>{article.minutes} min</span>
+        </span>
+        <span className="mt-4 block text-title text-balance md:mt-6">
+          {article.title}
+        </span>
+        <span className="mt-3 block text-label text-muted-foreground">
+          {article.excerpt}
+        </span>
+        <span className="mt-auto flex items-center gap-2 pt-6 text-label">
+          <span className="link-underline">{copy.cta.readArticle}</span>
+          <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-brand group-hover-fine:translate-x-0.5 group-hover-fine:-translate-y-0.5" />
+        </span>
+      </span>
+    </SmartLink>
   );
 }

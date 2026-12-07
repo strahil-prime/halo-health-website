@@ -1,65 +1,56 @@
 /*
- * Marketing site design tokens, on top of the CADIEUX tokens.
+ * Marketing site design tokens: CADIEUX "Mineral Spring · Blue"
+ * (Figma R3ePEU2Lu231DCFewXHvMr, page Concept V 140:573, homepage 140:667,
+ * variable collection "CADIEUX Type 7", mode "Mineral Spring · Blue" 135:0).
  *
  * `cadieux.css` (copied from the design system, do not edit) holds the shared
- * primitives: neutral greys, slate, radii, spacing. This file maps them to the
- * marketing look: "Cadieux Branding Type 1", Cool revision (Figma
- * R3ePEU2Lu231DCFewXHvMr, desktop 73:566, mobile 76:803, variable mode Cool).
- * Bold and editorial: cool light ground, near-black bands, serif display type.
+ * primitives. This file defines the marketing look on top of it.
  *
  * Three layers:
- *  1. Palette    the Figma Cool variables, aliased to CADIEUX primitives.
- *                The `--hh-*` names are kept so existing sections work as is.
- *                Never use these in components unless you are drawing brand
- *                art (photo scrims, glass).
+ *  1. Palette    the Figma variables. Brand art only (photo scrims, glass).
  *  2. Semantic   what components use (bg-background, text-muted-foreground…).
- *  3. Themes     `.theme-ink` and `.theme-nude` flip the semantic layer for
+ *  3. Themes     `.theme-navy` and `.theme-sand` flip the semantic layer for
  *                a section or a card.
  *
- * Contrast (WCAG): ink on page 17:1, taupe on page 6.3:1, cream on noir
- * 17:1, mist on noir 8.4:1, taupe-deep on nude 7.6:1.
+ * Contrast (WCAG): navy on cream 11.4:1, navy on sand 10:1, navy/70 on cream
+ * 5.6:1, cream on navy 11.4:1, mist on navy 5.3:1.
  */
 :root {
   /* 1. Palette (Figma variable in brackets) */
-  --hh-noir: var(--cx-neutral-975); /* bg/noir */
-  --hh-ink: var(--cx-neutral-950); /* brand/ink */
-  --hh-ink-2: var(--cx-neutral-900); /* bg/photo */
-  --hh-ink-3: var(--cx-neutral-875);
-  --hh-ivory: var(--cx-neutral-100); /* bg/page */
-  --hh-sand: var(--cx-neutral-150); /* bg/sand */
-  --hh-nude: var(--cx-neutral-200); /* bg/nude */
-  --hh-cream: var(--cx-neutral-100); /* brand/cream */
-  --hh-linen: var(--cx-neutral-200); /* text/on-dark */
-  --hh-mist: var(--cx-neutral-450); /* text/on-dark-subtle */
-  --hh-stone: var(--cx-neutral-550); /* text/soft */
-  --hh-taupe: var(--cx-neutral-700); /* text/muted */
-  --hh-taupe-deep: var(--cx-neutral-750); /* text/muted-strong */
-  --hh-umber: var(--cx-neutral-800); /* text/body */
-  --hh-bronze: var(--cx-slate-500); /* brand/bronze (a cool slate now) */
+  --ms-navy: #22323f; /* Navy */
+  --ms-navy-deep: #18242e; /* Mission section, deep navy for the live helix */
+  --ms-navy-line: #34444f; /* Line on Navy */
+  --ms-cream: #eee8e0; /* Cream */
+  --ms-sand: #e4dacd; /* Sand */
+  --ms-card: #e6dfd4; /* Card */
+  --ms-line: #d3c9bb; /* Line */
+  --ms-mist: #a8afb4; /* Cream Muted */
+  --ms-taupe: #5f7380; /* Taupe accent */
+  --ms-umber: #43362c; /* Umber */
 
-  /* 2. Semantic (light theme) */
-  --background: var(--hh-ivory);
-  --foreground: var(--hh-ink);
-  --card: var(--hh-sand);
-  --card-foreground: var(--hh-ink);
-  --popover: var(--hh-ivory);
-  --popover-foreground: var(--hh-ink);
-  --primary: var(--hh-ink);
-  --primary-foreground: var(--hh-cream);
-  --secondary: var(--hh-nude);
-  --secondary-foreground: var(--hh-ink);
-  --accent: var(--hh-bronze);
-  --accent-foreground: var(--hh-ink);
-  --muted: var(--hh-sand);
-  --muted-foreground: var(--hh-taupe);
-  --border: rgb(14 17 20 / 0.14);
-  --input: rgb(14 17 20 / 0.14);
-  --ring: var(--hh-ink);
+  /* 2. Semantic (cream page) */
+  --background: var(--ms-cream);
+  --foreground: var(--ms-navy);
+  --card: var(--ms-card);
+  --card-foreground: var(--ms-navy);
+  --popover: var(--ms-cream);
+  --popover-foreground: var(--ms-navy);
+  --primary: var(--ms-navy);
+  --primary-foreground: var(--ms-cream);
+  --secondary: var(--ms-sand);
+  --secondary-foreground: var(--ms-navy);
+  --accent: var(--ms-taupe);
+  --accent-foreground: var(--ms-cream);
+  --muted: var(--ms-sand);
+  --muted-foreground: rgb(34 50 63 / 0.7);
+  --border: var(--ms-line);
+  --input: var(--ms-line);
+  --ring: var(--ms-navy);
   --destructive: var(--cx-red-700);
   --destructive-foreground: #ffffff;
 
   /* Shape */
-  --radius: 0.875rem;
+  --radius: 1rem;
 
   /* Motion (shared by CSS, Motion and GSAP) */
   --duration-fast: 180ms;
@@ -70,43 +61,34 @@
 
   /* Layout */
   --header-height: 5.5rem;
-  --page-gutter: clamp(1.25rem, 2.8vw, 2.5rem);
+  --page-gutter: clamp(1.25rem, 6vw, 7.5rem);
   --page-max: 90rem;
-  /* Inset "cards" (hero, dark bands) sit this far from the viewport edge. */
-  --inset-gutter: clamp(0.5rem, 0.85vw, 0.75rem);
 }
 
-/* 3a. Dark theme: <section class="theme-ink">, photo cards, footer. */
-.theme-ink {
-  --background: var(--hh-noir);
-  --foreground: var(--hh-cream);
-  --card: var(--hh-ink-2);
-  --card-foreground: var(--hh-cream);
-  --primary: var(--hh-cream);
-  --primary-foreground: var(--hh-ink);
-  --secondary: var(--hh-ink-3);
-  --secondary-foreground: var(--hh-cream);
-  --accent: var(--hh-linen);
-  --accent-foreground: var(--hh-ink);
-  --muted: var(--hh-ink-2);
-  --muted-foreground: var(--hh-mist);
-  --border: rgb(238 240 241 / 0.18);
-  --input: rgb(238 240 241 / 0.18);
-  --ring: var(--hh-cream);
-  color: var(--foreground);
+/* 3a. Navy theme: dark bands, footer, mobile menu. */
+.theme-navy {
+  --background: var(--ms-navy);
+  --foreground: var(--ms-cream);
+  --card: rgb(238 232 224 / 0.06);
+  --card-foreground: var(--ms-cream);
+  --primary: var(--ms-cream);
+  --primary-foreground: var(--ms-navy);
+  --secondary: rgb(238 232 224 / 0.08);
+  --secondary-foreground: var(--ms-cream);
+  --muted: rgb(238 232 224 / 0.06);
+  --muted-foreground: var(--ms-mist);
+  --border: var(--ms-navy-line);
+  --input: var(--ms-navy-line);
+  --ring: var(--ms-cream);
   background-color: var(--background);
+  color: var(--foreground);
 }
 
-/* 3b. Brand nude: bands and open accordion panels. */
-.theme-nude {
-  --background: var(--hh-nude);
-  --foreground: var(--hh-ink);
-  --card: var(--hh-ivory);
-  --card-foreground: var(--hh-ink);
-  --muted: var(--hh-sand);
-  --muted-foreground: var(--hh-taupe-deep);
-  --border: rgb(14 17 20 / 0.3);
-  --input: rgb(14 17 20 / 0.3);
-  color: var(--foreground);
+/* 3b. Sand theme: alternating light bands. */
+.theme-sand {
+  --background: var(--ms-sand);
+  --card: var(--ms-cream);
+  --muted: var(--ms-cream);
   background-color: var(--background);
+  color: var(--foreground);
 }

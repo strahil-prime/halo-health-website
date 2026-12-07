@@ -10,6 +10,8 @@ import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const drift = (amount: number) =>
+  ((amount / (100 + 2 * amount)) * 100).toFixed(3);
 
 /**
  * Fills its (relative, overflow-hidden) parent and drifts slowly against the
@@ -39,7 +41,9 @@ export function Parallax({
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    [`-${amount}%`, `${amount}%`],
+    // The layer is (100 + 2 × amount)% of the frame, so convert the drift
+    // into a share of the layer: it then never shows an edge.
+    [`-${drift(amount)}%`, `${drift(amount)}%`],
   );
 
   return (

@@ -1,13 +1,14 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'lenis/dist/lenis.css';
+@import '../styles/fonts.css';
 @import '../styles/cadieux.css';
 @import '../styles/tokens.css';
 
 /* Map design tokens (src/styles/tokens.css) into Tailwind's theme. */
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-seasons), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -30,45 +31,24 @@
   --color-destructive-foreground: var(--destructive-foreground);
 
   /* Brand palette, for brand art only (photo scrims, glass, illustrations). */
-  --color-noir: var(--hh-noir);
-  --color-ink: var(--hh-ink);
-  --color-ink-2: var(--hh-ink-2);
-  --color-ink-3: var(--hh-ink-3);
-  --color-ivory: var(--hh-ivory);
-  --color-sand: var(--hh-sand);
-  --color-nude: var(--hh-nude);
-  --color-cream: var(--hh-cream);
-  --color-linen: var(--hh-linen);
-  --color-mist: var(--hh-mist);
-  --color-stone: var(--hh-stone);
-  --color-taupe: var(--hh-taupe);
-  --color-umber: var(--hh-umber);
-  --color-bronze: var(--hh-bronze);
+  --color-navy: var(--ms-navy);
+  --color-navy-deep: var(--ms-navy-deep);
+  --color-navy-line: var(--ms-navy-line);
+  --color-cream: var(--ms-cream);
+  --color-sand: var(--ms-sand);
+  --color-stone: var(--ms-card);
+  --color-line: var(--ms-line);
+  --color-mist: var(--ms-mist);
+  --color-taupe: var(--ms-taupe);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
-  --radius-2xl: calc(var(--radius) + 10px);
-  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
 
   --ease-brand: var(--ease-out);
-}
-
-@theme {
-  --animate-node-pulse: node-pulse 2.8s var(--ease-out) infinite;
-
-  @keyframes node-pulse {
-    0% {
-      opacity: 0.55;
-      scale: 1;
-    }
-    70%,
-    100% {
-      opacity: 0;
-      scale: 2.4;
-    }
-  }
 }
 
 @layer base {
@@ -77,87 +57,107 @@
   }
   html {
     color-scheme: light;
-    scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
     }
   }
-  /* Lenis does the smoothing when it is on; native smooth scroll would fight it. */
-  html.lenis {
-    scroll-behavior: auto;
-  }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-background font-sans text-[15px] leading-[1.4] text-foreground antialiased md:text-base;
     font-variant-numeric: lining-nums;
+    text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--hh-nude);
-    color: var(--hh-ink);
+    background: var(--ms-navy);
+    color: var(--ms-cream);
   }
-  .theme-ink ::selection {
-    background: var(--hh-cream);
-    color: var(--hh-ink);
+  .theme-navy ::selection {
+    background: var(--ms-cream);
+    color: var(--ms-navy);
   }
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-ring;
   }
+  button {
+    cursor: pointer;
+  }
 }
 
-/* ---------- Type scale ---------- */
-/* Hero headline. */
-@utility text-display-2xl {
+/* ---------- Type scale (Figma "Type 7" text styles) ---------- */
+/* Hero headline (Serif/Display 108). */
+@utility text-display {
   font-family: var(--font-display);
-  /* The min() keeps the longest hero line on one row down to 320px. */
-  font-size: clamp(2rem, min(12.4vw - 0.45rem, 1.15rem + 6.1vw), 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 1.35rem + 6vw, 6.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.014em;
   font-weight: 400;
 }
-/* Section headlines. */
-@utility text-display-xl {
+/* Section headlines (Serif/H2 64). */
+@utility text-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.25rem + 3.8vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.25rem, 1.55rem + 2.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.016em;
   font-weight: 400;
 }
-/* Secondary headlines, big card titles. */
-@utility text-display-lg {
+/* Statement paragraph (Serif/Statement 52). */
+@utility text-statement {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+/* Card and sub-section titles (Serif/H3 40, Medium). */
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.5rem);
+  line-height: 1.02;
   letter-spacing: -0.012em;
-  font-weight: 400;
+  font-weight: 500;
 }
-/* Card titles. */
-@utility text-display-md {
+/* Serif/Card Title 32, Medium. */
+@utility text-card-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.375rem);
-  line-height: 1.05;
-  font-weight: 400;
+  font-size: clamp(1.5rem, 1.35rem + 0.6vw, 2rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: 500;
 }
-/* List rows, names, article titles. */
-@utility text-display-sm {
+/* Serif/Title 28, Medium. */
+@utility text-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.35rem + 0.5vw, 1.875rem);
+  font-size: clamp(1.375rem, 1.25rem + 0.45vw, 1.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+}
+/* Serif/Quote 32 italic. */
+@utility text-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
   line-height: 1.12;
   font-weight: 400;
 }
-@utility text-lead {
-  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
-  line-height: 1.6;
+/* Archivo Body L 18. */
+@utility text-body-l {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.4;
 }
-@utility text-eyebrow {
-  font-size: 0.6875rem;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+/* Archivo Label 14. */
+@utility text-label {
+  font-size: 0.875rem;
+  line-height: 1.28;
+}
+/* Archivo Caption 12. */
+@utility text-caption {
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 /* ---------- Layout ---------- */
@@ -167,17 +167,12 @@
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
-/* Space above a section. Sections own their top gap only. */
+/* Vertical rhythm of a section (140px at desktop, as in the Figma frames). */
+@utility section-y {
+  padding-block: clamp(4.5rem, 2.8rem + 5vw, 8.75rem);
+}
 @utility section-t {
-  padding-top: clamp(4rem, 2.6rem + 3.4vw, 5.25rem);
-}
-/* Full-width rounded "card" sections: hero, dark bands, footer. */
-@utility inset-x {
-  padding-inline: var(--inset-gutter);
-}
-/* Inner padding that lines band content up with container-page. */
-@utility band-x {
-  padding-inline: calc(var(--page-gutter) - var(--inset-gutter));
+  padding-top: clamp(4.5rem, 2.8rem + 5vw, 8.75rem);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -187,17 +182,37 @@
 }
 
 /* ---------- Brand art ---------- */
-/* Frosted dark glass for chips and cards that sit on photography. */
-@utility glass-ink {
-  background-color: rgb(11 13 15 / 0.5);
-  border: 1px solid rgb(238 240 241 / 0.18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* Hero photo scrim, from the Figma hero frame. */
+@utility scrim-hero {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(27 33 40 / 0.4) 0%,
+      rgb(27 33 40 / 0.08) 45%,
+      rgb(27 33 40 / 0.22) 100%
+    ),
+    linear-gradient(90deg, rgb(27 33 40 / 0.14), rgb(27 33 40 / 0.14));
+}
+/* Inner page hero: heavier at the bottom where the copy sits. */
+@utility scrim-page {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(27 33 40 / 0.42) 0%,
+      rgb(27 33 40 / 0.06) 38%,
+      rgb(27 33 40 / 0.55) 100%
+    ),
+    linear-gradient(90deg, rgb(27 33 40 / 0.18), rgb(27 33 40 / 0.06));
+}
+@utility glass-cream {
+  background-color: rgb(238 232 224 / 0.86);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 @utility grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
-  opacity: 0.16;
+  opacity: 0.12;
   pointer-events: none;
 }
 
@@ -205,31 +220,83 @@
 @utility link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
-  background-position: 0 100%;
+  background-position: 100% 100%;
   background-repeat: no-repeat;
-  transition: background-size var(--duration-base) var(--ease-out);
+  transition: background-size 500ms var(--ease-out);
   &:hover,
   &:focus-visible {
     background-size: 100% 1px;
+    background-position: 0 100%;
   }
 }
-/* The reverse: an underline that is there, and redraws itself on hover. */
-@utility link-rule {
-  background-image:
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor);
-  background-size:
-    100% 1px,
-    0% 1px;
-  background-position:
-    100% 100%,
-    0 100%;
-  background-repeat: no-repeat;
-  transition: background-size var(--duration-slow) var(--ease-out);
-  &:hover,
-  &:focus-visible {
-    background-size:
-      0% 1px,
-      100% 1px;
+
+/* Hover only where a real pointer can hover (no sticky hovers on phones). */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+@custom-variant group-hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    :where(.group):hover & {
+      @slot;
+    }
+  }
+}
+
+/* Ken Burns drift for the hero slideshow. Each slide picks a direction. */
+@keyframes kenburns-a {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-2%, -1.5%, 0);
+  }
+}
+@keyframes kenburns-b {
+  from {
+    transform: scale(1.14) translate3d(2%, 1%, 0);
+  }
+  to {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+@keyframes kenburns-c {
+  from {
+    transform: scale(1.04) translate3d(1.5%, -1%, 0);
+  }
+  to {
+    transform: scale(1.15) translate3d(-1%, 1.5%, 0);
+  }
+}
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  45%,
+  55% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }

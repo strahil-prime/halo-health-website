@@ -38,7 +38,7 @@ function read(): MotionBudget {
   if (window.matchMedia(reduceQuery).matches) return 'reduce';
   const nav = navigator as Navigator & NavigatorHints;
   const lowPower =
-    (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+    (nav.hardwareConcurrency ?? 8) <= 2 || (nav.deviceMemory ?? 8) < 2;
   if (nav.connection?.saveData || lowPower) return 'lite';
   webgl ??= hasWebGL();
   return webgl ? 'full' : 'lite';
