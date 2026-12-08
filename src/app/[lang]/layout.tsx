@@ -9,7 +9,6 @@ import { Footer } from '@/components/site/footer';
 import { Header } from '@/components/site/header';
 import { LocaleProvider } from '@/components/site/locale-provider';
 import { StickyCta } from '@/components/site/sticky-cta';
-import { home } from '@/content/home';
 import { site } from '@/content/site';
 import { env } from '@/lib/env';
 import { isLocale, localeMeta, locales } from '@/lib/i18n';
@@ -72,7 +71,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <Intro line={home[lang].hero.eyebrow} />
+        <Intro line={copy.footer.intro} />
         <LocaleProvider value={{ lang, copy, available: locales }}>
           <a
             href="#main"
