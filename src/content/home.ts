@@ -251,7 +251,7 @@ export const home: Record<Locale, HomeCopy> = {
       breathe: {
         in: 'Breathe in',
         out: 'Breathe out',
-        hint: 'Take one slow breath',
+        hint: 'Breathe slow',
       },
     },
     steps: {
@@ -512,7 +512,7 @@ export const home: Record<Locale, HomeCopy> = {
           photo: 'found-restore',
         },
       ],
-      breathe: { in: 'Udahnite', out: 'Izdahnite', hint: 'Jedan spor udah' },
+      breathe: { in: 'Udahnite', out: 'Izdahnite', hint: 'Dišite polako' },
     },
     steps: {
       eyebrow: 'Kako funkcioniše',
@@ -772,7 +772,7 @@ export const home: Record<Locale, HomeCopy> = {
           photo: 'found-restore',
         },
       ],
-      breathe: { in: 'Вдох', out: 'Выдох', hint: 'Один медленный вдох' },
+      breathe: { in: 'Вдох', out: 'Выдох', hint: 'Дышите медленно' },
     },
     steps: {
       eyebrow: 'Как это работает',
