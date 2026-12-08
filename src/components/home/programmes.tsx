@@ -234,10 +234,11 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const clip = useMotionTemplate`inset(${insetY}px ${insetX}px round ${radius}px)`;
   // The picture is scaled with the window so it is framed like the design
   // (hands whole in the small film), reaching 1 at full-bleed.
-  // The photo is square, so it covers a box by its longer side.
+  // The scaled layer must cover the window on both axes, or on screens
+  // wider than the frame a band of bare background shows above and below.
   const filmZoom = useTransform(
     [fw, fh],
-    ([a, b]: number[]) => (Math.max(a!, b!) / Math.max(w, h)) * 1.04,
+    ([a, b]: number[]) => Math.max(a! / w, b! / h) * 1.04,
   );
   const filmTop = useTransform(insetY, (v) => v);
   const filmBottom = useTransform(insetY, (v) => v);
