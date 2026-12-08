@@ -21,6 +21,11 @@
   --ms-navy-deep: #18242e; /* Mission section, deep navy for the live helix */
   --ms-navy-abyss: #0f1820; /* Programmes stage: a step darker and bluer than Mission */
   --ms-navy-line: #34444f; /* Line on Navy */
+  --ms-card-ink: #0b1218; /* Programme card ground */
+  --ms-prog-heart: #ec7a71; /* Programme hues, 33% from the card top */
+  --ms-prog-metabolic: #ffe2be;
+  --ms-prog-sleep: #70bcf7;
+  --ms-prog-strength: #70f7f0;
   --ms-cream: #eee8e0; /* Cream */
   --ms-sand: #e4dacd; /* Sand */
   --ms-card: #e6dfd4; /* Card */

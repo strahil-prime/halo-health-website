@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { photos, type PhotoKey } from '@/assets/photos';
 import { Eyebrow } from '@/components/brand/eyebrow';
+import { ProgrammeIcon } from '@/components/home/programme-icons';
 import { ArrowRight } from '@/components/brand/icons';
 import { Pill } from '@/components/brand/pill';
 import { SmartLink } from '@/components/brand/smart-link';
@@ -36,6 +37,7 @@ type Item = Copy['items'][number];
 const REST = 1 / 3.4;
 
 interface Layer {
+  /** A photo for depth layers; cards carry their programme instead. */
   photo: PhotoKey;
   x: number;
   y: number;
@@ -61,12 +63,17 @@ const ORDER = [
   '/programmes/sleep',
   '/programmes/strength-and-mobility',
 ];
-const CARD_PHOTOS: PhotoKey[] = [
-  'prog-heart',
-  'prog-metabolic',
-  'prog-sleep',
-  'found-move',
-];
+/**
+ * Each card is ink with its own soft hue falling from the top (Figma
+ * 168:3752 to 168:3802): the colour, the gradient angle in degrees, and where
+ * it has faded out.
+ */
+const CARD_TINT: Record<string, [string, number, number]> = {
+  [ORDER[0]!]: ['var(--ms-prog-heart)', 163, 66],
+  [ORDER[1]!]: ['var(--ms-prog-metabolic)', 171, 72],
+  [ORDER[2]!]: ['var(--ms-prog-sleep)', 171, 72],
+  [ORDER[3]!]: ['var(--ms-prog-strength)', 171, 72],
+};
 
 const layer = (
   photo: PhotoKey,
@@ -87,14 +94,14 @@ const desktop: Layout = {
   ],
   headline: 140,
   cards: {
-    [ORDER[0]!]: layer('prog-heart', 96, -70, 300, 400, 1.35),
+    [ORDER[0]!]: layer('prog-heart', 96, -70, 320, 400, 1.35),
     [ORDER[1]!]: layer('prog-metabolic', 1084, -60, 320, 400, 1.15),
-    [ORDER[2]!]: layer('prog-sleep', 184, 620, 300, 400, 1.25),
-    [ORDER[3]!]: layer('found-move', 1000, 640, 320, 420, 1.45),
+    [ORDER[2]!]: layer('prog-sleep', 184, 620, 320, 400, 1.25),
+    [ORDER[3]!]: layer('found-move', 1000, 640, 320, 400, 1.45),
   },
   depth: [
-    layer('stone-fountain', 700, -150, 180, 260, 0.6),
-    layer('elder-mountain', 594, 770, 220, 270, 0.7),
+    layer('focus-portrait', 700, -150, 180, 260, 0.6),
+    layer('battle-ropes', 594, 770, 220, 270, 0.7),
   ],
 };
 
@@ -111,14 +118,14 @@ const phone: Layout = {
   ],
   headline: 50,
   cards: {
-    [ORDER[0]!]: layer('prog-heart', 14, 16, 156, 208, 1.35),
-    [ORDER[1]!]: layer('prog-metabolic', 214, 84, 162, 208, 1.15),
-    [ORDER[2]!]: layer('prog-sleep', 20, 560, 156, 208, 1.25),
-    [ORDER[3]!]: layer('found-move', 208, 620, 166, 220, 1.45),
+    [ORDER[0]!]: layer('prog-heart', 14, 16, 160, 200, 1.35),
+    [ORDER[1]!]: layer('prog-metabolic', 214, 84, 160, 200, 1.15),
+    [ORDER[2]!]: layer('prog-sleep', 20, 560, 160, 200, 1.25),
+    [ORDER[3]!]: layer('found-move', 208, 620, 166, 208, 1.45),
   },
   depth: [
-    layer('stone-fountain', 236, -120, 96, 136, 0.6),
-    layer('elder-mountain', 128, 700, 112, 136, 0.7),
+    layer('focus-portrait', 236, -120, 96, 138, 0.6),
+    layer('battle-ropes', 128, 700, 112, 138, 0.7),
   ],
 };
 
@@ -428,24 +435,23 @@ function ProgrammeCard({
   compact?: boolean;
   className?: string;
 }) {
-  const photo = CARD_PHOTOS[ORDER.indexOf(item.href)] ?? 'prog-heart';
+  const [hue, angle, fade] = CARD_TINT[item.href] ?? CARD_TINT[ORDER[0]!]!;
   return (
     <SmartLink
       href={item.href}
       data-cursor={copy.stage.view}
       className={cn(
-        'group relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] p-5 text-cream outline-offset-4 xl:p-6',
+        'group relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-cream bg-card-ink p-5 text-cream outline-offset-4 xl:p-6',
         compact && 'rounded-[18px] p-3 xl:p-3',
         className,
       )}
+      style={{
+        backgroundImage: `linear-gradient(${angle}deg, color-mix(in srgb, ${hue} 33%, transparent) 0%, transparent ${fade}%)`,
+      }}
     >
-      <Image
-        src={photos[photo].src}
-        alt={photos[photo].alt}
-        fill
-        sizes="(min-width: 1024px) 340px, 50vw"
-        placeholder="blur"
-        className="object-cover transition-transform duration-[1.2s] ease-brand group-hover:scale-[1.04]"
+      <ProgrammeIcon
+        href={item.href}
+        className="absolute transition-transform duration-[1.2s] ease-brand group-hover:scale-[1.06]"
       />
       <span
         aria-hidden="true"
