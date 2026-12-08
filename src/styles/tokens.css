@@ -19,6 +19,7 @@
   /* 1. Palette (Figma variable in brackets) */
   --ms-navy: #22323f; /* Navy */
   --ms-navy-deep: #18242e; /* Mission section, deep navy for the live helix */
+  --ms-navy-abyss: #0f1820; /* Programmes stage: a step darker and bluer than Mission */
   --ms-navy-line: #34444f; /* Line on Navy */
   --ms-cream: #eee8e0; /* Cream */
   --ms-sand: #e4dacd; /* Sand */
