@@ -190,7 +190,7 @@ export const home: Record<Locale, HomeCopy> = {
         'and your physician recommends only what is indicated.',
       ],
       stage: {
-        title: ['Measured today.', 'Lived for decades.'],
+        title: ['Measure today.', 'Live well longer.'],
         caption: 'Every programme starts from your Longevity Assessment',
         closing: ['Your programme starts', 'with one assessment.'],
         card: 'Programme',
@@ -458,7 +458,7 @@ export const home: Record<Locale, HomeCopy> = {
         'a lekar preporučuje samo ono što je indikovano.',
       ],
       stage: {
-        title: ['Izmereno danas.', 'Živi se decenijama.'],
+        title: ['Izmerite danas.', 'Živite duže i bolje.'],
         caption: 'Svaki program počinje vašom Procenom dugovečnosti',
         closing: ['Vaš program počinje', 'jednom procenom.'],
         card: 'Program',
@@ -718,7 +718,7 @@ export const home: Record<Locale, HomeCopy> = {
         'а врач рекомендует только то, что показано.',
       ],
       stage: {
-        title: ['Измерено сегодня.', 'На десятилетия вперёд.'],
+        title: ['Измерьте сегодня.', 'Живите дольше и лучше.'],
         caption: 'Каждая программа начинается с вашей Оценки долголетия',
         closing: ['Ваша программа начинается', 'с одной оценки.'],
         card: 'Программа',

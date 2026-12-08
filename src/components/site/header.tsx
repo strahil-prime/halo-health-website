@@ -404,7 +404,7 @@ function MobileGroup({
             transition={{ duration: 0.5, ease }}
             className="overflow-hidden"
           >
-            <ul className="grid gap-1 pb-4">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-1 pb-4">
               {menu.items.map((sub, i) => (
                 <motion.li
                   key={sub.href}
@@ -430,7 +430,7 @@ function MobileGroup({
                       <span className="block font-display text-[1.25rem] leading-tight">
                         {sub.title}
                       </span>
-                      <span className="mt-0.5 block truncate text-caption text-mist">
+                      <span className="mt-0.5 line-clamp-2 text-caption text-mist">
                         {sub.line}
                       </span>
                     </span>
