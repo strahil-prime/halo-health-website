@@ -10,6 +10,14 @@ import { cn } from '@/lib/utils';
 
 const drifts = ['kenburns-a', 'kenburns-b', 'kenburns-c'] as const;
 
+export interface HeroVideo {
+  /** Full HD file, for screens wider than 900px. */
+  src: string;
+  /** Lighter 720p file for phones and small tablets. */
+  small?: string;
+  poster?: string;
+}
+
 /**
  * Hero slideshow: photographs drift slowly (Ken Burns) and hand over with a
  * long, soft crossfade. It pauses off screen and in background tabs, and
@@ -38,7 +46,7 @@ export function Slideshow({
   controls?: boolean;
   /** Where they sit. */
   controlsClassName?: string;
-  video?: { src: string; poster?: string } | null;
+  video?: HeroVideo | null;
   sizes?: string;
 }) {
   const { copy } = useLocale();
@@ -68,6 +76,25 @@ export function Slideshow({
     };
   }, []);
 
+  // The film: muted autoplay, set as properties as well as attributes (React
+  // does not write `muted` into the HTML, and iOS only autoplays muted
+  // video). It pauses off screen, in background tabs, when the visitor
+  // pauses it, and with reduced motion, where the poster stays.
+  const film = useRef<HTMLVideoElement>(null);
+  const filmPlaying =
+    Boolean(video) && !paused && visible && tabVisible && !reduce;
+  useEffect(() => {
+    const el = film.current;
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    if (filmPlaying) {
+      el.play().catch(() => {
+        // Autoplay refused (Low Power Mode, data saver): the poster stays.
+      });
+    } else el.pause();
+  }, [filmPlaying]);
+
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => {
@@ -86,15 +113,45 @@ export function Slideshow({
         className={cn('absolute inset-0 overflow-hidden', className)}
       >
         <video
+          ref={film}
           className="size-full object-cover"
-          src={video.src}
           poster={video.poster}
-          autoPlay
           muted
           loop
           playsInline
+          autoPlay
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
           aria-hidden="true"
-        />
+        >
+          {video.small ? (
+            <source
+              src={video.small}
+              type="video/mp4"
+              media="(max-width: 900px)"
+            />
+          ) : null}
+          <source src={video.src} type="video/mp4" />
+        </video>
+        {controls ? (
+          <div
+            className={cn(
+              'absolute z-10 hidden items-center gap-3 text-cream md:flex',
+              controlsClassName,
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? copy.ui.play : copy.ui.pause}
+              aria-pressed={paused}
+              className="grid size-8 place-items-center rounded-full border border-cream/40 transition-colors duration-300 hover-fine:bg-cream/15"
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          </div>
+        ) : null}
       </div>
     );
   }
