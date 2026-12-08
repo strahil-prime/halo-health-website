@@ -1,9 +1,13 @@
-import { logoMark } from '@/components/brand/logo';
+import {
+  cadieuxLogoPaths,
+  cadieuxLogoViewBox,
+} from '@/components/brand/logo-vertical';
 
 /*
- * The homepage intro, after the platform's loader: a circle draws itself, the
- * CADIEUX mark rises into it, a line of text turns around it and a soft light
- * glints across the mark before it all fades into the hero. About 3.7 s.
+ * The homepage intro: the platform's loader (halo-health apps/product
+ * intro-loader.web.tsx) on the site's navy. A circle draws itself, the
+ * CADIEUX logo rises into it, a line of text turns around it and a soft light
+ * glints across the logo before it all fades into the hero. About 3.7 s.
  *
  * It is plain markup and CSS, so it is on screen with the first paint, before
  * any JavaScript. The inline script below decides, before that paint, whether
@@ -41,8 +45,10 @@ export function introDelay() {
   return document.documentElement.classList.contains('cx-intro') ? 2.9 : 0;
 }
 
+const logoWidth = 83;
+
 export function Intro({ line }: { line: string }) {
-  const ring = `CADIEUX · ${line} · `.toUpperCase();
+  const ring = line.toUpperCase();
   return (
     <div className="cx-intro-screen" aria-hidden="true">
       <div className="cx-intro-mark">
@@ -67,10 +73,16 @@ export function Intro({ line }: { line: string }) {
           </g>
         </svg>
         <div className="cx-intro-logo">
-          <svg viewBox="0 0 23 24" width={50} height={52}>
+          <svg
+            viewBox={cadieuxLogoViewBox}
+            width={logoWidth}
+            height={Math.round((logoWidth * 967) / 1306)}
+          >
             <defs>
               <clipPath id="cx-intro-logo-shape">
-                <path d={logoMark} />
+                {cadieuxLogoPaths.map((d) => (
+                  <path key={d.slice(0, 24)} d={d} />
+                ))}
               </clipPath>
               <linearGradient id="cx-intro-shine" x1="0" x2="1" y1="0" y2="0">
                 <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -78,14 +90,18 @@ export function Intro({ line }: { line: string }) {
                 <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <path className="cx-intro-logo-base" d={logoMark} />
+            <g className="cx-intro-logo-base">
+              {cadieuxLogoPaths.map((d) => (
+                <path key={d.slice(0, 24)} d={d} />
+              ))}
+            </g>
             <g clipPath="url(#cx-intro-logo-shape)">
               <rect
                 className="cx-intro-shine"
-                x={-16}
-                y={-10}
-                width={10}
-                height={44}
+                x={-500}
+                y={-300}
+                width={560}
+                height={1600}
                 fill="url(#cx-intro-shine)"
               />
             </g>

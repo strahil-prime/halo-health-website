@@ -45,6 +45,8 @@ export interface SiteCopy {
   footer: {
     columns: { title: string; links: { label: string; href: string }[] }[];
     tagline: [string, string];
+    /** Ring text of the homepage intro, as on the platform's loader. */
+    intro: string;
     contact: string;
     emergency: string;
     rights: string;
@@ -153,6 +155,7 @@ export const site: Record<Locale, SiteCopy> = {
           ],
         },
       ],
+      intro: 'Prevention, made personal · Longevity Check · ',
       tagline: [
         'Physician-led preventive health and longevity care,',
         'in person and in everyday life.',
@@ -267,6 +270,7 @@ export const site: Record<Locale, SiteCopy> = {
           ],
         },
       ],
+      intro: 'Prevencija po vašoj meri · Longevity Check · ',
       tagline: [
         'Preventivno zdravlje i dugovečnost pod vođstvom lekara,',
         'uživo i u svakodnevnom životu.',
@@ -377,6 +381,7 @@ export const site: Record<Locale, SiteCopy> = {
           ],
         },
       ],
+      intro: 'Профилактика, созданная для вас · Longevity Check · ',
       tagline: [
         'Профилактика и долголетие под руководством врачей,',
         'очно и в повседневной жизни.',

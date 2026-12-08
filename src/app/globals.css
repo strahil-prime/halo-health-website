@@ -345,7 +345,7 @@ html.cx-intro .cx-intro-screen {
 }
 .cx-intro-circle {
   fill: none;
-  stroke: rgb(238 232 224 / 0.32);
+  stroke: rgb(238 232 224 / 0.16);
   stroke-width: 1;
   stroke-dasharray: 503;
   stroke-dashoffset: 503;
@@ -362,7 +362,7 @@ html.cx-intro .cx-intro-screen {
     cx-intro-spin 24s linear infinite;
 }
 .cx-intro-ring text {
-  fill: rgb(238 232 224 / 0.62);
+  fill: rgb(238 232 224 / 0.5);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 10.5px;
   font-weight: 500;
@@ -380,7 +380,7 @@ html.cx-intro .cx-intro-screen {
 }
 .cx-intro-logo-base {
   fill: var(--ms-cream);
-  opacity: 0.86;
+  opacity: 0.8;
 }
 .cx-intro-shine {
   transform: translateX(0) skewX(-22deg);
@@ -423,7 +423,7 @@ html.cx-intro .cx-intro-screen {
     transform: translateX(0) skewX(-22deg);
   }
   to {
-    transform: translateX(60px) skewX(-22deg);
+    transform: translateX(2400px) skewX(-22deg);
   }
 }
 @keyframes cx-intro-out {
