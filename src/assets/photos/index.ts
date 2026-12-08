@@ -11,9 +11,12 @@ import foundNourish from './found-nourish.jpg';
 import foundRest from './found-rest.jpg';
 import foundRestore from './found-restore.jpg';
 import hero from './hero.jpg';
+import hlApple from './hl-apple.jpg';
 import hlCareTeam from './hl-care-team.jpg';
+import hlConsult from './hl-consult.jpg';
 import hlHowItWorks from './hl-how-it-works.jpg';
 import hlJournal from './hl-journal.jpg';
+import hlKite from './hl-kite.jpg';
 import journalAssessment from './journal-assessment.jpg';
 import journalWalking from './journal-walking.jpg';
 import missionHelix from './mission-helix.jpg';
@@ -90,6 +93,18 @@ export const photos = {
   hero: {
     src: hero,
     alt: 'A woman in a linen robe stands on warm stone beside a steaming alpine lake at dawn.',
+  },
+  'hl-apple': {
+    src: hlApple,
+    alt: 'A young man in a white T-shirt bites a green apple, mountains behind him.',
+  },
+  'hl-consult': {
+    src: hlConsult,
+    alt: 'Two doctors at a desk in a calm, dark-blue consulting room.',
+  },
+  'hl-kite': {
+    src: hlKite,
+    alt: 'An older couple flies a kite together above a quiet sea.',
   },
   'hl-care-team': {
     src: hlCareTeam,

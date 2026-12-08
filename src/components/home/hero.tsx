@@ -155,6 +155,7 @@ function Highlights({ cards }: { cards: HomeCopy['hero']['cards'] }) {
                     alt={photo.alt}
                     fill
                     sizes="(min-width: 768px) 33vw, 80vw"
+                    quality={85}
                     placeholder="blur"
                     priority={i === 0}
                     className="object-cover transition-transform duration-[1.4s] ease-brand group-hover-fine:scale-[1.06]"
