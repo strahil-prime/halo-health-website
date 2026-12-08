@@ -115,7 +115,7 @@ export const home: Record<Locale, HomeCopy> = {
   en: {
     hero: {
       eyebrow: 'Preventive health and longevity',
-      title: ['Know your health.', "See what's next."],
+      title: ['Supercharge', 'your health'],
       cards: [
         {
           label: 'How it works',
@@ -383,7 +383,7 @@ export const home: Record<Locale, HomeCopy> = {
   sr: {
     hero: {
       eyebrow: 'Preventivno zdravlje i dugovečnost',
-      title: ['Upoznajte svoje zdravlje.', 'Saznajte šta sledi.'],
+      title: ['Osnažite', 'svoje zdravlje'],
       cards: [
         {
           label: 'Kako funkcioniše',
@@ -643,7 +643,7 @@ export const home: Record<Locale, HomeCopy> = {
   ru: {
     hero: {
       eyebrow: 'Профилактика и долголетие',
-      title: ['Знайте своё здоровье.', 'Видьте, что дальше.'],
+      title: ['Зарядите', 'своё здоровье'],
       cards: [
         {
           label: 'Как это работает',
