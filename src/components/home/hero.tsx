@@ -76,7 +76,10 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
             />
             {copy.eyebrow}
           </motion.p>
-          <h1 id="hero-title" className="mt-6 text-display md:mt-9">
+          <h1
+            id="hero-title"
+            className="mt-6 text-display max-md:text-[length:clamp(2.75rem,13.3vw,3.5rem)] md:mt-9"
+          >
             <RevealLines
               lines={copy.title}
               italic={[1]}
