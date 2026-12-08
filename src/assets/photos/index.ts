@@ -1,9 +1,11 @@
 import type { StaticImageData } from 'next/image';
+import battleRopes from './battle-ropes.jpg';
 import blueWater from './blue-water.jpg';
 import closing from './closing.jpg';
 import cuppedHands from './cupped-hands.jpg';
 import duskRidge from './dusk-ridge.jpg';
 import elderMountain from './elder-mountain.jpg';
+import focusPortrait from './focus-portrait.jpg';
 import foundMove from './found-move.jpg';
 import foundNourish from './found-nourish.jpg';
 import foundRest from './found-rest.jpg';
@@ -41,6 +43,10 @@ export interface Photo {
  * placeholder. Alt text describes what is in the picture, not the brand.
  */
 export const photos = {
+  'battle-ropes': {
+    src: battleRopes,
+    alt: 'A man trains with battle ropes in a softly lit gym.',
+  },
   'blue-water': {
     src: blueWater,
     alt: 'Clear blue water moving over pale stone.',
@@ -60,6 +66,10 @@ export const photos = {
   'elder-mountain': {
     src: elderMountain,
     alt: 'An older man with a grey beard breathes in the mountain air, eyes closed.',
+  },
+  'focus-portrait': {
+    src: focusPortrait,
+    alt: 'Close portrait of a focused young woman, half her face in frame.',
   },
   'found-move': {
     src: foundMove,
