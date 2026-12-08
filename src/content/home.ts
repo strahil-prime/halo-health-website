@@ -29,6 +29,15 @@ export interface HomeCopy {
     title: [string, string];
     items: { name: string; line: string; href: string; icon: ProgrammeIcon }[];
     bar: [string, string];
+    /** Scroll stage (Figma 159:2285): headline over the film, closing line. */
+    stage: {
+      title: [string, string];
+      caption: string;
+      closing: [string, string];
+      card: string;
+      explore: string;
+      view: string;
+    };
   };
   foundations: {
     eyebrow: string;
@@ -165,7 +174,7 @@ export const home: Record<Locale, HomeCopy> = {
         },
         {
           name: 'Sleep',
-          line: 'Treated as a foundation.',
+          line: 'Recovery, treated as a foundation.',
           href: '/programmes/sleep',
           icon: 'moon',
         },
@@ -180,6 +189,14 @@ export const home: Record<Locale, HomeCopy> = {
         'Every programme begins with the assessment,',
         'and your physician recommends only what is indicated.',
       ],
+      stage: {
+        title: ['Measured today.', 'Lived for decades.'],
+        caption: 'Every programme starts from your Longevity Assessment',
+        closing: ['Your programme starts', 'with one assessment.'],
+        card: 'Programme',
+        explore: 'Explore programme',
+        view: 'View',
+      },
     },
     foundations: {
       eyebrow: 'Lifestyle medicine',
@@ -440,6 +457,14 @@ export const home: Record<Locale, HomeCopy> = {
         'Svaki program počinje procenom,',
         'a lekar preporučuje samo ono što je indikovano.',
       ],
+      stage: {
+        title: ['Izmereno danas.', 'Živi se decenijama.'],
+        caption: 'Svaki program počinje vašom Procenom dugovečnosti',
+        closing: ['Vaš program počinje', 'jednom procenom.'],
+        card: 'Program',
+        explore: 'Pogledajte program',
+        view: 'Pogledaj',
+      },
     },
     foundations: {
       eyebrow: 'Medicina životnog stila',
@@ -692,6 +717,14 @@ export const home: Record<Locale, HomeCopy> = {
         'Каждая программа начинается с оценки,',
         'а врач рекомендует только то, что показано.',
       ],
+      stage: {
+        title: ['Измерено сегодня.', 'На десятилетия вперёд.'],
+        caption: 'Каждая программа начинается с вашей Оценки долголетия',
+        closing: ['Ваша программа начинается', 'с одной оценки.'],
+        card: 'Программа',
+        explore: 'Подробнее',
+        view: 'Открыть',
+      },
     },
     foundations: {
       eyebrow: 'Медицина образа жизни',

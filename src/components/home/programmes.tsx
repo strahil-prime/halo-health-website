@@ -1,169 +1,449 @@
 'use client';
 
+import {
+  motion,
+  useMotionTemplate,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import { photos, type PhotoKey } from '@/assets/photos';
 import { Eyebrow } from '@/components/brand/eyebrow';
-import { ArrowRight, ProgrammeGlyph } from '@/components/brand/icons';
+import { ArrowRight } from '@/components/brand/icons';
 import { Pill } from '@/components/brand/pill';
 import { SmartLink } from '@/components/brand/smart-link';
+import { Reveal, RevealLines } from '@/components/motion/reveal';
 import { useLocale } from '@/components/site/locale-provider';
-import {
-  Reveal,
-  RevealGroup,
-  RevealItem,
-  RevealLines,
-} from '@/components/motion/reveal';
 import type { HomeCopy } from '@/content/home';
 import { cn } from '@/lib/utils';
 
-type Item = HomeCopy['programmes']['items'][number];
+type Copy = HomeCopy['programmes'];
+type Item = Copy['items'][number];
 
-const thumbs: PhotoKey[] = [
-  'prog-assessment',
-  'prog-metabolic',
-  'prog-heart',
-  'prog-sleep',
-  'found-move',
+/**
+ * 04 Programmes, "scroll stage" (Figma 159:2285, states and build spec
+ * 161:2554). On desktop the section pins for about three screens: a film of
+ * spring water grows from 62% to full-bleed under the headline while the four
+ * programme cards and two depth photos drift past at their own speeds, then
+ * the closing line and the assessment button take over the full-bleed film.
+ * Phones and reduced motion get a still composition: film, then the cards.
+ */
+
+/** The stage is drawn on a 1440 × 900 frame, at the Settle state. */
+const FRAME = { w: 1440, h: 900 };
+/** Scroll progress at which every layer sits where the Figma frame has it. */
+const REST = 0.3;
+
+interface Layer {
+  href?: string;
+  photo: PhotoKey;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  speed: number;
+}
+
+const cardLayout: Record<string, Omit<Layer, 'photo'> & { photo: PhotoKey }> = {
+  '/programmes/heart-health': {
+    photo: 'prog-heart',
+    x: 96,
+    y: -70,
+    w: 300,
+    h: 400,
+    speed: 1.35,
+  },
+  '/programmes/metabolic-health': {
+    photo: 'prog-metabolic',
+    x: 1084,
+    y: -60,
+    w: 320,
+    h: 400,
+    speed: 1.15,
+  },
+  '/programmes/sleep': {
+    photo: 'prog-sleep',
+    x: 184,
+    y: 620,
+    w: 300,
+    h: 400,
+    speed: 1.25,
+  },
+  '/programmes/strength-and-mobility': {
+    photo: 'found-move',
+    x: 1000,
+    y: 640,
+    w: 320,
+    h: 420,
+    speed: 1.45,
+  },
+};
+const order = Object.keys(cardLayout);
+
+const depth: Layer[] = [
+  { photo: 'stone-fountain', x: 700, y: -150, w: 180, h: 260, speed: 0.6 },
+  { photo: 'elder-mountain', x: 594, y: 770, w: 220, h: 270, speed: 0.7 },
 ];
 
-/** Programmes (Figma "04 Programmes" 140:701): a 3×3 chequerboard. */
-export function Programmes({ copy }: { copy: HomeCopy['programmes'] }) {
-  const { copy: site } = useLocale();
-  const [a, b, c, d, e] = copy.items as [Item, Item, Item, Item, Item];
+export function Programmes({ copy }: { copy: Copy }) {
+  const cards = order
+    .map((href) => copy.items.find((i) => i.href === href))
+    .filter((i): i is Item => Boolean(i));
   return (
-    <section
-      aria-labelledby="programmes-title"
-      className="theme-sand section-y"
-    >
-      <div className="container-page">
-        <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Eyebrow>{copy.eyebrow}</Eyebrow>
-            <h2 id="programmes-title" className="mt-5 text-h2 md:mt-6">
-              <RevealLines lines={copy.title} />
-            </h2>
-          </div>
-          <Reveal delay={0.2}>
-            <Pill href="/programmes" variant="outline">
-              {site.cta.allProgrammes}
-            </Pill>
-          </Reveal>
-        </div>
-
-        {/* Desktop and tablet: chequerboard */}
-        <RevealGroup
-          className="mt-14 hidden grid-cols-3 gap-[9px] md:grid"
-          stagger={0.07}
-        >
-          <ProgrammeCard item={a} />
-          <PhotoTile photo="prog-assessment" />
-          <ProgrammeCard item={b} />
-          <PhotoTile photo="prog-metabolic" />
-          <ProgrammeCard item={c} />
-          <PhotoTile photo="prog-heart" />
-          <ProgrammeCard item={d} />
-          <PhotoTile photo="prog-sleep" />
-          <ProgrammeCard item={e} />
-        </RevealGroup>
-
-        {/* Phones: compact rows (Figma mobile 141:892) */}
-        <RevealGroup
-          as="ol"
-          className="mt-10 grid gap-2.5 md:hidden"
-          stagger={0.06}
-        >
-          {copy.items.map((item, i) => (
-            <RevealItem as="li" key={item.href}>
-              <SmartLink
-                href={item.href}
-                className="flex items-center gap-4 rounded-2xl bg-card p-2.5 pr-4 transition-transform active:scale-[0.98]"
-              >
-                <span className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-xl">
-                  <Image
-                    src={photos[thumbs[i] ?? 'prog-assessment'].src}
-                    alt=""
-                    fill
-                    sizes="72px"
-                    placeholder="blur"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="flex-1">
-                  <span className="block text-caption text-muted-foreground">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="block text-title">{item.name}</span>
-                  <span className="mt-0.5 block text-caption text-muted-foreground">
-                    {item.line}
-                  </span>
-                </span>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-navy/20">
-                  <ArrowRight className="size-3.5" />
-                </span>
-              </SmartLink>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-
-        <Reveal className="mt-[9px] flex flex-col gap-5 rounded-2xl bg-card p-5 md:flex-row md:items-center md:justify-between md:py-3.5 md:pr-3.5 md:pl-5">
-          <p className="font-display text-[1.375rem] leading-[1.08] md:text-[1.75rem]">
-            {copy.bar[0]}
-            <br className="hidden md:block" /> {copy.bar[1]}
-          </p>
-          <Pill
-            href="platform:assessment"
-            size="md"
-            className="self-start md:self-auto"
-          >
-            {site.cta.assessment}
-          </Pill>
-        </Reveal>
+    <section aria-labelledby="programmes-title" className="theme-navy">
+      <h2 id="programmes-title" className="sr-only">
+        {copy.eyebrow}
+      </h2>
+      {/* Desktop with motion: the pinned stage */}
+      <div className="hidden lg:motion-safe:block">
+        <Stage copy={copy} cards={cards} />
       </div>
+      {/* Phones, tablets and reduced motion: the still composition */}
+      <div className="lg:motion-safe:hidden">
+        <Still copy={copy} cards={cards} />
+      </div>
+      <Footer copy={copy} />
     </section>
   );
 }
 
-function ProgrammeCard({ item }: { item: Item }) {
-  const { copy } = useLocale();
+/* -------------------------------------------------------------------------- */
+/* Desktop stage                                                              */
+/* -------------------------------------------------------------------------- */
+
+function useViewport() {
+  const [size, setSize] = useState({ w: 1440, h: 900 });
+  useEffect(() => {
+    const read = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    read();
+    window.addEventListener('resize', read);
+    return () => window.removeEventListener('resize', read);
+  }, []);
+  return size;
+}
+
+function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { copy: site } = useLocale();
+  const { w, h } = useViewport();
+  const { scrollYProgress: p } = useScroll({
+    target: ref,
+    offset: ['start start', 'end end'],
+  });
+  // The 1440 × 900 frame is scaled to fit the screen and centred.
+  const s = Math.min(w / FRAME.w, h / FRAME.h);
+  const ox = (w - FRAME.w * s) / 2;
+  const oy = (h - FRAME.h * s) / 2;
+
+  // Film: 0.62 → 1 → 1.27 → full-bleed, drawn as a clip on a full-screen
+  // picture so the photo never rescales, only the window onto it.
+  const fw = useTransform(
+    p,
+    [0, REST, 0.7, 0.9],
+    [546 * s, 880 * s, 1120 * s, w],
+  );
+  const fh = useTransform(
+    p,
+    [0, REST, 0.7, 0.9],
+    [360 * s, 580 * s, 700 * s, h],
+  );
+  const insetX = useTransform(fw, (v) => Math.max(0, (w - v) / 2));
+  const insetY = useTransform(fh, (v) => Math.max(0, (h - v) / 2));
+  const radius = useTransform(p, [0.7, 0.9], [24, 0]);
+  const clip = useMotionTemplate`inset(${insetY}px ${insetX}px round ${radius}px)`;
+  // The picture is scaled with the window so it is framed like the design
+  // (hands whole in the small film), reaching 1 at full-bleed.
+  const filmZoom = useTransform(fw, (v) => (v / w) * 1.04);
+  const filmTop = useTransform(insetY, (v) => v);
+  const filmBottom = useTransform(insetY, (v) => v);
+
+  // Headline: rises 40px and fades in (10–30%), fades out (80–92%).
+  const headOpacity = useTransform(p, [0.1, REST, 0.8, 0.92], [0, 1, 1, 0]);
+  const headY = useTransform(p, [0.1, REST], [40 * s, 0]);
+  // Film chrome (eyebrow on the film, caption) and the closing line.
+  const captionOpacity = useTransform(p, [0.15, REST, 0.72, 0.8], [0, 1, 1, 0]);
+  const closingOpacity = useTransform(p, [0.86, 0.95], [0, 1]);
+  const closingY = useTransform(p, [0.86, 0.95], [30, 0]);
+  const closingEvents = useTransform(p, (v) => (v > 0.9 ? 'auto' : 'none'));
+
   return (
-    <RevealItem>
-      <SmartLink
-        href={item.href}
-        data-cursor={copy.cta.explore}
-        className="group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-2xl bg-card px-6 text-center transition-[background-color] duration-700 ease-brand hover-fine:bg-[#f4f0ea]"
-      >
-        <ProgrammeGlyph
-          name={item.icon}
-          className="size-6 transition-transform duration-700 ease-brand group-hover-fine:-translate-y-1 [&_.glyph-path]:[stroke-dasharray:1] [&_.glyph-path]:[stroke-dashoffset:0] group-hover-fine:[&_.glyph-path]:animate-[glyph-draw_1.4s_var(--ease-out)]"
-        />
-        <span className="mt-5 max-w-[12rem] text-h3">{item.name}</span>
-        <span className="mt-4 text-label">{item.line}</span>
-        <span
-          className={cn(
-            'absolute bottom-7 flex translate-y-3 items-center gap-1.5 text-label opacity-0 transition-[opacity,transform] duration-500 ease-brand',
-            'group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-hover-fine:translate-y-0 group-hover-fine:opacity-100',
-          )}
+    <div ref={ref} className="relative h-[320vh]">
+      <div className="sticky top-0 h-svh overflow-hidden bg-navy-deep">
+        {/* Depth photos, behind the film */}
+        {depth.map((layer) => (
+          <Floating key={layer.photo} layer={layer} p={p} s={s} ox={ox} oy={oy}>
+            <Image
+              src={photos[layer.photo].src}
+              alt=""
+              fill
+              sizes="240px"
+              placeholder="blur"
+              className="rounded-[20px] object-cover"
+            />
+          </Floating>
+        ))}
+
+        {/* Film */}
+        <motion.div
+          className="absolute inset-0 overflow-hidden"
+          style={{ clipPath: clip }}
         >
-          {copy.cta.explore}
-          <ArrowRight className="size-3.5" />
+          <motion.div className="absolute inset-0" style={{ scale: filmZoom }}>
+            <Image
+              src={photos['cupped-hands'].src}
+              alt={photos['cupped-hands'].alt}
+              fill
+              sizes="100vw"
+              placeholder="blur"
+              className="object-cover motion-safe:animate-[film-drift_14s_ease-in-out_infinite_alternate]"
+            />
+          </motion.div>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.45)_0%,rgb(23_36_48/0.3)_45%,rgb(23_36_48/0.7)_100%)]" />
+          <motion.div
+            className="absolute inset-x-0 flex justify-center pt-8"
+            style={{ top: filmTop }}
+          >
+            <Eyebrow className="text-cream">{copy.eyebrow}</Eyebrow>
+          </motion.div>
+          <motion.p
+            className="absolute inset-x-0 pb-6 text-center text-caption text-cream/85"
+            style={{ bottom: filmBottom, opacity: captionOpacity }}
+          >
+            {copy.stage.caption}
+          </motion.p>
+          {/* Closing line on the full-bleed film */}
+          <motion.div
+            className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center"
+            style={{
+              opacity: closingOpacity,
+              y: closingY,
+              pointerEvents: closingEvents,
+            }}
+          >
+            <p className="font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.94] tracking-[-0.015em] text-cream">
+              {copy.stage.closing[0]}
+              <br />
+              {copy.stage.closing[1]}
+            </p>
+            <Pill href="platform:assessment" variant="cream" className="mt-10">
+              {site.cta.assessment}
+            </Pill>
+          </motion.div>
+        </motion.div>
+
+        {/* Headline over the film */}
+        <motion.p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display leading-[0.92] tracking-[-0.02em] text-cream"
+          style={{
+            opacity: headOpacity,
+            y: headY,
+            fontSize: `${140 * s}px`,
+          }}
+        >
+          {copy.stage.title[0]}
+          <br />
+          {copy.stage.title[1]}
+        </motion.p>
+        <span className="sr-only">
+          {copy.stage.title[0]} {copy.stage.title[1]}
         </span>
-      </SmartLink>
-    </RevealItem>
+
+        {/* Programme cards, in front */}
+        {cards.map((item, i) => {
+          const layer = cardLayout[item.href];
+          if (!layer) return null;
+          return (
+            <Floating
+              key={item.href}
+              layer={layer}
+              p={p}
+              s={s}
+              ox={ox}
+              oy={oy}
+              front
+            >
+              <ProgrammeCard item={item} index={i} copy={copy} />
+            </Floating>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
-function PhotoTile({ photo }: { photo: PhotoKey }) {
-  const p = photos[photo];
+/** A layer that drifts upward at its own speed, sized to the stage scale. */
+function Floating({
+  layer,
+  p,
+  s,
+  ox,
+  oy,
+  front,
+  children,
+}: {
+  layer: Layer;
+  p: MotionValue<number>;
+  s: number;
+  ox: number;
+  oy: number;
+  front?: boolean;
+  children: React.ReactNode;
+}) {
+  // translateY runs from +60% to −120% of the frame height times the speed,
+  // and is zero at REST so the Settle state matches the design exactly.
+  const travel = FRAME.h * s * 1.8 * layer.speed;
+  const y = useTransform(p, [0, 1], [travel * REST, -travel * (1 - REST)]);
   return (
-    <RevealItem className="relative aspect-square overflow-hidden rounded-2xl">
+    <motion.div
+      className={cn('absolute', front ? 'z-10' : 'z-0')}
+      style={{
+        left: ox + layer.x * s,
+        top: oy + layer.y * s,
+        width: layer.w * s,
+        height: layer.h * s,
+        y,
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Card                                                                       */
+/* -------------------------------------------------------------------------- */
+
+function ProgrammeCard({
+  item,
+  index,
+  copy,
+  className,
+}: {
+  item: Item;
+  index: number;
+  copy: Copy;
+  className?: string;
+}) {
+  const photo = cardLayout[item.href]?.photo ?? 'prog-heart';
+  return (
+    <SmartLink
+      href={item.href}
+      data-cursor={copy.stage.view}
+      className={cn(
+        'group relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] p-5 text-cream outline-offset-4 xl:p-6',
+        className,
+      )}
+    >
       <Image
-        src={p.src}
-        alt={p.alt}
+        src={photos[photo].src}
+        alt={photos[photo].alt}
         fill
-        sizes="(min-width: 1440px) 400px, 33vw"
+        sizes="(min-width: 1024px) 340px, 50vw"
         placeholder="blur"
-        className="object-cover transition-transform duration-[1.6s] ease-brand hover-fine:scale-[1.05]"
+        className="object-cover transition-transform duration-[1.2s] ease-brand group-hover:scale-[1.04]"
       />
-    </RevealItem>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.28)_0%,rgb(23_36_48/0)_35%,rgb(23_36_48/0.05)_55%,rgb(23_36_48/0.86)_100%)]"
+      />
+      <span className="relative flex items-start justify-between text-[0.75rem] leading-tight font-medium tracking-[0.12em]">
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        <span className="text-[0.6875rem] uppercase max-md:hidden">
+          {copy.stage.card}
+        </span>
+      </span>
+      <span className="relative flex flex-col gap-2">
+        <span className="font-display text-[1.375rem] leading-[1.04] font-medium tracking-[-0.005em] md:text-[clamp(1.5rem,2.2vw,2rem)]">
+          {item.name}
+        </span>
+        <span className="text-[0.8125rem] leading-[1.45] md:text-[0.875rem] md:leading-[1.55]">
+          {item.line}
+        </span>
+        <span className="flex items-center gap-2 pt-1 text-[0.875rem] font-medium md:pt-2">
+          <span className="max-md:sr-only">{copy.stage.explore}</span>
+          <ArrowRight className="size-3.5 transition-transform duration-500 ease-brand group-hover:translate-x-1" />
+        </span>
+      </span>
+    </SmartLink>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Still composition: phones, tablets, reduced motion                         */
+/* -------------------------------------------------------------------------- */
+
+function Still({ copy, cards }: { copy: Copy; cards: Item[] }) {
+  return (
+    <div className="bg-navy-deep pt-16 pb-4 md:pt-24">
+      <div className="container-page">
+        <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[24px] md:aspect-[16/10]">
+          <Image
+            src={photos['cupped-hands'].src}
+            alt={photos['cupped-hands'].alt}
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover motion-safe:animate-[film-drift_14s_ease-in-out_infinite_alternate]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.45)_0%,rgb(23_36_48/0.3)_45%,rgb(23_36_48/0.7)_100%)]" />
+          <div className="absolute inset-0 flex flex-col items-center justify-between px-5 py-6 text-center text-cream md:py-9">
+            <Eyebrow>{copy.eyebrow}</Eyebrow>
+            <p className="font-display text-[clamp(2.5rem,10vw,7rem)] leading-[0.92] tracking-[-0.02em] text-balance">
+              <RevealLines lines={copy.stage.title} />
+            </p>
+            <p className="max-w-[18rem] text-caption text-cream/85 md:max-w-none">
+              {copy.stage.caption}
+            </p>
+          </div>
+        </Reveal>
+        <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-5 lg:grid-cols-4">
+          {cards.map((item, i) => (
+            <li key={item.href} className={cn(i % 2 === 1 && 'mt-10 md:mt-16')}>
+              <Reveal delay={0.08 * i} className="aspect-[3/4]">
+                <ProgrammeCard
+                  item={item}
+                  index={i}
+                  copy={copy}
+                  className="p-3.5 md:p-6"
+                />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Footer row                                                                 */
+/* -------------------------------------------------------------------------- */
+
+function Footer({ copy }: { copy: Copy }) {
+  const { copy: site } = useLocale();
+  return (
+    <div className="bg-navy-deep pb-24 md:pb-36">
+      <div className="container-page">
+        <div className="border-t border-navy-line pt-10 md:pt-14">
+          <Reveal className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+            <p className="font-display text-[1.5rem] leading-[1.08] font-medium tracking-[-0.005em] md:text-[1.75rem]">
+              {copy.bar[0]}
+              <br className="hidden md:block" /> {copy.bar[1]}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Pill href="/programmes" variant="outline">
+                {site.cta.allProgrammes}
+              </Pill>
+              <Pill href="platform:assessment" variant="cream">
+                {site.cta.assessment}
+              </Pill>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </div>
   );
 }
