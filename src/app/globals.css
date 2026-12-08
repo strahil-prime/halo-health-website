@@ -312,3 +312,130 @@
     transform: scale(1.08) translate3d(0.8%, -0.6%, 0);
   }
 }
+
+/* ------------------------------------------------------------------------ */
+/* Homepage intro (src/components/motion/intro.tsx), after the platform's   */
+/* loader. Hidden unless the head script added .cx-intro to <html>.         */
+/* ------------------------------------------------------------------------ */
+.cx-intro-screen {
+  display: none;
+}
+html.cx-intro {
+  overflow: hidden;
+}
+html.cx-intro .cx-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ms-navy-deep);
+  animation: cx-intro-out 675ms cubic-bezier(0.65, 0, 0.35, 1) 3000ms both;
+}
+.cx-intro-mark {
+  position: relative;
+  width: 248px;
+  height: 248px;
+}
+.cx-intro-mark > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.cx-intro-circle {
+  fill: none;
+  stroke: rgb(238 232 224 / 0.32);
+  stroke-width: 1;
+  stroke-dasharray: 503;
+  stroke-dashoffset: 503;
+  transform: rotate(-90deg);
+  transform-origin: 124px 124px;
+  animation:
+    cx-intro-draw 1200ms cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards,
+    cx-intro-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+.cx-intro-ring {
+  transform-origin: 124px 124px;
+  animation:
+    cx-intro-fade 1050ms cubic-bezier(0.22, 1, 0.36, 1) 975ms both,
+    cx-intro-spin 24s linear infinite;
+}
+.cx-intro-ring text {
+  fill: rgb(238 232 224 / 0.62);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+}
+.cx-intro-logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cx-intro-logo > svg {
+  animation: cx-intro-reveal 1125ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+}
+.cx-intro-logo-base {
+  fill: var(--ms-cream);
+  opacity: 0.86;
+}
+.cx-intro-shine {
+  transform: translateX(0) skewX(-22deg);
+  animation: cx-intro-shine 975ms cubic-bezier(0.45, 0, 0.25, 1) 1875ms both;
+}
+@keyframes cx-intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cx-intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cx-intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cx-intro-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px) scale(0.96);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes cx-intro-shine {
+  from {
+    transform: translateX(0) skewX(-22deg);
+  }
+  to {
+    transform: translateX(60px) skewX(-22deg);
+  }
+}
+@keyframes cx-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(4px);
+    transform: scale(1.03);
+  }
+}
+@media (min-width: 768px) {
+  .cx-intro-mark {
+    transform: scale(1.3);
+  }
+}

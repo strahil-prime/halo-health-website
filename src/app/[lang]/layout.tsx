@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { CursorFollower } from '@/components/motion/cursor';
+import { Intro, IntroScript } from '@/components/motion/intro';
 import { PageCurtain } from '@/components/motion/curtain';
 import { MotionProvider } from '@/components/motion/motion-provider';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
@@ -8,6 +9,7 @@ import { Footer } from '@/components/site/footer';
 import { Header } from '@/components/site/header';
 import { LocaleProvider } from '@/components/site/locale-provider';
 import { StickyCta } from '@/components/site/sticky-cta';
+import { home } from '@/content/home';
 import { site } from '@/content/site';
 import { env } from '@/lib/env';
 import { isLocale, localeMeta, locales } from '@/lib/i18n';
@@ -51,8 +53,9 @@ export default async function RootLayout({
   if (!isLocale(lang)) notFound();
   const copy = site[lang];
   return (
-    <html lang={localeMeta[lang].htmlLang}>
+    <html lang={localeMeta[lang].htmlLang} suppressHydrationWarning>
       <head>
+        <IntroScript />
         <link
           rel="preload"
           href="/fonts/cormorant-garamond-latin-wght-normal.woff2"
@@ -69,6 +72,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <Intro line={home[lang].hero.eyebrow} />
         <LocaleProvider value={{ lang, copy, available: locales }}>
           <a
             href="#main"

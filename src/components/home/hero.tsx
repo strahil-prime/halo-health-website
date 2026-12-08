@@ -7,13 +7,14 @@ import {
   useTransform,
 } from 'motion/react';
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { photos } from '@/assets/photos';
 import { ArrowUpRight } from '@/components/brand/icons';
 import { Pill } from '@/components/brand/pill';
 import { SmartLink } from '@/components/brand/smart-link';
 import { useLocale } from '@/components/site/locale-provider';
 import { Magnetic } from '@/components/motion/magnetic';
+import { introDelay } from '@/components/motion/intro';
 import { ease, RevealLines } from '@/components/motion/reveal';
 import { Slideshow } from '@/components/motion/slideshow';
 import { heroVideo, homePhotos, type HomeCopy } from '@/content/home';
@@ -28,6 +29,8 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
   const { copy: site } = useLocale();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  // Entrances start as the intro fades, when it plays.
+  const [wait] = useState(introDelay);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
@@ -68,7 +71,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
             className="flex items-center gap-2 text-label"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease }}
+            transition={{ duration: 1, delay: wait + 0.2, ease }}
           >
             <span
               aria-hidden="true"
@@ -84,7 +87,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
               lines={copy.title}
               italic={[1]}
               immediate
-              delay={0.35}
+              delay={wait + 0.35}
               stagger={0.14}
             />
           </h1>
@@ -92,7 +95,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
             className="pointer-events-auto mt-8 flex flex-col items-center gap-3 sm:flex-row md:mt-9"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.85, ease }}
+            transition={{ duration: 1, delay: wait + 0.85, ease }}
           >
             <Magnetic strength={0.25}>
               <Pill href="platform:assessment" variant="cream">
@@ -114,6 +117,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
 }
 
 function Highlights({ cards }: { cards: HomeCopy['hero']['cards'] }) {
+  const [wait] = useState(introDelay);
   return (
     <section
       aria-label="Highlights"
@@ -123,7 +127,7 @@ function Highlights({ cards }: { cards: HomeCopy['hero']['cards'] }) {
         className="no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:container-page md:gap-0 md:overflow-visible"
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: 1, ease }}
+        transition={{ duration: 1.2, delay: wait + 1, ease }}
       >
         <div className="flex gap-3 md:grid md:w-full md:grid-cols-3 md:gap-0 md:overflow-hidden md:rounded-3xl">
           {cards.map((card, i) => {
