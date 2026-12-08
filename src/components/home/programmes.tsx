@@ -31,13 +31,10 @@ type Item = Copy['items'][number];
  * Phones and reduced motion get a still composition: film, then the cards.
  */
 
-/** The stage is drawn on a 1440 × 900 frame, at the Settle state. */
-const FRAME = { w: 1440, h: 900 };
 /** Scroll progress at which every layer sits where the Figma frame has it. */
 const REST = 0.3;
 
 interface Layer {
-  href?: string;
   photo: PhotoKey;
   x: number;
   y: number;
@@ -46,62 +43,99 @@ interface Layer {
   speed: number;
 }
 
-const cardLayout: Record<string, Omit<Layer, 'photo'> & { photo: PhotoKey }> = {
-  '/programmes/heart-health': {
-    photo: 'prog-heart',
-    x: 96,
-    y: -70,
-    w: 300,
-    h: 400,
-    speed: 1.35,
-  },
-  '/programmes/metabolic-health': {
-    photo: 'prog-metabolic',
-    x: 1084,
-    y: -60,
-    w: 320,
-    h: 400,
-    speed: 1.15,
-  },
-  '/programmes/sleep': {
-    photo: 'prog-sleep',
-    x: 184,
-    y: 620,
-    w: 300,
-    h: 400,
-    speed: 1.25,
-  },
-  '/programmes/strength-and-mobility': {
-    photo: 'found-move',
-    x: 1000,
-    y: 640,
-    w: 320,
-    h: 420,
-    speed: 1.45,
-  },
-};
-const order = Object.keys(cardLayout);
+interface Layout {
+  /** The frame the stage is drawn on, at the Settle state. */
+  frame: { w: number; h: number };
+  /** Film sizes at Enter, Settle and Drift; it then goes full-bleed. */
+  film: [number, number][];
+  /** Headline size in frame pixels. */
+  headline: number;
+  cards: Record<string, Layer>;
+  depth: Layer[];
+}
 
-const depth: Layer[] = [
-  { photo: 'stone-fountain', x: 700, y: -150, w: 180, h: 260, speed: 0.6 },
-  { photo: 'elder-mountain', x: 594, y: 770, w: 220, h: 270, speed: 0.7 },
+const ORDER = [
+  '/programmes/heart-health',
+  '/programmes/metabolic-health',
+  '/programmes/sleep',
+  '/programmes/strength-and-mobility',
+];
+const CARD_PHOTOS: PhotoKey[] = [
+  'prog-heart',
+  'prog-metabolic',
+  'prog-sleep',
+  'found-move',
 ];
 
+const layer = (
+  photo: PhotoKey,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  speed: number,
+): Layer => ({ photo, x, y, w, h, speed });
+
+/** Desktop: the Figma Settle state (1440 × 900, 161:2595). */
+const desktop: Layout = {
+  frame: { w: 1440, h: 900 },
+  film: [
+    [546, 360],
+    [880, 580],
+    [1120, 700],
+  ],
+  headline: 140,
+  cards: {
+    [ORDER[0]!]: layer('prog-heart', 96, -70, 300, 400, 1.35),
+    [ORDER[1]!]: layer('prog-metabolic', 1084, -60, 320, 400, 1.15),
+    [ORDER[2]!]: layer('prog-sleep', 184, 620, 300, 400, 1.25),
+    [ORDER[3]!]: layer('found-move', 1000, 640, 320, 420, 1.45),
+  },
+  depth: [
+    layer('stone-fountain', 700, -150, 180, 260, 0.6),
+    layer('elder-mountain', 594, 770, 220, 270, 0.7),
+  ],
+};
+
+/**
+ * Phones: the same story on a 390 × 780 portrait frame. The film is
+ * portrait, the cards are smaller and alternate sides as they pass.
+ */
+const phone: Layout = {
+  frame: { w: 390, h: 720 },
+  film: [
+    [200, 260],
+    [320, 430],
+    [360, 560],
+  ],
+  headline: 50,
+  cards: {
+    [ORDER[0]!]: layer('prog-heart', 14, 16, 156, 208, 1.35),
+    [ORDER[1]!]: layer('prog-metabolic', 214, 84, 162, 208, 1.15),
+    [ORDER[2]!]: layer('prog-sleep', 20, 560, 156, 208, 1.25),
+    [ORDER[3]!]: layer('found-move', 208, 620, 166, 220, 1.45),
+  },
+  depth: [
+    layer('stone-fountain', 236, -120, 96, 136, 0.6),
+    layer('elder-mountain', 128, 700, 112, 136, 0.7),
+  ],
+};
+
 export function Programmes({ copy }: { copy: Copy }) {
-  const cards = order
-    .map((href) => copy.items.find((i) => i.href === href))
-    .filter((i): i is Item => Boolean(i));
+  const cards = ORDER.map((href) =>
+    copy.items.find((i) => i.href === href),
+  ).filter((i): i is Item => Boolean(i));
   return (
     <section aria-labelledby="programmes-title" className="theme-navy">
       <h2 id="programmes-title" className="sr-only">
         {copy.eyebrow}
       </h2>
-      {/* Desktop with motion: the pinned stage */}
-      <div className="hidden lg:motion-safe:block">
+      {/* With motion: the pinned stage, on every screen size */}
+      <div className="hidden motion-safe:block">
         <Stage copy={copy} cards={cards} />
       </div>
-      {/* Phones, tablets and reduced motion: the still composition */}
-      <div className="lg:motion-safe:hidden">
+      {/* Reduced motion: the still composition */}
+      <div className="motion-safe:hidden">
         <Still copy={copy} cards={cards} />
       </div>
       <Footer copy={copy} />
@@ -113,27 +147,48 @@ export function Programmes({ copy }: { copy: Copy }) {
 /* Desktop stage                                                              */
 /* -------------------------------------------------------------------------- */
 
-function useViewport() {
+/**
+ * The stage's own size. It is 100svh tall, so it does not jump while the
+ * iOS address bar slides in and out during the scroll.
+ */
+function useStageSize(ref: React.RefObject<HTMLDivElement | null>) {
   const [size, setSize] = useState({ w: 1440, h: 900 });
   useEffect(() => {
-    const read = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      setSize((s) => (s.w === w && s.h === h ? s : { w, h }));
+    };
     read();
-    window.addEventListener('resize', read);
-    return () => window.removeEventListener('resize', read);
-  }, []);
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
   return size;
 }
 
 function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const { copy: site } = useLocale();
-  const { w, h } = useViewport();
+  const { w, h } = useStageSize(stage);
+  // Portrait screens get the phone layout.
+  const L = w / h < 0.85 ? phone : desktop;
+  const FRAME = L.frame;
+  const [f0, f1, f2] = L.film as [
+    [number, number],
+    [number, number],
+    [number, number],
+  ];
   const { scrollYProgress: p } = useScroll({
     target: ref,
     offset: ['start start', 'end end'],
   });
-  // The 1440 × 900 frame is scaled to fit the screen and centred.
-  const s = Math.min(w / FRAME.w, h / FRAME.h);
+  // Desktop: the frame is scaled to fit the screen and centred. Phones: it
+  // fills the width, and the drift covers any spare height.
+  const s = L === phone ? w / FRAME.w : Math.min(w / FRAME.w, h / FRAME.h);
   const ox = (w - FRAME.w * s) / 2;
   const oy = (h - FRAME.h * s) / 2;
 
@@ -142,12 +197,12 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const fw = useTransform(
     p,
     [0, REST, 0.7, 0.9],
-    [546 * s, 880 * s, 1120 * s, w],
+    [f0[0] * s, f1[0] * s, f2[0] * s, w],
   );
   const fh = useTransform(
     p,
     [0, REST, 0.7, 0.9],
-    [360 * s, 580 * s, 700 * s, h],
+    [f0[1] * s, f1[1] * s, f2[1] * s, h],
   );
   const insetX = useTransform(fw, (v) => Math.max(0, (w - v) / 2));
   const insetY = useTransform(fh, (v) => Math.max(0, (h - v) / 2));
@@ -155,13 +210,17 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const clip = useMotionTemplate`inset(${insetY}px ${insetX}px round ${radius}px)`;
   // The picture is scaled with the window so it is framed like the design
   // (hands whole in the small film), reaching 1 at full-bleed.
-  const filmZoom = useTransform(fw, (v) => (v / w) * 1.04);
+  // The photo is square, so it covers a box by its longer side.
+  const filmZoom = useTransform(
+    [fw, fh],
+    ([a, b]: number[]) => (Math.max(a!, b!) / Math.max(w, h)) * 1.04,
+  );
   const filmTop = useTransform(insetY, (v) => v);
   const filmBottom = useTransform(insetY, (v) => v);
 
   // Headline: rises 40px and fades in (10–30%), fades out (80–92%).
   const headOpacity = useTransform(p, [0.1, REST, 0.8, 0.92], [0, 1, 1, 0]);
-  const headY = useTransform(p, [0.1, REST], [40 * s, 0]);
+  const headY = useTransform(p, [0.1, REST], [(L.headline / 3.5) * s, 0]);
   // Film chrome (eyebrow on the film, caption) and the closing line.
   const captionOpacity = useTransform(p, [0.15, REST, 0.72, 0.8], [0, 1, 1, 0]);
   const closingOpacity = useTransform(p, [0.86, 0.95], [0, 1]);
@@ -170,10 +229,21 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
 
   return (
     <div ref={ref} className="relative h-[320vh]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-navy-deep">
+      <div
+        ref={stage}
+        className="sticky top-0 h-svh overflow-hidden bg-navy-deep"
+      >
         {/* Depth photos, behind the film */}
-        {depth.map((layer) => (
-          <Floating key={layer.photo} layer={layer} p={p} s={s} ox={ox} oy={oy}>
+        {L.depth.map((layer) => (
+          <Floating
+            key={layer.photo}
+            layer={layer}
+            p={p}
+            s={s}
+            ox={ox}
+            oy={oy}
+            frameH={FRAME.h}
+          >
             <Image
               src={photos[layer.photo].src}
               alt=""
@@ -208,7 +278,7 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
             <Eyebrow className="text-cream">{copy.eyebrow}</Eyebrow>
           </motion.div>
           <motion.p
-            className="absolute inset-x-0 pb-6 text-center text-caption text-cream/85"
+            className="absolute inset-x-0 mx-auto max-w-[min(30rem,80vw)] pb-6 text-center text-caption text-balance text-cream/85"
             style={{ bottom: filmBottom, opacity: captionOpacity }}
           >
             {copy.stage.caption}
@@ -222,10 +292,13 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
               pointerEvents: closingEvents,
             }}
           >
-            <p className="font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.94] tracking-[-0.015em] text-cream">
-              {copy.stage.closing[0]}
-              <br />
-              {copy.stage.closing[1]}
+            <p className="font-display text-[clamp(2.125rem,8.5vw,6.75rem)] leading-[0.94] tracking-[-0.015em] text-cream">
+              <span className="block text-balance">
+                {copy.stage.closing[0]}
+              </span>
+              <span className="block text-balance">
+                {copy.stage.closing[1]}
+              </span>
             </p>
             <Pill href="platform:assessment" variant="cream" className="mt-10">
               {site.cta.assessment}
@@ -240,7 +313,7 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
           style={{
             opacity: headOpacity,
             y: headY,
-            fontSize: `${140 * s}px`,
+            fontSize: `${L.headline * s}px`,
           }}
         >
           {copy.stage.title[0]}
@@ -253,10 +326,11 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
 
         {/* Programme cards, in front */}
         {cards.map((item, i) => {
-          const layer = cardLayout[item.href];
+          const layer = L.cards[item.href];
           if (!layer) return null;
           return (
             <Floating
+              frameH={FRAME.h}
               key={item.href}
               layer={layer}
               p={p}
@@ -265,7 +339,12 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
               oy={oy}
               front
             >
-              <ProgrammeCard item={item} index={i} copy={copy} />
+              <ProgrammeCard
+                item={item}
+                index={i}
+                copy={copy}
+                compact={L === phone}
+              />
             </Floating>
           );
         })}
@@ -282,6 +361,7 @@ function Floating({
   ox,
   oy,
   front,
+  frameH,
   children,
 }: {
   layer: Layer;
@@ -290,11 +370,12 @@ function Floating({
   ox: number;
   oy: number;
   front?: boolean;
+  frameH: number;
   children: React.ReactNode;
 }) {
   // translateY runs from +60% to −120% of the frame height times the speed,
   // and is zero at REST so the Settle state matches the design exactly.
-  const travel = FRAME.h * s * 1.8 * layer.speed;
+  const travel = frameH * s * 1.8 * layer.speed;
   const y = useTransform(p, [0, 1], [travel * REST, -travel * (1 - REST)]);
   return (
     <motion.div
@@ -320,20 +401,23 @@ function ProgrammeCard({
   item,
   index,
   copy,
+  compact,
   className,
 }: {
   item: Item;
   index: number;
   copy: Copy;
+  compact?: boolean;
   className?: string;
 }) {
-  const photo = cardLayout[item.href]?.photo ?? 'prog-heart';
+  const photo = CARD_PHOTOS[ORDER.indexOf(item.href)] ?? 'prog-heart';
   return (
     <SmartLink
       href={item.href}
       data-cursor={copy.stage.view}
       className={cn(
         'group relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] p-5 text-cream outline-offset-4 xl:p-6',
+        compact && 'rounded-[18px] p-3 xl:p-3',
         className,
       )}
     >
@@ -351,19 +435,36 @@ function ProgrammeCard({
       />
       <span className="relative flex items-start justify-between text-[0.75rem] leading-tight font-medium tracking-[0.12em]">
         <span>{String(index + 1).padStart(2, '0')}</span>
-        <span className="text-[0.6875rem] uppercase max-md:hidden">
+        <span
+          className={cn(
+            'text-[0.6875rem] uppercase max-md:hidden',
+            compact && 'hidden',
+          )}
+        >
           {copy.stage.card}
         </span>
       </span>
-      <span className="relative flex flex-col gap-2">
-        <span className="font-display text-[1.375rem] leading-[1.04] font-medium tracking-[-0.005em] md:text-[clamp(1.5rem,2.2vw,2rem)]">
+      <span className={cn('relative flex flex-col gap-2', compact && 'gap-1')}>
+        <span
+          className={cn(
+            'font-display text-[1.375rem] leading-[1.04] font-medium tracking-[-0.005em] md:text-[clamp(1.5rem,2.2vw,2rem)]',
+            compact && 'text-[1.1875rem] md:text-[1.5rem]',
+          )}
+        >
           {item.name}
         </span>
-        <span className="text-[0.8125rem] leading-[1.45] md:text-[0.875rem] md:leading-[1.55]">
+        <span
+          className={cn(
+            'text-[0.8125rem] leading-[1.45] md:text-[0.875rem] md:leading-[1.55]',
+            compact && 'sr-only',
+          )}
+        >
           {item.line}
         </span>
         <span className="flex items-center gap-2 pt-1 text-[0.875rem] font-medium md:pt-2">
-          <span className="max-md:sr-only">{copy.stage.explore}</span>
+          <span className={cn('max-md:sr-only', compact && 'sr-only')}>
+            {copy.stage.explore}
+          </span>
           <ArrowRight className="size-3.5 transition-transform duration-500 ease-brand group-hover:translate-x-1" />
         </span>
       </span>
