@@ -1,3 +1,4 @@
+import type { HeroVideo } from '@/components/motion/slideshow';
 import type { PhotoKey } from '@/assets/photos';
 import type { Locale } from '@/lib/i18n';
 
@@ -105,11 +106,15 @@ export const homePhotos = {
 };
 
 /**
- * Hero video. When Strahil supplies the film, set `src` (and a `poster`
- * still) and the slideshow steps aside. Keep the file under ~8 MB, H.264
- * MP4, 1920 wide, no sound; put it in public/video/.
+ * Hero film (Strahil, 2026-12-08): 20 s loop, no sound, in public/video/.
+ * H.264 MP4 with faststart, 1080p (~3.4 MB) and a 720p file for phones
+ * (~1.3 MB); the poster is its first frame. Set to null for the slideshow.
  */
-export const heroVideo: { src: string; poster?: string } | null = null;
+export const heroVideo: HeroVideo | null = {
+  src: '/video/hero-1080.mp4',
+  small: '/video/hero-720.mp4',
+  poster: '/video/hero-poster.jpg',
+};
 
 export const home: Record<Locale, HomeCopy> = {
   en: {
