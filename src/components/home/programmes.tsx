@@ -178,6 +178,10 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const { copy: site } = useLocale();
   const { w, h } = useStageSize(stage);
+  // Each headline line stays whole: in longer languages the type shrinks to
+  // fit the screen instead of breaking a line in two.
+  const headline = useRef<HTMLSpanElement>(null);
+  const [fit, setFit] = useState(1);
   // Portrait screens get the phone layout.
   const L = w / h < 0.85 ? phone : desktop;
   const FRAME = L.frame;
@@ -196,6 +200,13 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   // fills the width, and the drift covers any spare height.
   const s = L === phone ? w / FRAME.w : Math.min(w / FRAME.w, h / FRAME.h);
   const ox = (w - FRAME.w * s) / 2;
+  useEffect(() => {
+    const el = headline.current;
+    if (!el) return;
+    const natural = el.offsetWidth / fit;
+    const next = Math.min(1, (w * 0.92) / natural);
+    if (Math.abs(next - fit) > 0.01) setFit(next);
+  }, [w, h, s, fit, copy.stage.title]);
   const oy = (h - FRAME.h * s) / 2;
 
   // Film: 0.62 → 1 → 1.27 → full-bleed, drawn as a clip on a full-screen
@@ -319,12 +330,13 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
           style={{
             opacity: headOpacity,
             y: headY,
-            fontSize: `${L.headline * s}px`,
+            fontSize: `${L.headline * s * fit}px`,
           }}
         >
-          {copy.stage.title[0]}
-          <br />
-          {copy.stage.title[1]}
+          <span ref={headline} className="inline-block whitespace-nowrap">
+            <span className="block">{copy.stage.title[0]}</span>
+            <span className="block">{copy.stage.title[1]}</span>
+          </span>
         </motion.p>
         <span className="sr-only">
           {copy.stage.title[0]} {copy.stage.title[1]}
