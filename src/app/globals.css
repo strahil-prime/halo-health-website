@@ -300,3 +300,13 @@
     transform: translateY(-10px);
   }
 }
+
+/* Programmes film: the still breathes slowly until the real film arrives. */
+@keyframes film-drift {
+  from {
+    transform: scale(1.02) translate3d(-0.6%, 0.4%, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(0.8%, -0.6%, 0);
+  }
+}
