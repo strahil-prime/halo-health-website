@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     'Physician-led preventive health and longevity care. One assessment, one personal plan and one care team, built into the way you already live.',
   openGraph: {
-    title: 'CADIEUX · Know your health. See what’s next.',
+    title: 'CADIEUX · Supercharge your health',
     description:
       'Physician-led preventive health and longevity care, in person and in everyday life.',
     type: 'website',
