@@ -102,7 +102,7 @@ export function CursorFollower() {
           {label ? (
             <motion.span
               key={label}
-              className="text-caption text-navy"
+              className="col-start-1 row-start-1 max-w-[64px] text-center text-caption leading-[1.15] text-balance text-navy"
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.6 }}
