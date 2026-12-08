@@ -32,7 +32,8 @@ type Item = Copy['items'][number];
  */
 
 /** Scroll progress at which every layer sits where the Figma frame has it. */
-const REST = 0.3;
+/** 1 / 3.4: the stage pins exactly at its resting composition. */
+const REST = 1 / 3.4;
 
 interface Layer {
   photo: PhotoKey;
@@ -126,7 +127,10 @@ export function Programmes({ copy }: { copy: Copy }) {
     copy.items.find((i) => i.href === href),
   ).filter((i): i is Item => Boolean(i));
   return (
-    <section aria-labelledby="programmes-title" className="theme-navy">
+    <section
+      aria-labelledby="programmes-title"
+      className="theme-navy bg-navy-abyss"
+    >
       <h2 id="programmes-title" className="sr-only">
         {copy.eyebrow}
       </h2>
@@ -184,7 +188,9 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   ];
   const { scrollYProgress: p } = useScroll({
     target: ref,
-    offset: ['start start', 'end end'],
+    // From the moment the section enters, so the stage is already composed
+    // (the Settle state) when it pins: no empty screen before the cards.
+    offset: ['start end', 'end end'],
   });
   // Desktop: the frame is scaled to fit the screen and centred. Phones: it
   // fills the width, and the drift covers any spare height.
@@ -228,10 +234,10 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   const closingEvents = useTransform(p, (v) => (v > 0.9 ? 'auto' : 'none'));
 
   return (
-    <div ref={ref} className="relative h-[320vh]">
+    <div ref={ref} className="relative h-[340vh]">
       <div
         ref={stage}
-        className="sticky top-0 h-svh overflow-hidden bg-navy-deep"
+        className="sticky top-0 h-svh overflow-hidden bg-navy-abyss"
       >
         {/* Depth photos, behind the film */}
         {L.depth.map((layer) => (
@@ -478,7 +484,7 @@ function ProgrammeCard({
 
 function Still({ copy, cards }: { copy: Copy; cards: Item[] }) {
   return (
-    <div className="bg-navy-deep pt-16 pb-4 md:pt-24">
+    <div className="bg-navy-abyss pt-16 pb-4 md:pt-24">
       <div className="container-page">
         <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[24px] md:aspect-[16/10]">
           <Image
@@ -526,7 +532,7 @@ function Still({ copy, cards }: { copy: Copy; cards: Item[] }) {
 function Footer({ copy }: { copy: Copy }) {
   const { copy: site } = useLocale();
   return (
-    <div className="bg-navy-deep pb-24 md:pb-36">
+    <div className="bg-navy-abyss pb-24 md:pb-36">
       <div className="container-page">
         <div className="border-t border-navy-line pt-10 md:pt-14">
           <Reveal className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">

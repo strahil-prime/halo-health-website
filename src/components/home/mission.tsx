@@ -183,6 +183,11 @@ export function Mission({ copy }: { copy: HomeCopy['mission'] }) {
             'absolute inset-0 -z-10 transition-opacity duration-[1300ms] ease-brand',
             active ? 'opacity-100' : 'opacity-0',
           )}
+          // Fade the helix out at the section edges instead of cutting it.
+          style={{
+            maskImage:
+              'linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%)',
+          }}
           aria-hidden="true"
         >
           <HelixScene
@@ -237,7 +242,7 @@ export function Mission({ copy }: { copy: HomeCopy['mission'] }) {
       <AnimatePresence>
         {active && !touch ? (
           <motion.p
-            className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-caption text-mist md:flex"
+            className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 rounded-full bg-[rgb(24_36_46/0.72)] px-3.5 py-2 text-caption text-cream/85 ring-1 ring-cream/10 backdrop-blur-md md:flex"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
