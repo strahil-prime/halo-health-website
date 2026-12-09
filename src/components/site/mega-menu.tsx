@@ -26,11 +26,12 @@ interface Menu {
   wide?: boolean;
 }
 
+/** Programme icon on its blurred card colour (Figma section 190:2931). */
 const programmeThumbs: PhotoKey[] = [
-  'prog-metabolic',
-  'prog-heart',
-  'prog-sleep',
-  'found-move',
+  'nav-prog-metabolic',
+  'nav-prog-heart',
+  'nav-prog-sleep',
+  'nav-prog-strength',
 ];
 const stepThumbs: PhotoKey[] = [
   'journal-assessment',

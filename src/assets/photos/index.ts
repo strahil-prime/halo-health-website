@@ -20,6 +20,10 @@ import hlKite from './hl-kite.jpg';
 import journalAssessment from './journal-assessment.jpg';
 import journalWalking from './journal-walking.jpg';
 import missionHelix from './mission-helix.jpg';
+import navProgHeart from './nav-prog-heart.jpg';
+import navProgMetabolic from './nav-prog-metabolic.jpg';
+import navProgSleep from './nav-prog-sleep.jpg';
+import navProgStrength from './nav-prog-strength.jpg';
 import organisations from './organisations.jpg';
 import progAssessment from './prog-assessment.jpg';
 import progBgHeart from './prog-bg-heart.jpg';
@@ -133,6 +137,22 @@ export const photos = {
   'mission-helix': {
     src: missionHelix,
     alt: 'A glass DNA helix resting over clear water and pale stone.',
+  },
+  'nav-prog-heart': {
+    src: navProgHeart,
+    alt: 'The Heart Health programme icon on a soft blurred background.',
+  },
+  'nav-prog-metabolic': {
+    src: navProgMetabolic,
+    alt: 'The Metabolic Health programme icon on a soft blurred background.',
+  },
+  'nav-prog-sleep': {
+    src: navProgSleep,
+    alt: 'The Sleep programme icon on a soft blurred background.',
+  },
+  'nav-prog-strength': {
+    src: navProgStrength,
+    alt: 'The Strength and Mobility programme icon on a soft blurred background.',
   },
   organisations: {
     src: organisations,
