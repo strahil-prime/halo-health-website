@@ -13,7 +13,7 @@ export const env = {
     'https://cadieux-platform.vercel.app',
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    'https://halo-health-website.vercel.app',
+    'https://cadieux-marketing-website.vercel.app',
   /** Where enquiries go. Shown on Contact and used by the contact form. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
 } as const;

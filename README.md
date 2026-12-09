@@ -7,7 +7,7 @@ forms that send or store personal information. Every call to action links into
 the platform app ([wanio/halo-health](https://github.com/wanio/halo-health)),
 which owns sign-up, the assessment and all health data.
 
-Live (soft launch, `noindex`): https://halo-health-website.vercel.app
+Live (soft launch, `noindex`): https://cadieux-marketing-website.vercel.app
 
 ## Stack
 
