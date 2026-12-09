@@ -22,6 +22,10 @@ import journalWalking from './journal-walking.jpg';
 import missionHelix from './mission-helix.jpg';
 import organisations from './organisations.jpg';
 import progAssessment from './prog-assessment.jpg';
+import progBgHeart from './prog-bg-heart.jpg';
+import progBgMetabolic from './prog-bg-metabolic.jpg';
+import progBgSleep from './prog-bg-sleep.jpg';
+import progBgStrength from './prog-bg-strength.jpg';
 import progHeart from './prog-heart.jpg';
 import progMetabolic from './prog-metabolic.jpg';
 import progSleep from './prog-sleep.jpg';
@@ -137,6 +141,22 @@ export const photos = {
   'prog-assessment': {
     src: progAssessment,
     alt: 'A stone bowl of water and small glass vials on a sunlit table.',
+  },
+  'prog-bg-heart': {
+    src: progBgHeart,
+    alt: 'A soft, blurred field of colour.',
+  },
+  'prog-bg-metabolic': {
+    src: progBgMetabolic,
+    alt: 'A soft, blurred field of colour.',
+  },
+  'prog-bg-sleep': {
+    src: progBgSleep,
+    alt: 'A soft, blurred field of colour.',
+  },
+  'prog-bg-strength': {
+    src: progBgStrength,
+    alt: 'A soft, blurred field of colour.',
   },
   'prog-heart': {
     src: progHeart,

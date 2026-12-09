@@ -12,7 +12,6 @@ import { useEffect, useRef, useState } from 'react';
 import { photos, type PhotoKey } from '@/assets/photos';
 import { Eyebrow } from '@/components/brand/eyebrow';
 import { ProgrammeIcon } from '@/components/home/programme-icons';
-import { ArrowRight } from '@/components/brand/icons';
 import { Pill } from '@/components/brand/pill';
 import { SmartLink } from '@/components/brand/smart-link';
 import { Reveal, RevealLines } from '@/components/motion/reveal';
@@ -53,7 +52,12 @@ interface Layout {
   film: [number, number][];
   /** Headline size in frame pixels. */
   headline: number;
-  cards: Record<string, Layer>;
+  /**
+   * Card size against its Figma size: 1 on desktop, where cards never grow
+   * with the screen; smaller on phones, then scaled with the frame.
+   */
+  card: number;
+  cards: Record<string, Spot>;
   depth: Layer[];
 }
 
@@ -64,16 +68,29 @@ const ORDER = [
   '/programmes/strength-and-mobility',
 ];
 /**
- * Each card is ink with its own soft hue falling from the top (Figma
- * 168:3752 to 168:3802): the colour, the gradient angle in degrees, and where
- * it has faded out.
+ * The four cards as drawn in Figma (185:4327, 185:4339, 185:4351, 185:4363):
+ * true size in px, a blurred colour photo behind, and where the 140 × 140
+ * icon sits on the card.
  */
-const CARD_TINT: Record<string, [string, number, number]> = {
-  [ORDER[0]!]: ['var(--ms-prog-heart)', 163, 66],
-  [ORDER[1]!]: ['var(--ms-prog-metabolic)', 171, 72],
-  [ORDER[2]!]: ['var(--ms-prog-sleep)', 171, 72],
-  [ORDER[3]!]: ['var(--ms-prog-strength)', 171, 72],
+interface CardSpec {
+  w: number;
+  h: number;
+  bg: PhotoKey;
+  icon: [x: number, y: number];
+}
+const CARD: Record<string, CardSpec> = {
+  [ORDER[0]!]: { w: 300, h: 400, bg: 'prog-bg-heart', icon: [80, 100] },
+  [ORDER[1]!]: { w: 320, h: 400, bg: 'prog-bg-metabolic', icon: [90, 100] },
+  [ORDER[2]!]: { w: 300, h: 400, bg: 'prog-bg-sleep', icon: [80, 100] },
+  [ORDER[3]!]: { w: 320, h: 420, bg: 'prog-bg-strength', icon: [90, 110] },
 };
+
+/** A card's place on the frame: its centre, and its drift speed. */
+interface Spot {
+  cx: number;
+  cy: number;
+  speed: number;
+}
 
 const layer = (
   photo: PhotoKey,
@@ -93,17 +110,22 @@ const desktop: Layout = {
     [1120, 700],
   ],
   headline: 140,
+  card: 1,
   cards: {
-    [ORDER[0]!]: layer('prog-heart', 96, -70, 320, 400, 1.35),
-    [ORDER[1]!]: layer('prog-metabolic', 1084, -60, 320, 400, 1.15),
-    [ORDER[2]!]: layer('prog-sleep', 184, 620, 320, 400, 1.25),
-    [ORDER[3]!]: layer('found-move', 1000, 640, 320, 400, 1.45),
+    [ORDER[0]!]: { cx: 256, cy: 130, speed: 1.35 },
+    [ORDER[1]!]: { cx: 1244, cy: 140, speed: 1.15 },
+    [ORDER[2]!]: { cx: 344, cy: 820, speed: 1.25 },
+    [ORDER[3]!]: { cx: 1160, cy: 850, speed: 1.45 },
   },
   depth: [
     layer('focus-portrait', 700, -150, 180, 260, 0.6),
     layer('battle-ropes', 594, 770, 220, 270, 0.7),
   ],
 };
+
+const PHONE_Y = 30;
+const PHONE_GAP = 330;
+const PHONE_SPEED = 1.7;
 
 /**
  * Phones: the same story on a 390 × 780 portrait frame. The film is
@@ -117,11 +139,14 @@ const phone: Layout = {
     [360, 560],
   ],
   headline: 50,
+  // One card at a time, alternating sides, evenly spaced: all at the same
+  // speed, so the gaps between them hold through the whole scroll.
+  card: 0.72,
   cards: {
-    [ORDER[0]!]: layer('prog-heart', 14, 16, 160, 200, 1.35),
-    [ORDER[1]!]: layer('prog-metabolic', 214, 84, 160, 200, 1.15),
-    [ORDER[2]!]: layer('prog-sleep', 20, 560, 160, 200, 1.25),
-    [ORDER[3]!]: layer('found-move', 208, 620, 166, 208, 1.45),
+    [ORDER[0]!]: { cx: 128, cy: PHONE_Y, speed: PHONE_SPEED },
+    [ORDER[1]!]: { cx: 262, cy: PHONE_Y + PHONE_GAP, speed: PHONE_SPEED },
+    [ORDER[2]!]: { cx: 128, cy: PHONE_Y + PHONE_GAP * 2, speed: PHONE_SPEED },
+    [ORDER[3]!]: { cx: 262, cy: PHONE_Y + PHONE_GAP * 3, speed: PHONE_SPEED },
   },
   depth: [
     layer('focus-portrait', 236, -120, 96, 138, 0.6),
@@ -352,25 +377,33 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
 
         {/* Programme cards, in front */}
         {cards.map((item, i) => {
-          const layer = L.cards[item.href];
-          if (!layer) return null;
+          const spot = L.cards[item.href];
+          const spec = CARD[item.href];
+          if (!spot || !spec) return null;
+          // Desktop cards keep their Figma size; only short laptop screens
+          // shrink them a little so they still fit around the film.
+          const k = L === phone ? L.card * s : Math.max(0.8, Math.min(1, s));
+          const cw = spec.w * k;
+          const ch = spec.h * k;
           return (
             <Floating
               frameH={FRAME.h}
               key={item.href}
-              layer={layer}
+              layer={{
+                photo: spec.bg,
+                x: spot.cx - cw / 2 / s,
+                y: spot.cy - ch / 2 / s,
+                w: cw / s,
+                h: ch / s,
+                speed: spot.speed,
+              }}
               p={p}
               s={s}
               ox={ox}
               oy={oy}
               front
             >
-              <ProgrammeCard
-                item={item}
-                index={i}
-                copy={copy}
-                compact={L === phone}
-              />
+              <ProgrammeCard item={item} index={i} copy={copy} />
             </Floating>
           );
         })}
@@ -427,73 +460,71 @@ function ProgrammeCard({
   item,
   index,
   copy,
-  compact,
   className,
 }: {
   item: Item;
   index: number;
   copy: Copy;
-  compact?: boolean;
   className?: string;
 }) {
-  const [hue, angle, fade] = CARD_TINT[item.href] ?? CARD_TINT[ORDER[0]!]!;
+  const spec = CARD[item.href] ?? CARD[ORDER[0]!]!;
+  const [ix, iy] = spec.icon;
   return (
-    <SmartLink
-      href={item.href}
-      data-cursor={copy.stage.view}
-      className={cn(
-        'group relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-cream bg-card-ink p-5 text-cream outline-offset-4 xl:p-6',
-        compact && 'rounded-[18px] p-3 xl:p-3',
-        className,
-      )}
-      style={{
-        backgroundImage: `linear-gradient(${angle}deg, color-mix(in srgb, ${hue} 33%, transparent) 0%, transparent ${fade}%)`,
-      }}
-    >
-      <ProgrammeIcon
+    // The card is laid out in em at its Figma size (16px type on its own
+    // width), so at any size it keeps the design's proportions exactly.
+    <div className={cn('@container size-full', className)}>
+      <SmartLink
         href={item.href}
-        className="absolute transition-transform duration-[1.2s] ease-brand group-hover:scale-[1.06]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.28)_0%,rgb(23_36_48/0)_35%,rgb(23_36_48/0.05)_55%,rgb(23_36_48/0.86)_100%)]"
-      />
-      <span className="relative flex items-start justify-between text-[0.75rem] leading-tight font-medium tracking-[0.12em]">
-        <span>{String(index + 1).padStart(2, '0')}</span>
+        data-cursor={copy.stage.view}
+        className="group relative flex size-full flex-col justify-between overflow-hidden rounded-[1.5em] bg-card-ink p-[1.5em] text-cream outline-offset-4"
+        style={{ fontSize: `${(16 / spec.w) * 100}cqw` }}
+      >
+        <Image
+          src={photos[spec.bg].src}
+          alt=""
+          fill
+          sizes="(max-width: 767px) 240px, 320px"
+          placeholder="blur"
+          className="object-cover"
+        />
+        <ProgrammeIcon
+          href={item.href}
+          className="absolute transition-transform duration-[1.2s] ease-brand group-hover:scale-[1.06]"
+          style={{
+            left: `${(ix / spec.w) * 100}%`,
+            top: `${(iy / spec.h) * 100}%`,
+            width: `${(140 / spec.w) * 100}%`,
+          }}
+        />
         <span
-          className={cn(
-            'text-[0.6875rem] uppercase max-md:hidden',
-            compact && 'hidden',
-          )}
-        >
-          {copy.stage.card}
-        </span>
-      </span>
-      <span className={cn('relative flex flex-col gap-2', compact && 'gap-1')}>
-        <span
-          className={cn(
-            'font-display text-[1.375rem] leading-[1.04] font-medium tracking-[-0.005em] md:text-[clamp(1.5rem,2.2vw,2rem)]',
-            compact && 'text-[1.1875rem] md:text-[1.5rem]',
-          )}
-        >
-          {item.name}
-        </span>
-        <span
-          className={cn(
-            'text-[0.8125rem] leading-[1.45] md:text-[0.875rem] md:leading-[1.55]',
-            compact && 'sr-only',
-          )}
-        >
-          {item.line}
-        </span>
-        <span className="flex items-center gap-2 pt-1 text-[0.875rem] font-medium md:pt-2">
-          <span className={cn('max-md:sr-only', compact && 'sr-only')}>
-            {copy.stage.explore}
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.28)_0%,rgb(23_36_48/0)_35%,rgb(23_36_48/0.05)_55%,rgb(23_36_48/0.86)_100%)]"
+        />
+        <span className="relative flex items-start justify-between leading-[1.2] font-medium tracking-[0.12em]">
+          <span className="text-[0.75em]">
+            {String(index + 1).padStart(2, '0')}
           </span>
-          <ArrowRight className="size-3.5 transition-transform duration-500 ease-brand group-hover:translate-x-1" />
+          <span className="text-[0.6875em] uppercase">{copy.stage.card}</span>
         </span>
-      </span>
-    </SmartLink>
+        <span className="relative flex flex-col gap-[0.5em]">
+          <span className="font-display text-[2em] leading-[1.04] font-medium tracking-[-0.005em]">
+            {item.name}
+          </span>
+          <span className="text-[max(12px,0.875em)] leading-[1.55]">
+            {item.line}
+          </span>
+          <span className="flex items-center gap-[0.5em] pt-[0.5em] text-[max(12px,0.875em)] leading-[1.2] font-medium">
+            <span>{copy.stage.explore}</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-500 ease-brand group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </span>
+        </span>
+      </SmartLink>
+    </div>
   );
 }
 
@@ -528,13 +559,13 @@ function Still({ copy, cards }: { copy: Copy; cards: Item[] }) {
         <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-5 lg:grid-cols-4">
           {cards.map((item, i) => (
             <li key={item.href} className={cn(i % 2 === 1 && 'mt-10 md:mt-16')}>
-              <Reveal delay={0.08 * i} className="aspect-[3/4]">
-                <ProgrammeCard
-                  item={item}
-                  index={i}
-                  copy={copy}
-                  className="p-3.5 md:p-6"
-                />
+              <Reveal
+                delay={0.08 * i}
+                style={{
+                  aspectRatio: `${CARD[item.href]?.w ?? 3} / ${CARD[item.href]?.h ?? 4}`,
+                }}
+              >
+                <ProgrammeCard item={item} index={i} copy={copy} />
               </Reveal>
             </li>
           ))}
