@@ -81,7 +81,7 @@ export function Hero({ copy }: { copy: HomeCopy['hero'] }) {
           </motion.p>
           <h1
             id="hero-title"
-            className="mt-6 text-display max-md:text-[length:clamp(2.75rem,13.3vw,3.5rem)] md:mt-9"
+            className="mt-6 text-display max-md:text-[length:clamp(3.5rem,17.3vw,4.55rem)] md:mt-9"
           >
             <RevealLines
               lines={copy.title}
