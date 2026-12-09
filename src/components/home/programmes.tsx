@@ -141,12 +141,12 @@ const phone: Layout = {
   headline: 50,
   // One card at a time, alternating sides, evenly spaced: all at the same
   // speed, so the gaps between them hold through the whole scroll.
-  card: 0.72,
+  card: 0.504,
   cards: {
-    [ORDER[0]!]: { cx: 128, cy: PHONE_Y, speed: PHONE_SPEED },
-    [ORDER[1]!]: { cx: 262, cy: PHONE_Y + PHONE_GAP, speed: PHONE_SPEED },
-    [ORDER[2]!]: { cx: 128, cy: PHONE_Y + PHONE_GAP * 2, speed: PHONE_SPEED },
-    [ORDER[3]!]: { cx: 262, cy: PHONE_Y + PHONE_GAP * 3, speed: PHONE_SPEED },
+    [ORDER[0]!]: { cx: 96, cy: PHONE_Y, speed: PHONE_SPEED },
+    [ORDER[1]!]: { cx: 296, cy: PHONE_Y + PHONE_GAP, speed: PHONE_SPEED },
+    [ORDER[2]!]: { cx: 96, cy: PHONE_Y + PHONE_GAP * 2, speed: PHONE_SPEED },
+    [ORDER[3]!]: { cx: 296, cy: PHONE_Y + PHONE_GAP * 3, speed: PHONE_SPEED },
   },
   depth: [
     layer('focus-portrait', 236, -120, 96, 138, 0.6),
