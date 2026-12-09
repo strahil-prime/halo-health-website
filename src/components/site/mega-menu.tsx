@@ -26,7 +26,7 @@ interface Menu {
   wide?: boolean;
 }
 
-/** Programme icon on its blurred card colour (Figma section 190:2931). */
+/** Programme icon on its blurred card colour (Figma section 191:5212, small-size icons). */
 const programmeThumbs: PhotoKey[] = [
   'nav-prog-metabolic',
   'nav-prog-heart',
