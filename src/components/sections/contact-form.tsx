@@ -33,10 +33,14 @@ export function ContactForm() {
     const name = String(data.get('name') ?? '');
     const message = String(data.get('message') ?? '');
     const organisation = String(data.get('organisation') ?? '');
+    const email = String(data.get('email') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
     const body = [
       message,
       '',
       `— ${name}${organisation ? `, ${organisation}` : ''}`,
+      `Email: ${email}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
     ].join('\n');
     if (ready) {
       window.location.href = `mailto:${env.contactEmail}?subject=${encodeURIComponent(`CADIEUX · ${topic}`)}&body=${encodeURIComponent(body)}`;
@@ -137,6 +141,27 @@ export function ContactForm() {
                 label="Organisation (optional)"
                 autoComplete="organization"
               />
+              <Field
+                id={`${id}-email`}
+                name="email"
+                label="Email address"
+                type="email"
+                autoComplete="email"
+                // Needs a dot in the domain, e.g. name@example.com.
+                pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                title="An email address like name@example.com"
+                required
+              />
+              <Field
+                id={`${id}-phone`}
+                name="phone"
+                label="Phone number (optional)"
+                type="tel"
+                autoComplete="tel"
+                // Digits, spaces, +, - and brackets; 6 to 20 characters.
+                pattern="[0-9 +\(\)\-]{6,20}"
+                title="Digits, spaces, +, - and brackets only"
+              />
             </div>
             <Field
               id={`${id}-msg`}
@@ -170,6 +195,9 @@ function Field({
   textarea = false,
   required = false,
   autoComplete,
+  type = 'text',
+  pattern,
+  title,
 }: {
   id: string;
   name: string;
@@ -177,9 +205,12 @@ function Field({
   textarea?: boolean;
   required?: boolean;
   autoComplete?: string;
+  type?: 'text' | 'email' | 'tel';
+  pattern?: string;
+  title?: string;
 }) {
   const cls =
-    'peer w-full rounded-none border-0 border-b border-navy/25 bg-transparent px-0 pt-6 pb-2 text-base text-navy outline-none transition-colors duration-500 placeholder:text-transparent focus:border-navy';
+    'peer w-full rounded-none border-0 border-b border-navy/25 bg-transparent px-0 pt-6 pb-2 text-base text-navy outline-none transition-colors duration-500 placeholder:text-transparent focus:border-navy user-invalid:border-destructive';
   return (
     <div className="relative">
       {textarea ? (
@@ -196,6 +227,9 @@ function Field({
           id={id}
           name={name}
           required={required}
+          type={type}
+          pattern={pattern}
+          title={title}
           placeholder={label}
           autoComplete={autoComplete}
           className={cls}
