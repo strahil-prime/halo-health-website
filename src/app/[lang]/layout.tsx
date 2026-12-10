@@ -12,6 +12,7 @@ import { StickyCta } from '@/components/site/sticky-cta';
 import { site } from '@/content/site';
 import { env } from '@/lib/env';
 import { isLocale, localeMeta, locales } from '@/lib/i18n';
+import { shareImage } from '@/lib/metadata';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -34,7 +35,9 @@ export const metadata: Metadata = {
       'Physician-led preventive health and longevity care, in person and in everyday life.',
     type: 'website',
     siteName: 'CADIEUX',
+    images: [shareImage],
   },
+  twitter: { card: 'summary_large_image', images: [shareImage] },
   // Soft launch: copy and photography are still draft, so search engines are
   // asked to stay out. Remove this line for the public launch.
   robots: { index: false, follow: false },
