@@ -11,12 +11,12 @@ import foundNourish from './found-nourish.jpg';
 import foundRest from './found-rest.jpg';
 import foundRestore from './found-restore.jpg';
 import hero from './hero.jpg';
-import hlApple from './hl-apple.jpg';
 import hlCareTeam from './hl-care-team.jpg';
-import hlConsult from './hl-consult.jpg';
 import hlHowItWorks from './hl-how-it-works.jpg';
 import hlJournal from './hl-journal.jpg';
-import hlKite from './hl-kite.jpg';
+import hlLeaf from './hl-leaf.jpg';
+import hlPortrait from './hl-portrait.jpg';
+import hlSpecialist from './hl-specialist.jpg';
 import journalAssessment from './journal-assessment.jpg';
 import journalWalking from './journal-walking.jpg';
 import missionHelix from './mission-helix.jpg';
@@ -102,17 +102,17 @@ export const photos = {
     src: hero,
     alt: 'A woman in a linen robe stands on warm stone beside a steaming alpine lake at dawn.',
   },
-  'hl-apple': {
-    src: hlApple,
-    alt: 'A young man in a white T-shirt bites a green apple, mountains behind him.',
+  'hl-leaf': {
+    src: hlLeaf,
+    alt: 'Close-up of a backlit golden leaf covered in water droplets.',
   },
-  'hl-consult': {
-    src: hlConsult,
-    alt: 'Two doctors at a desk in a calm, dark-blue consulting room.',
+  'hl-portrait': {
+    src: hlPortrait,
+    alt: 'Close portrait of a calm young woman, half her face in frame.',
   },
-  'hl-kite': {
-    src: hlKite,
-    alt: 'An older couple flies a kite together above a quiet sea.',
+  'hl-specialist': {
+    src: hlSpecialist,
+    alt: 'A smiling woman in a white T-shirt, arms crossed, beside a framed certificate.',
   },
   'hl-care-team': {
     src: hlCareTeam,
