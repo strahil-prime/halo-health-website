@@ -14,9 +14,9 @@ import hero from './hero.jpg';
 import hlCareTeam from './hl-care-team.jpg';
 import hlHowItWorks from './hl-how-it-works.jpg';
 import hlJournal from './hl-journal.jpg';
-import hlLeaf from './hl-leaf.jpg';
-import hlPortrait from './hl-portrait.jpg';
 import hlSpecialist from './hl-specialist.jpg';
+import hlSphere from './hl-sphere.jpg';
+import hlStride from './hl-stride.jpg';
 import journalAssessment from './journal-assessment.jpg';
 import journalWalking from './journal-walking.jpg';
 import missionHelix from './mission-helix.jpg';
@@ -102,13 +102,13 @@ export const photos = {
     src: hero,
     alt: 'A woman in a linen robe stands on warm stone beside a steaming alpine lake at dawn.',
   },
-  'hl-leaf': {
-    src: hlLeaf,
-    alt: 'Close-up of a backlit golden leaf covered in water droplets.',
+  'hl-stride': {
+    src: hlStride,
+    alt: 'A runner in white trainers mid-stride on pale stone paving.',
   },
-  'hl-portrait': {
-    src: hlPortrait,
-    alt: 'Close portrait of a calm young woman, half her face in frame.',
+  'hl-sphere': {
+    src: hlSphere,
+    alt: 'A clear glass sphere resting on the edge of a pale stone block in soft light.',
   },
   'hl-specialist': {
     src: hlSpecialist,
