@@ -107,8 +107,8 @@ export const homePhotos = {
 
 /**
  * Hero film (Strahil, 2026-12-08): 20 s loop, no sound, in public/video/.
- * H.264 MP4 with faststart, 1080p (~3.4 MB) and a 720p file for phones
- * (~1.3 MB); the poster is its first frame. Set to null for the slideshow.
+ * H.264 MP4 with faststart, 1080p (~3 MB) and a 720p file for phones
+ * (~2 MB); the poster is its first frame. Set to null for the slideshow.
  */
 export const heroVideo: HeroVideo | null = {
   src: '/video/hero-1080.mp4',
