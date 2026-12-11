@@ -59,7 +59,7 @@ export function Foundations({ copy }: { copy: Copy }) {
                   className="object-cover"
                 />
                 {i === 3 && <Breather copy={copy.breathe} />}
-                <span className="absolute top-4 left-4 rounded-full bg-cream/85 px-2.5 py-1 text-caption backdrop-blur-sm">
+                <span className="absolute top-4 left-4 rounded-full bg-cream/92 px-2.5 py-1 text-caption">
                   {item.number}
                 </span>
               </div>
@@ -219,7 +219,7 @@ function Breather({ copy }: { copy: Copy['breathe'] }) {
             transition={{ duration: 0.9, ease }}
           >
             <motion.span
-              className="absolute inset-0 rounded-full border border-cream/70 bg-cream/10 backdrop-blur-[3px]"
+              className="absolute inset-0 rounded-full border border-cream/70 bg-cream/15"
               animate={{ scale: phase === 'in' ? 1 : 0.5 }}
               transition={{
                 duration: phase === 'in' ? 4 : 6,
@@ -251,7 +251,7 @@ function Breather({ copy }: { copy: Copy['breathe'] }) {
           <motion.span
             key="hint"
             aria-hidden="true"
-            className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-cream/85 px-3 py-1.5 text-caption text-navy backdrop-blur-sm"
+            className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-cream/92 px-3 py-1.5 text-caption text-navy"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

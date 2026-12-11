@@ -6,7 +6,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from 'motion/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pill } from '@/components/brand/pill';
 import { useLocale } from '@/components/site/locale-provider';
 
@@ -21,10 +21,21 @@ export function StickyCta() {
   const { scrollY } = useScroll();
   const [shown, setShown] = useState(false);
 
-  useMotionValueEvent(scrollY, 'change', (y) => {
+  // Page height, read once and on resize: reading scrollHeight on every
+  // scroll frame forced a layout in the middle of each frame.
+  const pageHeight = useRef(0);
+  useEffect(() => {
     const doc = document.documentElement;
+    const read = () => (pageHeight.current = doc.scrollHeight);
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(document.body);
+    return () => ro.disconnect();
+  }, []);
+
+  useMotionValueEvent(scrollY, 'change', (y) => {
     const nearEnd =
-      y + window.innerHeight > doc.scrollHeight - window.innerHeight * 1.6;
+      y + window.innerHeight > pageHeight.current - window.innerHeight * 1.6;
     setShown(y > window.innerHeight * 0.85 && !nearEnd);
   });
 

@@ -5,7 +5,7 @@
    Math.random once inside useMemo. */
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AdditiveBlending,
   BufferAttribute,
@@ -376,10 +376,15 @@ export default function HelixScene({
   onReady,
   background,
 }: HelixSceneProps) {
+  const [coarse] = useState(
+    () => window.matchMedia('(hover: none), (pointer: coarse)').matches,
+  );
   return (
     <Canvas
       frameloop={running ? 'always' : 'never'}
-      dpr={[1, 1.5]}
+      // Phones have dense screens: 1.25 keeps the glass crisp at a third
+      // fewer pixels to shade than 1.5.
+      dpr={coarse ? [1, 1.25] : [1, 1.5]}
       camera={{ position: [0, 0, 13], fov: 38 }}
       gl={{
         antialias: true,

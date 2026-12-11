@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useMotionTemplate,
   useScroll,
   useTransform,
   type MotionValue,
@@ -241,8 +240,10 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
   }, [w, h, s, fit, copy.stage.title]);
   const oy = (h - FRAME.h * s) / 2;
 
-  // Film: 0.62 → 1 → 1.27 → full-bleed, drawn as a clip on a full-screen
-  // picture so the photo never rescales, only the window onto it.
+  // Film: 0.62 → 1 → 1.27 → full-bleed. The window is a full-screen layer
+  // scaled to the film's size (a transform, so the compositor does the work
+  // and nothing repaints while scrolling); the layers inside are scaled back
+  // so the photo and shade keep their own proportions.
   const fw = useTransform(
     p,
     [0, REST, 0.7, 0.9],
@@ -253,10 +254,28 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
     [0, REST, 0.7, 0.9],
     [f0[1] * s, f1[1] * s, f2[1] * s, h],
   );
-  const insetX = useTransform(fw, (v) => Math.max(0, (w - v) / 2));
   const insetY = useTransform(fh, (v) => Math.max(0, (h - v) / 2));
   const radius = useTransform(p, [0.7, 0.9], [24, 0]);
-  const clip = useMotionTemplate`inset(${insetY}px ${insetX}px round ${radius}px)`;
+  const sx = useTransform(fw, (v) => Math.max(v / w, 0.001));
+  const sy = useTransform(fh, (v) => Math.max(v / h, 0.001));
+  // A 24px corner on the film, written in the scaled layer's own units.
+  // Changing it repaints the film, so it is only rewritten when the corner
+  // on screen would drift by more than half a pixel: a few dozen repaints
+  // across the whole stage instead of one every frame.
+  const last = useRef({ rx: 0, ry: 0 });
+  const corner = useTransform([radius, sx, sy], ([r, x, y]: number[]) => {
+    const held = last.current;
+    if (
+      Math.abs(held.rx * x! - r!) > 0.5 ||
+      Math.abs(held.ry * y! - r!) > 0.5
+    ) {
+      held.rx = r! / x!;
+      held.ry = r! / y!;
+    }
+    return `${held.rx.toFixed(2)}px / ${held.ry.toFixed(2)}px`;
+  });
+  const unX = useTransform(sx, (v) => 1 / v);
+  const unY = useTransform(sy, (v) => 1 / v);
   // The picture is scaled with the window so it is framed like the design
   // (hands whole in the small film), reaching 1 at full-bleed.
   // The scaled layer must cover the window on both axes, or on screens
@@ -265,8 +284,12 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
     [fw, fh],
     ([a, b]: number[]) => Math.max(a! / w, b! / h) * 1.04,
   );
-  const filmTop = useTransform(insetY, (v) => v);
-  const filmBottom = useTransform(insetY, (v) => v);
+  const photoX = useTransform([filmZoom, sx], ([z, x]: number[]) => z! / x!);
+  const photoY = useTransform([filmZoom, sy], ([z, y]: number[]) => z! / y!);
+  // Eyebrow and caption ride the window's edges. Moved with transforms
+  // (not top/bottom) so scrolling never triggers layout.
+  const filmTop = insetY;
+  const filmBottom = useTransform(insetY, (v) => -v);
 
   // Headline: rises 40px and fades in (10–30%), fades out (80–92%).
   const headOpacity = useTransform(p, [0.1, REST, 0.8, 0.92], [0, 1, 1, 0]);
@@ -307,10 +330,13 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
 
         {/* Film */}
         <motion.div
-          className="absolute inset-0 overflow-hidden"
-          style={{ clipPath: clip }}
+          className="absolute inset-0 overflow-hidden will-change-transform"
+          style={{ scaleX: sx, scaleY: sy, borderRadius: corner }}
         >
-          <motion.div className="absolute inset-0" style={{ scale: filmZoom }}>
+          <motion.div
+            className="absolute inset-0 will-change-transform"
+            style={{ scaleX: photoX, scaleY: photoY }}
+          >
             <Image
               src={photos['cupped-hands'].src}
               alt={photos['cupped-hands'].alt}
@@ -320,16 +346,23 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
               className="object-cover motion-safe:animate-[film-drift_14s_ease-in-out_infinite_alternate]"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.45)_0%,rgb(23_36_48/0.3)_45%,rgb(23_36_48/0.7)_100%)]" />
           <motion.div
-            className="absolute inset-x-0 flex justify-center pt-8"
-            style={{ top: filmTop }}
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_36_48/0.45)_0%,rgb(23_36_48/0.3)_45%,rgb(23_36_48/0.7)_100%)] will-change-transform"
+            style={{ scaleX: unX, scaleY: unY }}
+          />
+        </motion.div>
+
+        {/* Film chrome, kept outside the scaled window so text never scales */}
+        <div className="pointer-events-none absolute inset-0">
+          <motion.div
+            className="absolute inset-x-0 top-0 flex justify-center pt-8 will-change-transform"
+            style={{ y: filmTop }}
           >
             <Eyebrow className="text-cream">{copy.eyebrow}</Eyebrow>
           </motion.div>
           <motion.p
-            className="absolute inset-x-0 mx-auto max-w-[min(30rem,80vw)] pb-6 text-center text-caption text-balance text-cream/85"
-            style={{ bottom: filmBottom, opacity: captionOpacity }}
+            className="absolute inset-x-0 bottom-0 mx-auto max-w-[min(30rem,80vw)] pb-6 text-center text-caption text-balance text-cream/85 will-change-transform"
+            style={{ y: filmBottom, opacity: captionOpacity }}
           >
             {copy.stage.caption}
           </motion.p>
@@ -354,7 +387,7 @@ function Stage({ copy, cards }: { copy: Copy; cards: Item[] }) {
               {site.cta.assessment}
             </Pill>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Headline over the film */}
         <motion.p
@@ -438,7 +471,7 @@ function Floating({
   const y = useTransform(p, [0, 1], [travel * REST, -travel * (1 - REST)]);
   return (
     <motion.div
-      className={cn('absolute', front ? 'z-10' : 'z-0')}
+      className={cn('absolute will-change-transform', front ? 'z-10' : 'z-0')}
       style={{
         left: ox + layer.x * s,
         top: oy + layer.y * s,
