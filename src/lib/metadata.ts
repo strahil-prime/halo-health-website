@@ -3,7 +3,7 @@ import { localize, locales, type Locale } from '@/lib/i18n';
 
 /** The social share image (1200 × 630), used by every page. */
 export const shareImage = {
-  url: '/share-image-2.jpg',
+  url: '/share-image-3.jpg',
   width: 1200,
   height: 630,
   alt: 'CADIEUX: Supercharge your health',
