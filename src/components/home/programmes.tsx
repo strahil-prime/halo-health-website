@@ -546,15 +546,6 @@ function ProgrammeCard({
           <span className="text-[max(12px,0.875em)] leading-[1.55]">
             {item.line}
           </span>
-          <span className="flex items-center gap-[0.5em] pt-[0.5em] text-[max(12px,0.875em)] leading-[1.2] font-medium">
-            <span>{copy.stage.explore}</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-500 ease-brand group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </span>
         </span>
       </SmartLink>
     </div>
