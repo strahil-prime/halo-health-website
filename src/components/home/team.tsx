@@ -108,7 +108,7 @@ function MemberCard({ member }: { member: Member }) {
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-deep/50 to-transparent opacity-0 transition-opacity duration-700 group-hover-fine:opacity-100"
       />
-      <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-cream/90 px-4 py-3 backdrop-blur-md transition-transform duration-700 ease-brand group-hover-fine:-translate-y-1">
+      <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-cream/95 px-4 py-3 transition-transform duration-700 ease-brand group-hover-fine:-translate-y-1">
         <span className="block text-label">{member.name}</span>
         <span className="block text-caption text-muted-foreground">
           {member.role}

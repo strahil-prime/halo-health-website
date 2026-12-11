@@ -1,8 +1,7 @@
 'use client';
 
-import { ReactLenis, useLenis } from 'lenis/react';
+import { ReactLenis } from 'lenis/react';
 import { useSyncExternalStore, type ReactNode } from 'react';
-import { ScrollTrigger } from '@/lib/gsap';
 
 const reduceQuery = '(prefers-reduced-motion: reduce)';
 
@@ -19,7 +18,7 @@ function useReducedMotionPreference() {
 }
 
 /**
- * Smooth scrolling (Lenis), with ScrollTrigger kept in step. Turned off for
+ * Smooth scrolling (Lenis). Turned off for
  * visitors who reduce motion: they get the browser's native scroll.
  *
  * To pause it (for example behind a modal), call `useLenis()` from
@@ -35,14 +34,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   // (seen in Safari, reproducible in Chromium).
   return (
     <ReactLenis root options={{ autoRaf: true, lerp: 0.1, anchors: true }}>
-      <ScrollTriggerSync />
       {children}
     </ReactLenis>
   );
-}
-
-/** Keeps GSAP ScrollTrigger in step with Lenis. */
-function ScrollTriggerSync() {
-  useLenis(() => ScrollTrigger.update());
-  return null;
 }

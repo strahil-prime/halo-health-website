@@ -22,7 +22,7 @@ export const pillVariants = cva(
         outline: 'border border-current text-current hover-fine:bg-current/8',
         /** Hairline on photographs. */
         glass:
-          'border border-cream/90 text-cream backdrop-blur-[2px] hover-fine:bg-cream/14',
+          'border border-cream/90 bg-navy/10 text-cream hover-fine:bg-cream/14',
       },
       size: {
         lg: 'h-12 px-[22px] text-base',
