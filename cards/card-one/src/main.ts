@@ -9,6 +9,7 @@ import { treeMarkup, makeHelix, openOrnamentMarkup } from './tree';
 import { share } from './share';
 import { toggleSound, chime } from './sound';
 import { startSnow } from './snow';
+import { ICONS } from './icons';
 
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'expo.out';
@@ -200,11 +201,13 @@ function setLit(i: number, lit: boolean, animate = true) {
 const art = $('.open-art');
 const up = $('.o-upper', art), low = $('.o-lower', art), light = $('.o-light', art), seam = $('.o-seam', art);
 const rimLit = $('.o-rim-lit', art), rays = $('.o-rays', art), core = $('.o-core', art);
+const iconWrap = $('.o-iconwrap', art), iconG = $('.o-icon', art);
 const sparks = $$<SVGCircleElement>('.o-sparks circle', art);
 let sparkTweens: gsap.core.Tween[] = [];
 
 function resetArt() {
-  gsap.killTweensOf([up, low, light, seam, rimLit, rays, core]);
+  gsap.killTweensOf([up, low, light, seam, rimLit, rays, core, iconWrap]);
+  gsap.set(iconWrap, { opacity: 0, y: 40, scale: 0.6, transformOrigin: '50% 50%' });
   sparkTweens.forEach((t) => t.kill()); sparkTweens = [];
   gsap.set(up, { y: 0, rotation: 0, transformOrigin: '50% 100%' });
   gsap.set(low, { y: 0, rotation: 0, transformOrigin: '50% 0%' });
@@ -227,19 +230,22 @@ function setCopy(i: number) {
 function revealSequence(i: number) {
   resetArt();
   setCopy(i);
+  iconG.innerHTML = ICONS[i];
   const copyEls = [$('.eyebrow', open), $('.rule', open), $('.tip-body', open), $('.open-actions', open)];
   const words = $$('.tip .w', open);
   gsap.set([...copyEls, ...words], { opacity: 0 });
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.to(seam, { scaleX: 1, duration: 0.42, ease: 'power2.inOut' }, 0.15)
     .add(() => chime(1, i), 0.3)
-    .to(up, { y: -96, rotation: -7, duration: 1.3 }, 0.55)
-    .to(low, { y: 60, rotation: 4, duration: 1.3 }, 0.55)
+    .to(up, { y: -112, rotation: -7, duration: 1.3 }, 0.55)
+    .to(low, { y: 68, rotation: 4, duration: 1.3 }, 0.55)
     .to(seam, { opacity: 0, duration: 0.4 }, 0.6)
     .to(rimLit, { opacity: 1, duration: 0.6 }, 0.6)
     .to(light, { opacity: 1, scale: 1, duration: 1.4 }, 0.55)
     .fromTo(rays, { scale: 0.6, transformOrigin: '50% 50%' }, { scale: 1, duration: 2 }, 0.55)
     .add(() => { if (!RM) startSparks(); }, 0.7)
+    .to(iconWrap, { opacity: 1, y: 0, scale: 1, duration: 1.5 }, 0.85)
+    .add(() => { if (!RM) gsap.to(iconWrap, { y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, 2.4)
     .to(copyEls[0], { opacity: 1, y: 0, duration: 1 }, 0.9)
     .fromTo(words, { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.09 }, 1.0)
     .fromTo(copyEls[1], { scaleX: 0, opacity: 1, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.9 }, 1.4)
@@ -266,6 +272,8 @@ function closeHalves() {
   return gsap.timeline({ defaults: { duration: 0.5, ease: 'power3.inOut' } })
     .to([$('.open-copy', open)], { opacity: 0, y: 8, duration: 0.35 }, 0)
     .to(sparks, { opacity: 0, duration: 0.3 }, 0)
+    .add(() => { gsap.killTweensOf(iconWrap); }, 0)
+    .to(iconWrap, { opacity: 0, y: 24, scale: 0.7, duration: 0.35, ease: 'power2.in' }, 0)
     .to(up, { y: 0, rotation: 0 }, 0.05)
     .to(low, { y: 0, rotation: 0 }, 0.05)
     .to(light, { opacity: 0, scale: 0.5 }, 0.05)

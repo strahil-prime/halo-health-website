@@ -99,6 +99,8 @@ a { color: inherit; }
 .orn-cap { fill: var(--stone); }
 .orn-sphere { stroke: var(--mist); stroke-opacity: .45; stroke-width: .8; transition: stroke .8s; }
 .orn-lines { fill: none; stroke: var(--mist); stroke-opacity: .16; stroke-width: .6; }
+.orn-icon { fill: none; stroke: var(--stone); stroke-opacity: .85; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .8s; }
+.orn.is-lit .orn-icon { stroke: #2A2116; stroke-opacity: .8; }
 .orn.is-lit .orn-sphere { stroke: var(--brass); stroke-opacity: .95; }
 .orn.is-lit .orn-lines { stroke: #F4EADB; stroke-opacity: .35; }
 .orn.is-lit .orn-ring { stroke: var(--brass); }
@@ -137,6 +139,7 @@ a { color: inherit; }
 .o-cap { fill: var(--stone); }
 .o-ring { fill: none; stroke: var(--stone); stroke-width: 2; }
 .o-seam { fill: var(--cream); }
+.o-icon { fill: none; stroke: #221B12; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .o-sparks circle { fill: var(--brass); }
 .open-copy { max-width: 660px; }
 .tip { margin: 22px 0 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(56px, 6.6vw, 104px); line-height: .96; letter-spacing: -0.005em; }

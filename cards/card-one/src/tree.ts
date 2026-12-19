@@ -1,4 +1,5 @@
 import { GIFTS, MONO_PATHS } from './content';
+import { ICONS } from './icons';
 
 const NS = 'http://www.w3.org/2000/svg';
 export const VB = { w: 520, h: 740 };
@@ -33,6 +34,7 @@ function ornamentMarkup(i: number) {
     <g class="orn-lines">
       <ellipse rx="22" ry="32"/><ellipse rx="10" ry="32"/><line x1="0" y1="-32" x2="0" y2="32"/><ellipse rx="32" ry="7"/>
     </g>
+    <g class="orn-icon" transform="translate(0 1) scale(0.56)">${ICONS[i]}</g>
     <ellipse class="orn-hl" cx="-12" cy="-15" rx="9" ry="5.5" fill="url(#g-hl)" transform="rotate(-35 -12 -15)"/>
   </g>
   <g class="orn-label" transform="translate(0 52)"><rect class="orn-label-bg" x="-40" y="-9" width="80" height="18" rx="9"/><text text-anchor="middle" dy="0.35em">${g.pillar}</text></g>
@@ -151,6 +153,10 @@ export function openOrnamentMarkup() {
     <path d="${bot}" fill="url(#g-dark)" class="o-shell"/>
     <g class="o-mer"><path d="${merBot(96)}"/><path d="${merBot(44)}"/><line x1="0" y1="0" x2="0" y2="${R}"/></g>
     <ellipse class="o-rim-lit" rx="${R}" ry="30" fill="url(#g-rim)"/>
+  </g>
+  <g class="o-iconwrap">
+    <ellipse class="o-icon-disc" cx="0" cy="-20" rx="92" ry="76" fill="url(#g-core)"/>
+    <g class="o-icon" transform="translate(0 -20) scale(2.05)"></g>
   </g>
   <g class="o-upper">
     <line class="o-thread" x1="0" y1="-900" x2="0" y2="${-R - 35}"/>
