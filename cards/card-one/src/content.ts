@@ -1,27 +1,29 @@
+import { t } from './i18n';
+
 export const SITE_URL = 'https://cadieux-marketing-website.vercel.app/';
 export const CARD_URL = 'https://cadieux-card-one.vercel.app/';
 
 export interface Gift {
-  pillar: string;
-  tip: string[]; // lines of the serif headline
-  body: string;
+  readonly pillar: string;
+  readonly tip: string[]; // lines of the serif headline
+  readonly body: string;
   x: number; // sphere centre in tree viewBox units
   y: number;
 }
 
-// 3–2–1 from the base: Nutrition, Movement, Sleep / Stress, Connection / No risky substances
-export const GIFTS: Gift[] = [
-  { pillar: 'Nutrition', tip: ['Food as', 'medicine'], body: 'Eat colour, fibre and protein at every meal. What is on your plate today shapes how you age tomorrow.', x: 100, y: 530 },
-  { pillar: 'Movement', tip: ['Strength is', 'the new youth'], body: 'Walk every day and lift something heavy twice a week. Muscle is one of the best investments in a long life.', x: 260, y: 548 },
-  { pillar: 'Sleep', tip: ['Sleep is the', 'first medicine'], body: 'Seven to nine hours, on the same rhythm every night. Your body does its finest repair work in the dark.', x: 420, y: 530 },
-  { pillar: 'Stress', tip: ['Time is the', 'new luxury'], body: 'Guard a few unhurried minutes each day. Slow breathing, a quiet walk: calm is a skill you can train.', x: 174, y: 385 },
-  { pillar: 'Connection', tip: ['Together,', 'we live longer'], body: 'Close relationships are among the strongest signs of a long, healthy life. Call someone you love today.', x: 346, y: 385 },
-  { pillar: 'No risky substances', tip: ['Clarity is the', 'real indulgence'], body: 'Less alcohol, no tobacco. Give your body a clear head and your future self a reason to thank you.', x: 260, y: 238 },
-];
+// 3–2–1 from the base: Nutrition, Movement, Sleep / Stress, Connection / No risky substances.
+// Copy comes from i18n.ts in the current language.
+const POS: [number, number][] = [[100, 530], [260, 548], [420, 530], [174, 385], [346, 385], [260, 238]];
+export const GIFTS: Gift[] = POS.map(([x, y], i) => ({
+  x, y,
+  get pillar() { return t.gifts[i].pillar; },
+  get tip() { return t.gifts[i].tip; },
+  get body() { return t.gifts[i].body; },
+}));
 
 export const SHARE = {
-  title: 'Six gifts for a longer life · CADIEUX',
-  text: 'A season’s card from CADIEUX Longevity: open six ornaments and unwrap six small habits for a longer life.',
+  get title() { return t.shareTitle; },
+  get text() { return t.shareText; },
   url: CARD_URL,
 };
 

@@ -8,6 +8,9 @@ import { GIFTS, SITE_URL, LOGO_SVG, MONO_SVG } from './content';
 import { treeMarkup, makeHelix, openOrnamentMarkup } from './tree';
 import { share } from './share';
 import { sound } from './sound';
+import { t, onLang, applyDoc } from './i18n';
+import { langMarkup, initLang } from './lang';
+import { loadRuSerif } from './fonts-ru';
 import { startSnow } from './snow';
 import { ICONS } from './icons';
 
@@ -20,27 +23,26 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v6h14v-6"/></svg>';
 
-const INTRO = {
-  start: { eyebrow: 'A gift in six parts', l1: 'Six gifts for', l2: 'a longer life', body: 'This season our tree is made of the six pillars of longevity. Open each ornament to unwrap a small habit worth keeping, our New Year’s gift to you.' },
-  done: { eyebrow: 'Six of six opened', l1: 'Six gifts,', l2: 'unwrapped', body: 'Small habits for many healthy years. One more gift is waiting beneath the tree.' },
-};
+type IntroKey = 'start' | 'done';
+let introState: IntroKey = 'start';
 
 document.querySelector('#app')!.innerHTML = `
 <header class="top">
-  <a class="brand" href="${SITE_URL}" target="_blank" rel="noopener" aria-label="CADIEUX website">${LOGO_SVG}</a>
-  <p class="season">Season’s greetings <span>·</span> 2026 — 2027</p>
-  <button class="sound-mini" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="sm-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="sm-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-  <button class="pill pill-ghost share-btn" type="button" data-share><span>Share</span>${SHARE_ICON}</button>
+  <a class="brand" href="${SITE_URL}" target="_blank" rel="noopener" aria-label="${t.brand}">${LOGO_SVG}</a>
+  <p class="season"><span class="season-t">${t.season}</span> <span>·</span> 2026 — 2027</p>
+  <button class="sound-mini" type="button" aria-pressed="false" aria-label="${t.soundOff}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="sm-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="sm-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  ${langMarkup()}
+  <button class="pill pill-ghost share-btn" type="button" data-share><span>${t.share}</span>${SHARE_ICON}</button>
 </header>
 
 <main class="stage">
   <section class="intro" aria-live="polite">
-    <p class="eyebrow"><span class="dot"></span><span class="eyebrow-t">${INTRO.start.eyebrow}</span></p>
-    <h1 class="title"><span class="l1">${INTRO.start.l1}</span><em class="l2">${INTRO.start.l2}</em></h1>
-    <p class="body">${INTRO.start.body}</p>
+    <p class="eyebrow"><span class="dot"></span><span class="eyebrow-t">${t.intro.start.eyebrow}</span></p>
+    <h1 class="title"><span class="l1">${t.intro.start.l1}</span><em class="l2">${t.intro.start.l2}</em></h1>
+    <p class="body">${t.intro.start.body}</p>
     <div class="meta">
-      <div class="progress" aria-label="0 of 6 ornaments opened"><span class="count">00 / 06</span><span class="dots">${GIFTS.map(() => '<i></i>').join('')}</span></div>
-      <button class="hint" type="button"><span class="hint-line"></span><span class="hint-t">Tap an ornament to begin</span></button>
+      <div class="progress" aria-label="${t.progress(0)}"><span class="count">00 / 06</span><span class="dots">${GIFTS.map(() => '<i></i>').join('')}</span></div>
+      <button class="hint" type="button"><span class="hint-line"></span><span class="hint-t">${t.hintStart}</span></button>
     </div>
   </section>
   <div class="tree-wrap">${treeMarkup()}</div>
@@ -48,12 +50,12 @@ document.querySelector('#app')!.innerHTML = `
 
 <footer class="foot">
   <a href="${SITE_URL}" target="_blank" rel="noopener" class="foot-url">cadieux.com</a>
-  <p class="foot-sig">A gift from CADIEUX Longevity</p>
-  <button class="sound" type="button" aria-pressed="false">Sound <span>·</span> <b>Off</b></button>
+  <p class="foot-sig">${t.sig}</p>
+  <button class="sound" type="button" aria-pressed="false"><i class="sound-t">${t.sound}</i> <span>·</span> <b>${t.off}</b></button>
 </footer>
 
 <div class="open" role="dialog" aria-modal="true" aria-labelledby="open-tip" aria-hidden="true">
-  <button class="icon-btn open-x" type="button" aria-label="Back to the tree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  <button class="icon-btn open-x" type="button" aria-label="${t.back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
   <div class="open-art">${openOrnamentMarkup()}</div>
   <div class="open-copy">
     <p class="eyebrow brass"><span class="o-num">01 / 06</span><span class="sep">·</span><span class="o-pillar">Nutrition</span></p>
@@ -61,8 +63,8 @@ document.querySelector('#app')!.innerHTML = `
     <span class="rule"></span>
     <p class="tip-body"></p>
     <div class="open-actions">
-      <button class="pill pill-light o-next" type="button"><span>Next ornament</span><i>${ARROW}</i></button>
-      <button class="link o-back" type="button">Back to the tree</button>
+      <button class="pill pill-light o-next" type="button"><span>${t.next}</span><i>${ARROW}</i></button>
+      <button class="link o-back" type="button">${t.back}</button>
     </div>
   </div>
 </div>
@@ -78,17 +80,17 @@ document.querySelector('#app')!.innerHTML = `
   <div class="final-glow"></div>
   <div class="final-inner">
     ${MONO_SVG('final-mono')}
-    <p class="eyebrow brass">Your seventh gift</p>
-    <h2 class="final-h" id="final-h"><span>The new CADIEUX</span><em>is now open</em></h2>
-    <p class="final-body">A new home for preventive health and longevity. Explore our programmes, meet the care team and begin with one honest look.</p>
+    <p class="eyebrow brass final-eyebrow">${t.finalEyebrow}</p>
+    <h2 class="final-h" id="final-h"><span class="f1">${t.finalL1}</span><em class="f2">${t.finalL2}</em></h2>
+    <p class="final-body">${t.finalBody}</p>
     <div class="final-actions">
-      <a class="pill pill-light" href="${SITE_URL}" target="_blank" rel="noopener"><span>Explore the new website</span><i>${ARROW}</i></a>
-      <button class="pill pill-ghost" type="button" data-share><span>Share the card</span><i>${SHARE_ICON}</i></button>
+      <a class="pill pill-light" href="${SITE_URL}" target="_blank" rel="noopener"><span class="explore-t">${t.explore}</span><i>${ARROW}</i></a>
+      <button class="pill pill-ghost" type="button" data-share><span class="share-card-t">${t.shareCard}</span><i>${SHARE_ICON}</i></button>
     </div>
   </div>
   <div class="final-foot">
-    <p class="wish">Wishing you many healthy years. <span>— The CADIEUX team</span></p>
-    <button class="link replay" type="button">Replay the card</button>
+    <p class="wish"><b class="wish-t">${t.wish}</b> <span>${t.team}</span></p>
+    <button class="link replay" type="button">${t.replay}</button>
   </div>
 </section>`;
 
@@ -169,21 +171,26 @@ function entrance() {
 function updateProgress() {
   const n = opened.size;
   $('.count').textContent = `${pad(n)} / 06`;
-  $('.progress').setAttribute('aria-label', `${n} of 6 ornaments opened`);
+  $('.progress').setAttribute('aria-label', t.progress(n));
   $$('.dots i').forEach((d, i) => d.classList.toggle('on', i < n));
-  if (!complete) $('.hint-t').textContent = n === 0 ? (window.matchMedia('(max-width: 760px)').matches ? 'Tap an ornament' : 'Tap an ornament to begin') : `${6 - n} more to open`;
+  if (!complete) $('.hint-t').textContent = n === 0 ? (window.matchMedia('(max-width: 760px)').matches ? t.hintStartShort : t.hintStart) : t.more(6 - n);
+  else $('.hint-t').textContent = window.matchMedia('(max-width: 420px)').matches ? t.hintGiftShort : t.hintGift;
 }
 
-function swapIntro(c: typeof INTRO.start) {
+function setIntro(k: IntroKey) {
+  introState = k;
+  const c = t.intro[k];
+  $('.eyebrow-t', intro).textContent = c.eyebrow;
+  $('.l1', intro).textContent = c.l1;
+  $('.l2', intro).textContent = c.l2;
+  $('.body', intro).textContent = c.body;
+}
+
+function swapIntro(k: IntroKey) {
   const els = ['.eyebrow', '.title', '.body'].map((s) => $(s, intro));
   return gsap.timeline()
     .to(els, { opacity: 0, y: -10, duration: 0.45, stagger: 0.05, ease: 'power2.in' })
-    .add(() => {
-      $('.eyebrow-t', intro).textContent = c.eyebrow;
-      $('.l1', intro).textContent = c.l1;
-      $('.l2', intro).textContent = c.l2;
-      $('.body', intro).textContent = c.body;
-    })
+    .add(() => setIntro(k))
     .fromTo(els, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: EASE });
 }
 
@@ -193,7 +200,7 @@ function setLit(i: number, lit: boolean, animate = true) {
   const glow = $('.orn-glow', o);
   const sph = $('.orn-sphere', o);
   sph.setAttribute('fill', lit ? 'url(#g-lit)' : 'url(#g-dark)');
-  o.setAttribute('aria-label', `${lit ? 'Opened' : 'Open'} ornament ${i + 1} of 6: ${GIFTS[i].pillar}`);
+  o.setAttribute('aria-label', t.orn(i + 1, GIFTS[i].pillar, lit));
   if (animate) gsap.fromTo(glow, { opacity: lit ? 1 : 0.4, scale: lit ? 1.4 : 1 }, { opacity: lit ? 0.85 : 0, scale: 1, transformOrigin: '50% 50%', duration: 1.4, ease: EASE });
   else gsap.set(glow, { opacity: lit ? 0.85 : 0 });
 }
@@ -225,7 +232,7 @@ function setCopy(i: number) {
   $('.tip', open).innerHTML = g.tip.map((l, k) => `<span class="tl tl${k}">${l.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')}</span>`).join('');
   $('.tip-body', open).textContent = g.body;
   const left = GIFTS.findIndex((_, k) => !opened.has(k) && k !== i);
-  $('.o-next span', open).textContent = left === -1 && opened.size >= 5 ? 'See the tree' : 'Next ornament';
+  $('.o-next span', open).textContent = left === -1 && opened.size >= 5 ? t.seeTree : t.next;
 }
 
 function revealSequence(i: number) {
@@ -352,14 +359,14 @@ function celebrate(instant = false) {
     tl.add(() => setLit(i, true, true), 0.3 + k * 0.22);
   });
   tl.to('.topper-glow', { opacity: 1, scale: 1.25, transformOrigin: '50% 50%', duration: 1.6 }, 1.5)
-    .add(swapIntro(INTRO.done), 0.4)
+    .add(swapIntro('done'), 0.4)
     .add(() => {
-      $('.hint-t').textContent = window.matchMedia('(max-width: 420px)').matches ? 'Open the gift' : 'Open your seventh gift';
+      $('.hint-t').textContent = window.matchMedia('(max-width: 420px)').matches ? t.hintGiftShort : t.hintGift;
       hint.classList.add('is-ready');
       gift.classList.add('is-ready');
       gift.setAttribute('tabindex', '0');
       gift.setAttribute('aria-disabled', 'false');
-      gift.setAttribute('aria-label', 'Open your seventh gift');
+      gift.setAttribute('aria-label', t.giftReady);
       gsap.to('.gift-glow', { opacity: 1, duration: 1.4 });
       if (!RM) {
         gsap.fromTo('.gift-pulse', { scale: 0.55, opacity: 0.7, transformOrigin: '50% 50%' }, { scale: 1.35, opacity: 0, duration: 2.4, ease: 'sine.out', repeat: -1, stagger: 1.2 });
@@ -416,7 +423,7 @@ function replay() {
       hint.classList.remove('is-ready');
       gsap.to('.topper-glow', { scale: 1, opacity: 0.55, duration: 1 });
       updateProgress();
-      swapIntro(INTRO.start);
+      swapIntro('start');
     });
 }
 
@@ -444,10 +451,49 @@ soundBtn.addEventListener('click', () => sound.toggle());
 soundMini.addEventListener('click', () => sound.toggle());
 sound.onchange = (on) => {
   soundBtn.setAttribute('aria-pressed', String(on));
-  $('b', soundBtn).textContent = on ? 'On' : 'Off';
+  $('b', soundBtn).textContent = on ? t.on : t.off;
   soundMini.setAttribute('aria-pressed', String(on));
-  soundMini.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+  soundMini.setAttribute('aria-label', on ? t.soundOn : t.soundOff);
 };
+
+// ------------------------------------------------------------------ language
+initLang($('.lang'));
+let ogMode = false;
+function applyLanguage() {
+  $('.brand').setAttribute('aria-label', t.brand);
+  $('.season-t').textContent = t.season;
+  $('.share-btn span').textContent = t.share;
+  if (ogMode) setOgIntro(); else setIntro(introState);
+  updateProgress();
+  orns.forEach((o, i) => { $('text', o).textContent = GIFTS[i].pillar; setLit(i, o.classList.contains('is-lit'), false); });
+  sizeLabels();
+  svg.setAttribute('aria-label', t.tree);
+  gift.setAttribute('aria-label', complete ? t.giftReady : t.giftLocked);
+  $('.foot-sig').textContent = t.sig;
+  $('.sound-t', soundBtn).textContent = t.sound;
+  sound.onchange?.(sound.on);
+  $('.open-x', open).setAttribute('aria-label', t.back);
+  $('.o-back', open).textContent = t.back;
+  if (current >= 0) setCopy(current);
+  $('.final-eyebrow').textContent = t.finalEyebrow;
+  $('.final-h .f1').textContent = t.finalL1;
+  $('.final-h .f2').textContent = t.finalL2;
+  $('.final-body').textContent = t.finalBody;
+  $('.explore-t').textContent = t.explore;
+  $('.share-card-t').textContent = t.shareCard;
+  $('.wish-t').textContent = t.wish;
+  $('.wish span').textContent = t.team;
+  $('.replay').textContent = t.replay;
+}
+onLang((l) => { if (l === 'ru') loadRuSerif()?.then(sizeLabels); applyLanguage(); });
+applyDoc();
+if (document.documentElement.dataset.lang === 'ru') loadRuSerif();
+
+function setOgIntro() {
+  $('.eyebrow-t', intro).textContent = t.ogEyebrow;
+  $('.l1', intro).textContent = t.intro.start.l1; $('.l2', intro).textContent = t.intro.start.l2;
+  $('.body', intro).textContent = t.ogBody;
+}
 
 // ------------------------------------------------------------------ boot
 updateProgress();
@@ -459,9 +505,8 @@ if (q === 'lit' || q === 'final' || q === 'og') {
   if (q === 'final') openFinal(true);
   if (q === 'og') {
     document.documentElement.classList.add('og');
-    $('.eyebrow-t', intro).textContent = 'Season’s greetings · 2026 — 2027';
-    $('.l1', intro).textContent = INTRO.start.l1; $('.l2', intro).textContent = INTRO.start.l2;
-    $('.body', intro).textContent = 'Open six ornaments, unwrap six small habits for a longer life.';
+    ogMode = true;
+    setOgIntro();
     gsap.set('.progress', { autoAlpha: 0 });
   }
 } else {

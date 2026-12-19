@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { GIFTS, MONO_PATHS } from './content';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -23,7 +24,7 @@ export const DEFS = `
 function ornamentMarkup(i: number) {
   const g = GIFTS[i];
   return `
-<g class="orn" data-i="${i}" transform="translate(${g.x} ${g.y})" tabindex="0" role="button" aria-label="Open ornament ${i + 1} of 6: ${g.pillar}">
+<g class="orn" data-i="${i}" transform="translate(${g.x} ${g.y})" tabindex="0" role="button" aria-label="${t.orn(i + 1, g.pillar, false)}">
   <g class="sway">
     <circle class="orn-glow" r="62" fill="url(#g-glow)" opacity="0"/>
     <line x1="0" y1="-62" x2="0" y2="-49" class="orn-thread"/>
@@ -43,7 +44,7 @@ function ornamentMarkup(i: number) {
 export function treeMarkup() {
   const mono = MONO_PATHS.map((d) => `<path d="${d}"/>`).join('');
   return `
-<svg class="tree" viewBox="22 0 476 ${VB.h}" preserveAspectRatio="xMidYMid meet" aria-label="A tree of six ornaments, one for each pillar of longevity">
+<svg class="tree" viewBox="22 0 476 ${VB.h}" preserveAspectRatio="xMidYMid meet" aria-label="${t.tree}">
   <defs>${DEFS}</defs>
   <circle class="topper-glow" cx="260" cy="44" r="78" fill="url(#g-glow)" opacity="0.55"/>
   <g class="helix">
@@ -52,7 +53,7 @@ export function treeMarkup() {
   </g>
   <g class="topper" transform="translate(238 16) scale(0.42)" fill="none" stroke="#E3E1E0" stroke-width="2.6" stroke-linecap="round">${mono}</g>
   ${GIFTS.map((_, i) => ornamentMarkup(i)).join('')}
-  <g class="gift" transform="translate(205 618) scale(0.55)" tabindex="-1" role="button" aria-label="The seventh gift. Open all six ornaments first." aria-disabled="true">
+  <g class="gift" transform="translate(205 618) scale(0.55)" tabindex="-1" role="button" aria-label="${t.giftLocked}" aria-disabled="true">
     <ellipse class="gift-glow" cx="100" cy="130" rx="190" ry="130" fill="url(#g-glow)" opacity="0"/>
     <ellipse class="gift-pulse p1" cx="100" cy="182" rx="120" ry="34"/>
     <ellipse class="gift-pulse p2" cx="100" cy="182" rx="120" ry="34"/>

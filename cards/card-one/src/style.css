@@ -57,6 +57,24 @@ a { color: inherit; }
 .season span { opacity: .6; margin: 0 .5em; }
 .share-btn { height: 40px; padding: 0 16px 0 18px; gap: 10px; font-size: 11px; }
 .share-btn svg { width: 16px; height: 16px; }
+html[data-lang="ru"] { --serif: 'Cormorant RU', 'Instrument Serif', Georgia, serif; }
+
+/* language: circular-flag dropdown */
+.lang { position: relative; }
+.lang-btn { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 10px 0 9px; border-radius: 999px; font-weight: 500; font-size: 11px; letter-spacing: .2em; color: var(--mist); transition: background .3s; }
+.lang.is-open .lang-btn { background: rgba(227,225,224,0.08); }
+.flag { display: block; width: 18px; height: 18px; flex: none; border-radius: 50%; }
+.flag-lg { width: 22px; height: 22px; }
+.lang-chev { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .35s var(--ease); }
+.lang.is-open .lang-chev { transform: rotate(180deg); }
+.lang-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; min-width: 196px; padding: 6px; border-radius: 18px; background: rgba(21,30,41,0.96); border: 1px solid rgba(227,225,224,0.14); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right; transition: opacity .28s var(--ease), transform .28s var(--ease); }
+.lang.is-open .lang-menu { opacity: 1; transform: none; }
+.lang-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 400; letter-spacing: .02em; color: var(--mist); text-align: left; outline: none; transition: background .2s; }
+.lang-item span { flex: 1; }
+.lang-item:hover, .lang-item:focus-visible { background: rgba(227,225,224,0.08); }
+.lang-check { width: 16px; height: 16px; fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.lang-item[aria-checked="true"] .lang-check { visibility: visible; }
+@media (hover: hover) { .lang-btn:hover { background: rgba(227,225,224,0.08); } }
 .sound-mini { display: none; width: 40px; height: 40px; margin-left: auto; margin-right: -12px; place-items: center; border-radius: 50%; color: var(--stone); }
 .sound-mini svg { width: 20px; height: 20px; }
 .sound-mini .sm-on, .sound-mini[aria-pressed="true"] .sm-off { display: none; }
@@ -147,7 +165,7 @@ a { color: inherit; }
 .open-copy { max-width: 660px; }
 .tip { margin: 22px 0 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(56px, 6.6vw, 104px); line-height: .96; letter-spacing: -0.005em; }
 .tip .tl { display: block; }
-.tip .tl1 { padding-left: clamp(40px, 5vw, 80px); }
+.tip .tl1, .tip .tl2 { padding-left: clamp(40px, 5vw, 80px); }
 .tip .w { display: inline-block; will-change: transform, opacity; }
 .rule { display: block; width: 48px; height: 1px; background: var(--brass); margin: 34px 0 22px; }
 .tip-body { margin: 0; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; color: rgba(227,225,224,.75); max-width: 440px; }
@@ -261,7 +279,7 @@ a { color: inherit; }
 }
 
 /* OG image mode */
-.og .top .share-btn, .og .sound-mini, .og .foot, .og .hint, .og .season { visibility: hidden; }
+.og .top .share-btn, .og .sound-mini, .og .lang, .og .foot, .og .hint, .og .season { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
@@ -272,3 +290,18 @@ a { color: inherit; }
   .tip { font-size: clamp(44px, 12.5vw, 64px); }
   .tip-body { font-size: 15px; }
 }
+
+/* compact header on phones: flag-only language button, round Share icon */
+@media (max-width: 560px) {
+  .top { gap: 4px; }
+  .sound-mini { margin-right: 0; }
+  .lang-btn { padding: 0 6px 0 8px; gap: 4px; }
+  .lang-code { display: none; }
+  .flag { width: 22px; height: 22px; }
+  .share-btn { width: 40px; padding: 0; justify-content: center; margin-left: 4px; }
+  .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.sound i { font-style: normal; }
+/* Russian lines run longer: keep each tip line on one line */
+html[data-lang="ru"] .tip { font-size: clamp(46px, 5.4vw, 86px); }
+@media (orientation: portrait), (max-width: 760px) { html[data-lang="ru"] .tip { font-size: clamp(40px, 11vw, 80px); } }

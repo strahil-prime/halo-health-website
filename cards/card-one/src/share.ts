@@ -1,3 +1,4 @@
+import { t, onLang } from './i18n';
 import { SHARE } from './content';
 
 const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
@@ -29,20 +30,22 @@ const ICONS: Record<string, string> = {
 const icon = (k: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
 
 let panel: HTMLElement | null = null;
+// rebuild the panel in the new language next time it opens
+onLang(() => { if (panel && !panel.classList.contains('is-open')) { panel.remove(); panel = null; } });
 let lastFocus: HTMLElement | null = null;
 
 function targets() {
   const u = encodeURIComponent(SHARE.url);
-  const t = encodeURIComponent(SHARE.text);
+  const tx = encodeURIComponent(SHARE.text);
   const tu = encodeURIComponent(`${SHARE.text} ${SHARE.url}`);
   const list = [
     { k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${tu}` },
     ...(isMobileUA() ? [{ k: 'viber', label: 'Viber', href: `viber://forward?text=${tu}` }] : []),
-    { k: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${u}&text=${t}` },
+    { k: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${u}&text=${tx}` },
     { k: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
     { k: 'facebook', label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
-    { k: 'x', label: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
-    { k: 'email', label: 'Email', href: `mailto:?subject=${encodeURIComponent(SHARE.title)}&body=${tu}` },
+    { k: 'x', label: 'X', href: `https://x.com/intent/post?text=${tx}&url=${u}` },
+    { k: 'email', label: t.email, href: `mailto:?subject=${encodeURIComponent(SHARE.title)}&body=${tu}` },
   ];
   return list;
 }
@@ -56,16 +59,16 @@ function buildPanel() {
   el.innerHTML = `
   <div class="share-backdrop" data-close></div>
   <div class="share-sheet">
-    <button class="icon-btn share-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-    <p class="eyebrow"><span class="dot"></span>Share the card</p>
-    <h2 id="share-title" class="share-h">Send six gifts <em>onwards</em></h2>
+    <button class="icon-btn share-x" data-close aria-label="${t.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    <p class="eyebrow"><span class="dot"></span>${t.shareCard}</p>
+    <h2 id="share-title" class="share-h">${t.panelH} <em>${t.panelEm}</em></h2>
     <div class="share-link">
       <span class="share-url">${SHARE.url.replace('https://', '')}</span>
-      <button class="pill pill-light share-copy" type="button"><span>Copy link</span></button>
+      <button class="pill pill-light share-copy" type="button"><span>${t.copyLink}</span></button>
     </div>
     <ul class="share-grid">
       ${targets().map((x) => `<li><a href="${x.href}" target="_blank" rel="noopener noreferrer" class="share-item">${icon(x.k)}<span>${x.label}</span></a></li>`).join('')}
-      ${typeof navigator.share === 'function' ? `<li><button type="button" class="share-item share-native">${icon('more')}<span>More</span></button></li>` : ''}
+      ${typeof navigator.share === 'function' ? `<li><button type="button" class="share-item share-native">${icon('more')}<span>${t.moreApps}</span></button></li>` : ''}
     </ul>
     <p class="share-status" role="status" aria-live="polite"></p>
   </div>`;
@@ -87,10 +90,10 @@ function buildPanel() {
   const copyBtn = el.querySelector('.share-copy') as HTMLButtonElement;
   copyBtn.addEventListener('click', async () => {
     const ok = await copy(SHARE.url);
-    copyBtn.querySelector('span')!.textContent = ok ? 'Copied' : 'Copy failed';
-    status.textContent = ok ? 'Link copied to your clipboard.' : 'Could not copy. Select the link above and copy it.';
+    copyBtn.querySelector('span')!.textContent = ok ? t.copied : t.copyFailed;
+    status.textContent = ok ? t.copiedStatus : t.failStatus;
     copyBtn.classList.toggle('is-done', ok);
-    setTimeout(() => { copyBtn.querySelector('span')!.textContent = 'Copy link'; copyBtn.classList.remove('is-done'); }, 2200);
+    setTimeout(() => { copyBtn.querySelector('span')!.textContent = t.copyLink; copyBtn.classList.remove('is-done'); }, 2200);
   });
   el.querySelector('.share-native')?.addEventListener('click', () => nativeShare());
   return el;
