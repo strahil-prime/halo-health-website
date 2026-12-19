@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 import { GIFTS, SITE_URL, LOGO_SVG, MONO_SVG } from './content';
 import { treeMarkup, makeHelix, openOrnamentMarkup } from './tree';
 import { share } from './share';
-import { toggleSound, chime } from './sound';
+import { sound } from './sound';
 import { startSnow } from './snow';
 import { ICONS } from './icons';
 
@@ -29,6 +29,7 @@ document.querySelector('#app')!.innerHTML = `
 <header class="top">
   <a class="brand" href="${SITE_URL}" target="_blank" rel="noopener" aria-label="CADIEUX website">${LOGO_SVG}</a>
   <p class="season">Season’s greetings <span>·</span> 2026 — 2027</p>
+  <button class="sound-mini" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="sm-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="sm-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <button class="pill pill-ghost share-btn" type="button" data-share><span>Share</span>${SHARE_ICON}</button>
 </header>
 
@@ -236,7 +237,7 @@ function revealSequence(i: number) {
   gsap.set([...copyEls, ...words], { opacity: 0 });
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.to(seam, { scaleX: 1, duration: 0.42, ease: 'power2.inOut' }, 0.15)
-    .add(() => chime(1, i), 0.3)
+    .add(() => sound.bell(i), 0.3)
     .to(up, { y: -112, rotation: -7, duration: 1.3 }, 0.55)
     .to(low, { y: 68, rotation: 4, duration: 1.3 }, 0.55)
     .to(seam, { opacity: 0, duration: 0.4 }, 0.6)
@@ -282,6 +283,7 @@ function closeHalves() {
 
 function openGift(i: number) {
   if (busy) return;
+  sound.autostart();
   busy = true;
   current = i;
   const wasOpened = opened.has(i);
@@ -344,9 +346,10 @@ function celebrate(instant = false) {
   complete = true;
   ($('.final-bg img') as HTMLImageElement).decode?.().catch(() => {});
   const order = [0, 1, 2, 3, 4, 5];
+  sound.chime([0, 4, 7, 9, 12], 0.16);
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   order.forEach((i, k) => {
-    tl.add(() => { setLit(i, true, true); chime(0.5, k); }, 0.3 + k * 0.22);
+    tl.add(() => setLit(i, true, true), 0.3 + k * 0.22);
   });
   tl.to('.topper-glow', { opacity: 1, scale: 1.25, transformOrigin: '50% 50%', duration: 1.6 }, 1.5)
     .add(swapIntro(INTRO.done), 0.4)
@@ -369,11 +372,12 @@ function celebrate(instant = false) {
 function openFinal(instant = false) {
   if (busy || !complete) return;
   busy = true;
+  sound.autostart();
   const r = gift.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
   flash.style.setProperty('--x', `${cx}px`);
   flash.style.setProperty('--y', `${cy}px`);
-  chime(1, 5);
+  sound.chime([0, 7, 12, 16, 19], 0.2);
   gsap.killTweensOf('.gift-box, .gift-lid');
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.to('.gift-bow', { scale: 0.4, opacity: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.in' }, 0)
@@ -435,11 +439,15 @@ open.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOpen(); }
 $('.replay').addEventListener('click', replay);
 $$('[data-share]').forEach((b) => b.addEventListener('click', () => share()));
 const soundBtn = $('.sound');
-soundBtn.addEventListener('click', () => {
-  const on = toggleSound();
+const soundMini = $('.sound-mini');
+soundBtn.addEventListener('click', () => sound.toggle());
+soundMini.addEventListener('click', () => sound.toggle());
+sound.onchange = (on) => {
   soundBtn.setAttribute('aria-pressed', String(on));
   $('b', soundBtn).textContent = on ? 'On' : 'Off';
-});
+  soundMini.setAttribute('aria-pressed', String(on));
+  soundMini.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+};
 
 // ------------------------------------------------------------------ boot
 updateProgress();
