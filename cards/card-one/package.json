@@ -1,0 +1,22 @@
+{
+  "name": "cadieux-card-one",
+  "version": "1.0.0",
+  "description": "CADIEUX season card, Direction 1 (Noir Editorial)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "gsap": "^3.15.1"
+  },
+  "private": true,
+  "type": "module"
+}

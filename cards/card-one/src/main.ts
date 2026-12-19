@@ -1,0 +1,453 @@
+import '@fontsource/jost/300.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import './style.css';
+import { gsap } from 'gsap';
+import { GIFTS, SITE_URL, LOGO_SVG, MONO_SVG } from './content';
+import { treeMarkup, makeHelix, openOrnamentMarkup } from './tree';
+import { share } from './share';
+import { toggleSound, chime } from './sound';
+import { startSnow } from './snow';
+
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'expo.out';
+const pad = (n: number) => String(n).padStart(2, '0');
+const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
+
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v6h14v-6"/></svg>';
+
+const INTRO = {
+  start: { eyebrow: 'A gift in six parts', l1: 'Six gifts for', l2: 'a longer life', body: 'This season our tree is made of the six pillars of longevity. Open each ornament to unwrap a small habit worth keeping, our New Year’s gift to you.' },
+  done: { eyebrow: 'Six of six opened', l1: 'Six gifts,', l2: 'unwrapped', body: 'Small habits for many healthy years. One more gift is waiting beneath the tree.' },
+};
+
+document.querySelector('#app')!.innerHTML = `
+<header class="top">
+  <a class="brand" href="${SITE_URL}" target="_blank" rel="noopener" aria-label="CADIEUX website">${LOGO_SVG}</a>
+  <p class="season">Season’s greetings <span>·</span> 2026 — 2027</p>
+  <button class="pill pill-ghost share-btn" type="button" data-share><span>Share</span>${SHARE_ICON}</button>
+</header>
+
+<main class="stage">
+  <section class="intro" aria-live="polite">
+    <p class="eyebrow"><span class="dot"></span><span class="eyebrow-t">${INTRO.start.eyebrow}</span></p>
+    <h1 class="title"><span class="l1">${INTRO.start.l1}</span><em class="l2">${INTRO.start.l2}</em></h1>
+    <p class="body">${INTRO.start.body}</p>
+    <div class="meta">
+      <div class="progress" aria-label="0 of 6 ornaments opened"><span class="count">00 / 06</span><span class="dots">${GIFTS.map(() => '<i></i>').join('')}</span></div>
+      <button class="hint" type="button"><span class="hint-line"></span><span class="hint-t">Tap an ornament to begin</span></button>
+    </div>
+  </section>
+  <div class="tree-wrap">${treeMarkup()}</div>
+</main>
+
+<footer class="foot">
+  <a href="${SITE_URL}" target="_blank" rel="noopener" class="foot-url">cadieux.com</a>
+  <p class="foot-sig">A gift from CADIEUX Longevity</p>
+  <button class="sound" type="button" aria-pressed="false">Sound <span>·</span> <b>Off</b></button>
+</footer>
+
+<div class="open" role="dialog" aria-modal="true" aria-labelledby="open-tip" aria-hidden="true">
+  <button class="icon-btn open-x" type="button" aria-label="Back to the tree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  <div class="open-art">${openOrnamentMarkup()}</div>
+  <div class="open-copy">
+    <p class="eyebrow brass"><span class="o-num">01 / 06</span><span class="sep">·</span><span class="o-pillar">Nutrition</span></p>
+    <h2 class="tip" id="open-tip"></h2>
+    <span class="rule"></span>
+    <p class="tip-body"></p>
+    <div class="open-actions">
+      <button class="pill pill-light o-next" type="button"><span>Next ornament</span><i>${ARROW}</i></button>
+      <button class="link o-back" type="button">Back to the tree</button>
+    </div>
+  </div>
+</div>
+
+<div class="flash" aria-hidden="true"></div>
+
+<section class="final" aria-hidden="true" aria-labelledby="final-h">
+  <picture class="final-bg">
+    <source media="(max-width: 760px)" srcset="/lake-960.webp" />
+    <img src="/lake-1600.webp" alt="" decoding="async" />
+  </picture>
+  <div class="final-shade"></div>
+  <div class="final-glow"></div>
+  <div class="final-inner">
+    ${MONO_SVG('final-mono')}
+    <p class="eyebrow brass">Your seventh gift</p>
+    <h2 class="final-h" id="final-h"><span>The new CADIEUX</span><em>is now open</em></h2>
+    <p class="final-body">A new home for preventive health and longevity. Explore our programmes, meet the care team and begin with one honest look.</p>
+    <div class="final-actions">
+      <a class="pill pill-light" href="${SITE_URL}" target="_blank" rel="noopener"><span>Explore the new website</span><i>${ARROW}</i></a>
+      <button class="pill pill-ghost" type="button" data-share><span>Share the card</span><i>${SHARE_ICON}</i></button>
+    </div>
+  </div>
+  <div class="final-foot">
+    <p class="wish">Wishing you many healthy years. <span>— The CADIEUX team</span></p>
+    <button class="link replay" type="button">Replay the card</button>
+  </div>
+</section>`;
+
+// ------------------------------------------------------------------ refs
+const svg = $<SVGSVGElement>('.tree');
+const orns = $$<SVGGElement>('.orn', svg);
+const gift = $<SVGGElement>('.gift', svg);
+const open = $('.open');
+const final = $('.final');
+const flash = $('.flash');
+const intro = $('.intro');
+const hint = $<HTMLButtonElement>('.hint');
+const opened = new Set<number>();
+let current = -1;
+let busy = false;
+let complete = false;
+let loopPaused = false;
+let keyboardUser = false;
+window.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') keyboardUser = true; });
+window.addEventListener('pointerdown', () => { keyboardUser = false; });
+const focusIfKeyboard = (el: Element | null | undefined) => { if (keyboardUser) (el as HTMLElement | null)?.focus?.({ preventScroll: true }); };
+
+// ------------------------------------------------------------------ labels (sized to text)
+function sizeLabels() {
+  for (const o of orns) {
+    const t = $<SVGTextElement>('text', o);
+    const r = $<SVGRectElement>('.orn-label-bg', o);
+    const w = t.getComputedTextLength() + parseFloat(getComputedStyle(t).fontSize) * 1.6;
+    const h = parseFloat(getComputedStyle(t).fontSize) * 2;
+    r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (-w / 2).toFixed(1));
+    r.setAttribute('height', h.toFixed(1)); r.setAttribute('y', (-h / 2).toFixed(1)); r.setAttribute('rx', (h / 2).toFixed(1));
+  }
+}
+document.fonts.ready.then(sizeLabels);
+window.matchMedia('(max-width: 760px)').addEventListener('change', sizeLabels);
+window.matchMedia('(orientation: landscape)').addEventListener('change', sizeLabels);
+
+// ------------------------------------------------------------------ ambient: helix, sway, snow
+const helix = makeHelix(svg);
+let phase = 0;
+helix(0);
+let last = performance.now();
+let acc = 0;
+const tick = (now: number) => {
+  const dt = Math.min(64, now - last); last = now;
+  if (!loopPaused && !RM) {
+    acc += dt;
+    phase += (dt / 1000) * (Math.PI * 2 / 44);
+    if (acc >= 32) { acc = 0; helix(phase); } // ~30 fps redraw is plenty for a slow rotation
+  }
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+const snow = startSnow($<HTMLCanvasElement>('#snow'), RM);
+
+if (!RM) {
+  orns.forEach((o, i) => {
+    gsap.fromTo($('.sway', o), { rotation: -1.8 }, { rotation: 1.8, duration: 2.6 + (i % 3) * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%', delay: -i * 0.7 });
+  });
+  gsap.to('.topper-glow', { opacity: 0.9, scale: 1.08, transformOrigin: '50% 50%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+}
+
+// ------------------------------------------------------------------ entrance
+function entrance() {
+  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  tl.from('.top', { opacity: 0, y: -10, duration: 1.2 })
+    .from('.intro > *', { opacity: 0, y: 22, duration: 1.4, stagger: 0.09 }, 0.15)
+    .from('.helix', { opacity: 0, duration: 2.2, ease: 'power2.out' }, 0.2)
+    .from('.topper, .topper-glow', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 1.6 }, 0.5)
+    .from(orns.map((o) => $('.sway', o)), { opacity: 0, y: -24, duration: 1.3, stagger: { each: 0.1, from: 'end' } }, 0.6)
+    .from('.orn-label', { opacity: 0, duration: 1 }, 1.2)
+    .from('.gift', { opacity: 0, duration: 1.2 }, 1.4)
+    .from('.foot', { opacity: 0, duration: 1.2 }, 1.2);
+  if (RM) tl.progress(1);
+}
+
+// ------------------------------------------------------------------ progress + intro text
+function updateProgress() {
+  const n = opened.size;
+  $('.count').textContent = `${pad(n)} / 06`;
+  $('.progress').setAttribute('aria-label', `${n} of 6 ornaments opened`);
+  $$('.dots i').forEach((d, i) => d.classList.toggle('on', i < n));
+  if (!complete) $('.hint-t').textContent = n === 0 ? (window.matchMedia('(max-width: 760px)').matches ? 'Tap an ornament' : 'Tap an ornament to begin') : `${6 - n} more to open`;
+}
+
+function swapIntro(c: typeof INTRO.start) {
+  const els = ['.eyebrow', '.title', '.body'].map((s) => $(s, intro));
+  return gsap.timeline()
+    .to(els, { opacity: 0, y: -10, duration: 0.45, stagger: 0.05, ease: 'power2.in' })
+    .add(() => {
+      $('.eyebrow-t', intro).textContent = c.eyebrow;
+      $('.l1', intro).textContent = c.l1;
+      $('.l2', intro).textContent = c.l2;
+      $('.body', intro).textContent = c.body;
+    })
+    .fromTo(els, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: EASE });
+}
+
+function setLit(i: number, lit: boolean, animate = true) {
+  const o = orns[i];
+  o.classList.toggle('is-lit', lit);
+  const glow = $('.orn-glow', o);
+  const sph = $('.orn-sphere', o);
+  sph.setAttribute('fill', lit ? 'url(#g-lit)' : 'url(#g-dark)');
+  o.setAttribute('aria-label', `${lit ? 'Opened' : 'Open'} ornament ${i + 1} of 6: ${GIFTS[i].pillar}`);
+  if (animate) gsap.fromTo(glow, { opacity: lit ? 1 : 0.4, scale: lit ? 1.4 : 1 }, { opacity: lit ? 0.85 : 0, scale: 1, transformOrigin: '50% 50%', duration: 1.4, ease: EASE });
+  else gsap.set(glow, { opacity: lit ? 0.85 : 0 });
+}
+
+// ------------------------------------------------------------------ open ornament
+const art = $('.open-art');
+const up = $('.o-upper', art), low = $('.o-lower', art), light = $('.o-light', art), seam = $('.o-seam', art);
+const rimLit = $('.o-rim-lit', art), rays = $('.o-rays', art), core = $('.o-core', art);
+const sparks = $$<SVGCircleElement>('.o-sparks circle', art);
+let sparkTweens: gsap.core.Tween[] = [];
+
+function resetArt() {
+  gsap.killTweensOf([up, low, light, seam, rimLit, rays, core]);
+  sparkTweens.forEach((t) => t.kill()); sparkTweens = [];
+  gsap.set(up, { y: 0, rotation: 0, transformOrigin: '50% 100%' });
+  gsap.set(low, { y: 0, rotation: 0, transformOrigin: '50% 0%' });
+  gsap.set(light, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' });
+  gsap.set(seam, { scaleX: 0, opacity: 1, transformOrigin: '0% 50%' });
+  gsap.set(rimLit, { opacity: 0 });
+  gsap.set(sparks, { opacity: 0 });
+}
+
+function setCopy(i: number) {
+  const g = GIFTS[i];
+  $('.o-num', open).textContent = `${pad(i + 1)} / 06`;
+  $('.o-pillar', open).textContent = g.pillar;
+  $('.tip', open).innerHTML = g.tip.map((l, k) => `<span class="tl tl${k}">${l.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')}</span>`).join('');
+  $('.tip-body', open).textContent = g.body;
+  const left = GIFTS.findIndex((_, k) => !opened.has(k) && k !== i);
+  $('.o-next span', open).textContent = left === -1 && opened.size >= 5 ? 'See the tree' : 'Next ornament';
+}
+
+function revealSequence(i: number) {
+  resetArt();
+  setCopy(i);
+  const copyEls = [$('.eyebrow', open), $('.rule', open), $('.tip-body', open), $('.open-actions', open)];
+  const words = $$('.tip .w', open);
+  gsap.set([...copyEls, ...words], { opacity: 0 });
+  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  tl.to(seam, { scaleX: 1, duration: 0.42, ease: 'power2.inOut' }, 0.15)
+    .add(() => chime(1, i), 0.3)
+    .to(up, { y: -96, rotation: -7, duration: 1.3 }, 0.55)
+    .to(low, { y: 60, rotation: 4, duration: 1.3 }, 0.55)
+    .to(seam, { opacity: 0, duration: 0.4 }, 0.6)
+    .to(rimLit, { opacity: 1, duration: 0.6 }, 0.6)
+    .to(light, { opacity: 1, scale: 1, duration: 1.4 }, 0.55)
+    .fromTo(rays, { scale: 0.6, transformOrigin: '50% 50%' }, { scale: 1, duration: 2 }, 0.55)
+    .add(() => { if (!RM) startSparks(); }, 0.7)
+    .to(copyEls[0], { opacity: 1, y: 0, duration: 1 }, 0.9)
+    .fromTo(words, { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.09 }, 1.0)
+    .fromTo(copyEls[1], { scaleX: 0, opacity: 1, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.9 }, 1.4)
+    .fromTo(copyEls.slice(2), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12 }, 1.5);
+  if (RM) tl.progress(1);
+  return tl;
+}
+
+function startSparks() {
+  sparks.forEach((s, k) => {
+    const x = (Math.random() - 0.5) * 220;
+    const tw = gsap.fromTo(s, { x, y: 10, opacity: 0 }, {
+      keyframes: { opacity: [0, 0.95, 0], ease: 'none' },
+      x: x + (Math.random() - 0.5) * 60, y: -(80 + Math.random() * 170),
+      duration: 2.4 + Math.random() * 2, ease: 'sine.out', repeat: -1, delay: k * 0.12,
+    });
+    s.setAttribute('fill', k % 3 ? '#BAA084' : '#F6EBDA');
+    sparkTweens.push(tw);
+  });
+}
+
+function closeHalves() {
+  sparkTweens.forEach((t) => t.kill()); sparkTweens = [];
+  return gsap.timeline({ defaults: { duration: 0.5, ease: 'power3.inOut' } })
+    .to([$('.open-copy', open)], { opacity: 0, y: 8, duration: 0.35 }, 0)
+    .to(sparks, { opacity: 0, duration: 0.3 }, 0)
+    .to(up, { y: 0, rotation: 0 }, 0.05)
+    .to(low, { y: 0, rotation: 0 }, 0.05)
+    .to(light, { opacity: 0, scale: 0.5 }, 0.05)
+    .to(rimLit, { opacity: 0, duration: 0.3 }, 0.1);
+}
+
+function openGift(i: number) {
+  if (busy) return;
+  busy = true;
+  current = i;
+  const wasOpened = opened.has(i);
+  opened.add(i);
+  loopPaused = true;
+  const o = orns[i];
+  gsap.timeline()
+    .to($('.sway', o), { scale: 1.12, transformOrigin: '50% 60%', duration: 0.22, ease: 'power2.out' })
+    .to($('.sway', o), { scale: 1, duration: 0.5, ease: 'power3.out' });
+  if (!wasOpened) setLit(i, true, false);
+  updateProgress();
+  open.classList.add('is-open');
+  open.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('no-scroll');
+  gsap.set($('.open-copy', open), { opacity: 1, y: 0 });
+  resetArt();
+  gsap.fromTo(open, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'power2.out', delay: 0.12 });
+  gsap.fromTo(art, { scale: 0.86, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: EASE, delay: 0.12 });
+  revealSequence(i).add(() => { busy = false; }, 1.6).delay(0.25);
+  setTimeout(() => focusIfKeyboard($('.o-next', open)), 700);
+}
+
+function nextGift() {
+  if (busy) return;
+  let n = -1;
+  for (let k = 1; k <= 6; k++) { const c = (current + k) % 6; if (!opened.has(c)) { n = c; break; } }
+  if (n === -1) { closeOpen(); return; }
+  busy = true;
+  current = n;
+  opened.add(n);
+  setLit(n, true, false);
+  updateProgress();
+  closeHalves().add(() => {
+    gsap.set($('.open-copy', open), { opacity: 1, y: 0 });
+    gsap.fromTo(art, { rotation: 0 }, { rotation: 0 });
+    revealSequence(n).add(() => { busy = false; }, 1.6);
+  });
+}
+
+function closeOpen() {
+  if (!open.classList.contains('is-open')) return;
+  busy = true;
+  closeHalves()
+    .to(open, { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 0.25)
+    .add(() => {
+      open.classList.remove('is-open');
+      open.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('no-scroll');
+      loopPaused = false;
+      busy = false;
+      const o = orns[current];
+      setLit(current, true, true);
+      focusIfKeyboard(o);
+      if (opened.size === 6 && !complete) celebrate();
+    });
+}
+
+// ------------------------------------------------------------------ all six → gift
+function celebrate(instant = false) {
+  complete = true;
+  ($('.final-bg img') as HTMLImageElement).decode?.().catch(() => {});
+  const order = [0, 1, 2, 3, 4, 5];
+  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  order.forEach((i, k) => {
+    tl.add(() => { setLit(i, true, true); chime(0.5, k); }, 0.3 + k * 0.22);
+  });
+  tl.to('.topper-glow', { opacity: 1, scale: 1.25, transformOrigin: '50% 50%', duration: 1.6 }, 1.5)
+    .add(swapIntro(INTRO.done), 0.4)
+    .add(() => {
+      $('.hint-t').textContent = window.matchMedia('(max-width: 420px)').matches ? 'Open the gift' : 'Open your seventh gift';
+      hint.classList.add('is-ready');
+      gift.classList.add('is-ready');
+      gift.setAttribute('tabindex', '0');
+      gift.setAttribute('aria-disabled', 'false');
+      gift.setAttribute('aria-label', 'Open your seventh gift');
+      gsap.to('.gift-glow', { opacity: 1, duration: 1.4 });
+      if (!RM) {
+        gsap.fromTo('.gift-pulse', { scale: 0.55, opacity: 0.7, transformOrigin: '50% 50%' }, { scale: 1.35, opacity: 0, duration: 2.4, ease: 'sine.out', repeat: -1, stagger: 1.2 });
+        gsap.to('.gift-box, .gift-lid', { y: -3, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      }
+    }, 1.6);
+  if (instant || RM) tl.progress(1);
+}
+
+function openFinal(instant = false) {
+  if (busy || !complete) return;
+  busy = true;
+  const r = gift.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
+  flash.style.setProperty('--x', `${cx}px`);
+  flash.style.setProperty('--y', `${cy}px`);
+  chime(1, 5);
+  gsap.killTweensOf('.gift-box, .gift-lid');
+  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  tl.to('.gift-bow', { scale: 0.4, opacity: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.in' }, 0)
+    .to('.gift-ribbon', { scaleY: 0, transformOrigin: '50% 0%', duration: 0.5, ease: 'power2.in' }, 0.15)
+    .to('.gift-lid', { y: -80, x: -14, rotation: -16, transformOrigin: '50% 100%', duration: 1.1 }, 0.45)
+    .to('.gift-glow', { scale: 1.6, transformOrigin: '50% 70%', duration: 1.2 }, 0.45)
+    .fromTo(flash, { opacity: 0, '--r': 0 }, { opacity: 1, '--r': Math.hypot(innerWidth, innerHeight) * 1.25, duration: 1.4, ease: 'power2.in' }, 0.6)
+    .add(() => {
+      final.classList.add('is-open');
+      final.setAttribute('aria-hidden', 'false');
+      loopPaused = true;
+      snow.setLayer('final');
+    }, 1.95)
+    .from('.final-bg img', { scale: 1.12, duration: 3, ease: 'power2.out' }, 1.95)
+    .to(flash, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 2.0)
+    .from('.final-inner > *', { opacity: 0, y: 24, duration: 1.4, stagger: 0.12 }, 2.2)
+    .from('.final-foot > *', { opacity: 0, duration: 1.2, stagger: 0.1 }, 2.9)
+    .add(() => { busy = false; focusIfKeyboard($('.final .pill')); }, 2.6);
+  if (instant || RM) tl.progress(1);
+}
+
+function replay() {
+  gsap.timeline()
+    .to(final, { opacity: 0, duration: 0.8, ease: 'power2.inOut' })
+    .add(() => {
+      final.classList.remove('is-open'); final.setAttribute('aria-hidden', 'true');
+      gsap.set(final, { clearProps: 'opacity' });
+      snow.setLayer('main');
+      opened.clear(); complete = false; current = -1; busy = false; loopPaused = false;
+      orns.forEach((_, i) => setLit(i, false, false));
+      gsap.killTweensOf('.gift-pulse');
+      gsap.set('.gift-pulse', { opacity: 0 });
+      gsap.set('.gift-glow', { opacity: 0, scale: 1 });
+      gsap.set('.gift-bow, .gift-ribbon, .gift-lid, .gift-box', { clearProps: 'all' });
+      gift.classList.remove('is-ready'); gift.setAttribute('tabindex', '-1'); gift.setAttribute('aria-disabled', 'true');
+      hint.classList.remove('is-ready');
+      gsap.to('.topper-glow', { scale: 1, opacity: 0.55, duration: 1 });
+      updateProgress();
+      swapIntro(INTRO.start);
+    });
+}
+
+// ------------------------------------------------------------------ events
+orns.forEach((o, i) => {
+  o.addEventListener('click', () => openGift(i));
+  o.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(i); } });
+});
+const nudge = () => {
+  const target = orns.find((_, i) => !opened.has(i));
+  if (target) gsap.fromTo($('.sway', target), { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, transformOrigin: '50% 60%', ease: 'power2.out' });
+};
+gift.addEventListener('click', () => (complete ? openFinal() : nudge()));
+gift.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && complete) { e.preventDefault(); openFinal(); } });
+hint.addEventListener('click', () => (complete ? openFinal() : (opened.size < 6 ? openGift(GIFTS.findIndex((_, i) => !opened.has(i))) : null)));
+$('.o-next', open).addEventListener('click', nextGift);
+$('.o-back', open).addEventListener('click', closeOpen);
+$('.open-x', open).addEventListener('click', closeOpen);
+open.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOpen(); });
+$('.replay').addEventListener('click', replay);
+$$('[data-share]').forEach((b) => b.addEventListener('click', () => share()));
+const soundBtn = $('.sound');
+soundBtn.addEventListener('click', () => {
+  const on = toggleSound();
+  soundBtn.setAttribute('aria-pressed', String(on));
+  $('b', soundBtn).textContent = on ? 'On' : 'Off';
+});
+
+// ------------------------------------------------------------------ boot
+updateProgress();
+const q = new URLSearchParams(location.search).get('state');
+if (q === 'lit' || q === 'final' || q === 'og') {
+  GIFTS.forEach((_, i) => { opened.add(i); setLit(i, true, false); });
+  updateProgress();
+  celebrate(true);
+  if (q === 'final') openFinal(true);
+  if (q === 'og') {
+    document.documentElement.classList.add('og');
+    $('.eyebrow-t', intro).textContent = 'Season’s greetings · 2026 — 2027';
+    $('.l1', intro).textContent = INTRO.start.l1; $('.l2', intro).textContent = INTRO.start.l2;
+    $('.body', intro).textContent = 'Open six ornaments, unwrap six small habits for a longer life.';
+    gsap.set('.progress', { autoAlpha: 0 });
+  }
+} else {
+  entrance();
+}
