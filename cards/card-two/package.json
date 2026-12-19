@@ -1,0 +1,25 @@
+{
+  "name": "cadieux-card-two",
+  "version": "1.0.0",
+  "description": "CADIEUX season card, Direction 2 (Serenity)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/kumbh-sans": "^5.3.1",
+    "motion": "^15.0.3"
+  },
+  "type": "module",
+  "private": true
+}
