@@ -17,7 +17,7 @@ const ORN = [
   { n: "05", pillar: "Connection", dx: 100, y: 515, d: 104, img: "05-connection", title: "Time is <em>the new luxury.</em>", body: "Spend it with the people who make you laugh. Close ties are among the strongest signals of a long, healthy life." },
   { n: "06", pillar: "No risky substances", dx: 0, y: 345, d: 92, img: "06-clarity", title: "Clarity is <em>the best gift.</em>", body: "Raise a glass of something lighter. Fewer toxins, more mornings that feel like this one." },
 ];
-ORN.forEach((o) => { o.x = TREE.cx + o.dx; o.src = `/img/${o.img}.webp`; });
+ORN.forEach((o) => { o.x = TREE.cx + o.dx; o.src = `/img/${o.img}.webp?v=2`; });
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, r = document) => r.querySelector(s);
