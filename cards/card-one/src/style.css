@@ -57,7 +57,7 @@ a { color: inherit; }
 .season span { opacity: .6; margin: 0 .5em; }
 .share-btn { height: 40px; padding: 0 16px 0 18px; gap: 10px; font-size: 11px; }
 .share-btn svg { width: 16px; height: 16px; }
-html[data-lang="ru"] { --serif: 'Cormorant RU', 'Instrument Serif', Georgia, serif; }
+html[data-lang="ru"], html[data-lang="bg"] { --serif: 'Cormorant RU', 'Instrument Serif', Georgia, serif; }
 
 /* language: circular-flag dropdown */
 .lang { position: relative; }
@@ -303,5 +303,5 @@ html[data-lang="ru"] { --serif: 'Cormorant RU', 'Instrument Serif', Georgia, ser
 }
 .sound i { font-style: normal; }
 /* Russian lines run longer: keep each tip line on one line */
-html[data-lang="ru"] .tip { font-size: clamp(46px, 5.4vw, 86px); }
-@media (orientation: portrait), (max-width: 760px) { html[data-lang="ru"] .tip { font-size: clamp(40px, 11vw, 80px); } }
+html[data-lang="ru"] .tip, html[data-lang="bg"] .tip { font-size: clamp(46px, 5.4vw, 86px); }
+@media (orientation: portrait), (max-width: 760px) { html[data-lang="ru"] .tip, html[data-lang="bg"] .tip { font-size: clamp(40px, 11vw, 80px); } }

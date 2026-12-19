@@ -1,11 +1,12 @@
-// Card copy in English, Serbian (Latin script, as on the CADIEUX site) and Russian.
+// Card copy in English, Serbian (Latin script, as on the CADIEUX site), Russian and Bulgarian.
 // Tips are draft copy pending client and Medical Director approval.
-export type Lang = 'en' | 'sr' | 'ru';
-export const LANGS: Lang[] = ['en', 'sr', 'ru'];
+export type Lang = 'en' | 'sr' | 'ru' | 'bg';
+export const LANGS: Lang[] = ['en', 'sr', 'ru', 'bg'];
 export const LANG_META: Record<Lang, { code: string; native: string; html: string }> = {
   en: { code: 'EN', native: 'English', html: 'en' },
   sr: { code: 'SR', native: 'Srpski', html: 'sr-Latn' },
   ru: { code: 'RU', native: 'Русский', html: 'ru' },
+  bg: { code: 'BG', native: 'Български', html: 'bg' },
 };
 
 interface GiftCopy { pillar: string; tip: string[]; body: string }
@@ -126,6 +127,38 @@ export const COPY: Record<Lang, Copy> = {
     copiedStatus: 'Ссылка скопирована.', failStatus: 'Не удалось скопировать. Выделите ссылку выше и скопируйте её.',
     close: 'Закрыть', moreApps: 'Ещё', email: 'Почта',
   },
+  bg: {
+    gifts: [
+      { pillar: 'Хранене', tip: ['Храната', 'като лекарство'], body: 'Цвят, фибри и протеин във всяко хранене. Това, което е в чинията ви днес, определя как ще остарявате утре.' },
+      { pillar: 'Движение', tip: ['Силата е', 'новата младост'], body: 'Разхождайте се всеки ден и вдигайте нещо тежко два пъти седмично. Мускулите са една от най-добрите инвестиции в дългия живот.' },
+      { pillar: 'Сън', tip: ['Сънят е', 'първото', 'лекарство'], body: 'От седем до девет часа, в един и същ ритъм всяка нощ. Тялото върши най-фината си възстановителна работа на тъмно.' },
+      { pillar: 'Стрес', tip: ['Времето е', 'новият лукс'], body: 'Пазете по няколко спокойни минути всеки ден. Бавно дишане, тиха разходка: спокойствието е умение, което се тренира.' },
+      { pillar: 'Връзки', tip: ['Заедно', 'живеем', 'по-дълго'], body: 'Близките отношения са сред най-силните признаци за дълъг и здравословен живот. Обадете се днес на някого, когото обичате.' },
+      { pillar: 'Без рискови вещества', tip: ['Яснотата е', 'истинското', 'удоволствие'], body: 'По-малко алкохол, без тютюн. Подарете на тялото си ясна мисъл, а на бъдещото си аз — повод да ви благодари.' },
+    ],
+    intro: {
+      start: { eyebrow: 'Подарък от шест части', l1: 'Шест подаръка', l2: 'за по-дълъг живот', body: 'Този сезон нашата елха е изградена от шестте стълба на дълголетието. Отворете всяка играчка и открийте малък навик, който си струва да запазите — нашият новогодишен подарък за вас.' },
+      done: { eyebrow: 'Отворени шест от шест', l1: 'Всички шест подаръка', l2: 'са отворени', body: 'Малки навици за много здрави години. Под елхата ви чака още един подарък.' },
+    },
+    season: 'Весели празници', share: 'Сподели', shareCard: 'Споделете картичката', brand: 'Сайтът на CADIEUX', language: 'Език',
+    sound: 'Звук', on: 'Вкл.', off: 'Изкл.', soundOn: 'Звукът е включен', soundOff: 'Звукът е изключен',
+    progress: (n) => `Отворени ${n} от 6 играчки`,
+    hintStart: 'Докоснете играчка, за да започнете', hintStartShort: 'Докоснете играчка', more: (k) => `Още ${k} за отваряне`,
+    hintGift: 'Отворете седмия подарък', hintGiftShort: 'Отворете подаръка',
+    orn: (i, p, lit) => `${lit ? 'Отворена играчка' : 'Отворете играчка'} ${i} от 6: ${p}`,
+    tree: 'Елха от шест играчки, по една за всеки стълб на дълголетието',
+    giftLocked: 'Седмият подарък. Първо отворете всичките шест играчки.', giftReady: 'Отворете седмия подарък',
+    sig: 'Подарък от CADIEUX Longevity', back: 'Обратно към елхата', next: 'Следваща играчка', seeTree: 'Вижте елхата',
+    finalEyebrow: 'Вашият седми подарък', finalL1: 'Новият CADIEUX', finalL2: 'вече е отворен',
+    finalBody: 'Нов дом за превантивно здраве и дълголетие. Разгледайте програмите ни, запознайте се с медицинския екип и започнете с един честен поглед към здравето си.',
+    explore: 'Разгледайте новия сайт', wish: 'Пожелаваме ви много здрави години.', team: '— Екипът на CADIEUX', replay: 'Вижте отново',
+    ogEyebrow: 'Весели празници · 2026 — 2027', ogBody: 'Отворете шест играчки и открийте шест малки навика за по-дълъг живот.',
+    shareTitle: 'Шест подаръка за по-дълъг живот · CADIEUX',
+    shareText: 'Празнична картичка от CADIEUX Longevity: отворете шест играчки и открийте шест малки навика за по-дълъг живот.',
+    panelH: 'Изпратете шест подаръка', panelEm: 'нататък', copyLink: 'Копирай линка', copied: 'Копирано', copyFailed: 'Не е копирано',
+    copiedStatus: 'Линкът е копиран.', failStatus: 'Неуспешно копиране. Маркирайте линка горе и го копирайте.',
+    close: 'Затвори', moreApps: 'Още', email: 'Имейл',
+  },
 };
 
 const KEY = 'cadieux-card-lang';
@@ -136,6 +169,7 @@ function detect(): Lang {
   for (const l of navigator.languages || [navigator.language]) {
     const b = l.toLowerCase().split('-')[0];
     if (b === 'sr' || b === 'hr' || b === 'bs' || b === 'me') return 'sr';
+    if (b === 'bg') return 'bg';
     if (b === 'ru' || b === 'be' || b === 'uk') return 'ru';
     if (b === 'en') return 'en';
   }

@@ -485,9 +485,9 @@ function applyLanguage() {
   $('.wish span').textContent = t.team;
   $('.replay').textContent = t.replay;
 }
-onLang((l) => { if (l === 'ru') loadRuSerif()?.then(sizeLabels); applyLanguage(); });
+onLang((l) => { if (l === 'ru' || l === 'bg') loadRuSerif()?.then(sizeLabels); applyLanguage(); });
 applyDoc();
-if (document.documentElement.dataset.lang === 'ru') loadRuSerif();
+if (['ru', 'bg'].includes(document.documentElement.dataset.lang || '')) loadRuSerif();
 
 function setOgIntro() {
   $('.eyebrow-t', intro).textContent = t.ogEyebrow;

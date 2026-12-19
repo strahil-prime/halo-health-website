@@ -5,6 +5,7 @@ const FLAG_BODY: Record<Lang, string> = {
   en: `<rect width="24" height="24" fill="#1F3A75"/><rect x="-3.627" y="24.657" width="40" height="4.2" transform="rotate(-45 -3.627 24.657)" fill="#fff"/><rect x="-0.657" y="-3.627" width="40" height="4.2" transform="rotate(45 -0.657 -3.627)" fill="#fff"/><rect x="-2.637" y="25.647" width="40" height="1.4" transform="rotate(-45 -2.637 25.647)" fill="#C8102E"/><rect x="-1.647" y="-2.637" width="40" height="1.4" transform="rotate(45 -1.647 -2.637)" fill="#C8102E"/><rect y="8.5" width="24" height="7" fill="#fff"/><rect x="8.5" width="7" height="24" fill="#fff"/><rect y="9.9" width="24" height="4.2" fill="#C8102E"/><rect x="9.9" width="4.2" height="24" fill="#C8102E"/>`,
   sr: `<rect width="24" height="8" fill="#C6363C"/><rect y="8" width="24" height="8" fill="#0C4076"/><rect y="16" width="24" height="8" fill="#fff"/><ellipse cx="8.5" cy="12" rx="2.5" ry="3" fill="#C6363C" stroke="#E8C26B" stroke-width="0.6"/>`,
   ru: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#0039A6"/><rect y="16" width="24" height="8" fill="#D52B1E"/>`,
+  bg: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#00966E"/><rect y="16" width="24" height="8" fill="#D62612"/>`,
 };
 let uid = 0;
 export function flag(l: Lang, cls = 'flag') {
