@@ -3,11 +3,9 @@
 let DATA = { title: "", text: "", url: "" };
 const $ = (s, r = document) => r.querySelector(s);
 
-export function initShare(data) {
-  DATA = data;
-  const pop = $(".share-pop");
-  const u = encodeURIComponent(data.url), t = encodeURIComponent(data.text), tt = encodeURIComponent(data.title);
-  const links = {
+function links(d) {
+  const u = encodeURIComponent(d.url), t = encodeURIComponent(d.text), tt = encodeURIComponent(d.title);
+  return {
     whatsapp: `https://wa.me/?text=${t}%20${u}`,
     viber: `viber://forward?text=${t}%20${u}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
@@ -15,15 +13,23 @@ export function initShare(data) {
     x: `https://twitter.com/intent/tweet?text=${t}&url=${u}`,
     email: `mailto:?subject=${tt}&body=${t}%0A%0A${u}`,
   };
-  pop.querySelectorAll("[data-net]").forEach((a) => {
-    a.href = links[a.dataset.net];
-    a.addEventListener("click", () => setTimeout(closePop, 300));
-  });
+}
+// Update the shared title/text/url (and toast strings) when the language changes.
+export function setShareData(data) {
+  DATA = { ...DATA, ...data };
+  const l = links(DATA);
+  $(".share-pop").querySelectorAll("[data-net]").forEach((a) => (a.href = l[a.dataset.net]));
+}
+
+export function initShare(data) {
+  const pop = $(".share-pop");
+  setShareData(data);
+  pop.querySelectorAll("[data-net]").forEach((a) => a.addEventListener("click", () => setTimeout(closePop, 300)));
   // Viber links only work where the app is installed (mostly phones)
   if (!matchMedia("(pointer: coarse)").matches) pop.querySelector('[data-net="viber"]').hidden = true;
   pop.querySelector("[data-copy]").addEventListener("click", async () => {
     const ok = await copy(DATA.url);
-    toast(ok ? "Link copied" : "Copy this link: " + DATA.url);
+    toast(ok ? DATA.copied || "Link copied" : (DATA.copyThis || "Copy this link:") + " " + DATA.url);
     if (ok) closePop();
   });
   pop.querySelectorAll("[data-share-close]").forEach((b) => b.addEventListener("click", closePop));

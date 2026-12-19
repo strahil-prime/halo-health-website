@@ -1,7 +1,8 @@
 import "./style.css";
 import { animate } from "motion/mini";
 import { logoSVG, monogramSVG } from "./logo.js";
-import { share, initShare } from "./share.js";
+import { share, initShare, setShareData } from "./share.js";
+import { LANGS, pickLang, saveLang, dict, fmt, flagSVG } from "./i18n.js";
 import { sound } from "./sound.js";
 
 /* ------------------------------------------------------------------ data */
@@ -18,6 +19,9 @@ const ORN = [
   { n: "06", pillar: "No risky substances", dx: 0, y: 345, d: 92, img: "06-clarity", title: "Clarity is <em>the best gift.</em>", body: "Raise a glass of something lighter. Fewer toxins, more mornings that feel like this one." },
 ];
 ORN.forEach((o) => { o.x = TREE.cx + o.dx; o.src = `/img/${o.img}.webp?v=2`; });
+let LANG = pickLang();
+let TX = dict(LANG);
+const CANON = document.querySelector("link[rel=canonical]")?.href || location.origin + "/";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -52,12 +56,13 @@ const segs = [];
         const p = document.createElementNS(NS, "path");
         p.setAttribute("d", "M" + pts.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L"));
         p.setAttribute("class", front ? "front" : "back");
-        p.setAttribute("pathLength", "1");
-        p.style.strokeDasharray = "1 1";
-        p.style.strokeDashoffset = "1";
         if (off) p.style.strokeOpacity = front ? ".5" : ".12";
         strandsG.appendChild(p);
-        segs.push({ el: p, s0, s1 });
+        // real lengths in user units: Safari ignores pathLength for dashes when strokes are scaled
+        const len = p.getTotalLength() + 2;
+        p.style.strokeDasharray = `${len} ${len}`;
+        p.style.strokeDashoffset = String(len);
+        segs.push({ el: p, s0, s1, len });
       };
       for (let i = 0; i <= N; i++) {
         const s = i / N;
@@ -84,7 +89,7 @@ function setDraw(p) {
   S.drawP = p;
   for (const g of segs) {
     const f = Math.min(1, Math.max(0, (p - g.s0) / (g.s1 - g.s0)));
-    g.el.style.strokeDashoffset = String(1 - f);
+    g.el.style.strokeDashoffset = String(g.len * (1 - f));
   }
 }
 
@@ -98,7 +103,7 @@ ORN.forEach((o, i) => {
     <div class="orn-sway"><div class="orn-in" style="transition-delay:${0.15 + [4, 3, 5, 1, 2, 0][i] * 0.14}s">
       <span class="orn-thread"></span>
       <span class="orn-halo"></span>
-      <button class="orn-btn" type="button" aria-label="Ornament ${o.n}, ${o.pillar}. Open for a longevity tip" tabindex="-1">
+      <button class="orn-btn" type="button" tabindex="-1">
         <span class="orn-orb"><img src="${o.src}" alt="" loading="lazy" decoding="async" /><span class="orn-num">${o.n}</span></span>
         <span class="orn-cap"></span>
       </button>
@@ -148,6 +153,7 @@ function layout() {
   treeWrap.style.setProperty("--ty", ty + "px");
   treeWrap.style.setProperty("--tw", tw + "px");
   treeWrap.style.setProperty("--th", th + "px");
+  treeWrap.style.setProperty("--k", String(740 / tw)); // user units per CSS px, for stroke widths
   const tcx = tx + tw / 2;
   // tip: tree recedes to the right (desktop) or up (stacked)
   body.style.setProperty("--tip-dx", (stacked ? 0 : W * 0.9 - tcx) + "px");
@@ -285,9 +291,9 @@ let introDraw;
 function intro() {
   setState("intro");
   setDraw(0);
-  if (reduced) { setDraw(1); return; }
-  // light falls and the garland draws itself, base to star
-  introDraw = wait(700).then(() => drawGarland(5200));
+  if (reduced) { setDraw(1); treeWrap.classList.add("grown"); return; }
+  // light falls and the garland draws itself, base to star; then the star and ornaments appear
+  introDraw = wait(700).then(() => drawGarland(5200)).then(() => treeWrap.classList.add("grown"));
 }
 
 async function start() {
@@ -295,7 +301,7 @@ async function start() {
   sound.chime([0, 2, 4, 7], 0.12);
   if (S.drawing || S.drawP < 1) { S.drawing = false; await drawGarland(900); }
   setState("tree");
-  treeWrap.classList.add("lit");
+  treeWrap.classList.add("grown", "lit");
   ORN.forEach((o) => (o.btn.tabIndex = 0));
   await wait(400);
   $(".topper").classList.add("pulse");
@@ -354,8 +360,8 @@ async function openTip(i) {
 function updateProgress() {
   const n = S.opened.size;
   $$(".dots i").forEach((d, k) => d.classList.toggle("on", k < n));
-  $(".count").textContent = `${n} of 6 opened`;
-  $(".progress").setAttribute("aria-label", `${n} of 6 ornaments opened`);
+  $(".count").textContent = fmt(TX.progress, { n });
+  $(".progress").setAttribute("aria-label", fmt(TX.progressAria, { n }));
 }
 
 async function closeTip(nextIndex = -1) {
@@ -429,7 +435,7 @@ function burst() {
 function replay() {
   S.opened.clear(); S.current = -1; S.wave = -1; sparks = [];
   ORN.forEach((o) => { o.el.classList.remove("open", "away", "pop"); o.btn.tabIndex = -1; });
-  treeWrap.classList.remove("lit");
+  treeWrap.classList.remove("lit", "grown");
   $(".topper").classList.remove("pulse");
   $(".gift").tabIndex = -1;
   updateProgress();
@@ -450,7 +456,7 @@ $("[data-next]").addEventListener("click", () => {
 $("[data-replay]").addEventListener("click", replay);
 $("[data-sound]").addEventListener("click", () => sound.toggle());
 sound.onchange = (on) => {
-  const b = $("[data-sound]"); b.setAttribute("aria-pressed", String(on)); $(".sound-label", b).textContent = on ? "Sound on" : "Sound off";
+  const b = $("[data-sound]"); b.setAttribute("aria-pressed", String(on)); $(".sound-label", b).textContent = on ? TX.soundOn : TX.soundOff;
 };
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (S.state === "tip") closeTip(); }
@@ -468,8 +474,64 @@ addEventListener("keydown", (e) => {
   tip.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
   tip.addEventListener("touchend", (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90 && S.stacked) closeTip(); y0 = null; }, { passive: true });
 })();
-initShare({ title: "Six small gifts for more good years", text: "A holiday card from CADIEUX: open six ornaments for six small ideas for a longer, healthier life.", url: document.querySelector("link[rel=canonical]")?.href || location.origin + "/" });
+initShare(shareData());
+buildLangPicker();
 $$("[data-share]").forEach((b) => b.addEventListener("click", share));
+
+/* ----------------------------------------------------------- languages */
+function shareData() {
+  return { title: TX.shareTitle, text: TX.shareText, url: CANON + (LANG === "en" ? "" : `?lang=${LANG}`), copied: TX.copied, copyThis: TX.copyThis };
+}
+function applyLang(code, save = true) {
+  LANG = code; TX = dict(code);
+  if (save) saveLang(code);
+  document.documentElement.lang = code;
+  document.title = TX.docTitle;
+  $$("[data-i18n]").forEach((el) => (el.textContent = TX[el.dataset.i18n]));
+  $$("[data-i18n-html]").forEach((el) => (el.innerHTML = TX[el.dataset.i18nHtml]));
+  $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", TX[el.dataset.i18nAria]));
+  ORN.forEach((o, i) => {
+    [o.pillar, o.title, o.body] = TX.orn[i];
+    $(".orn-label", o.el).textContent = o.pillar;
+    o.btn.setAttribute("aria-label", fmt(TX.ornAria, { n: o.n, p: o.pillar }));
+  });
+  updateProgress();
+  const sb = $("[data-sound]");
+  $(".sound-label", sb).textContent = sb.getAttribute("aria-pressed") === "true" ? TX.soundOn : TX.soundOff;
+  setShareData(shareData());
+  const btn = $(".lang-btn");
+  if (btn) {
+    const old = $(".flag", btn);
+    if (old) old.outerHTML = flagSVG(code);
+    else btn.insertAdjacentHTML("afterbegin", flagSVG(code));
+    btn.setAttribute("aria-label", `${TX.lang}: ${LANGS.find((l) => l.code === code).name}`);
+    $$(".lang-menu [role=option]").forEach((o) => o.setAttribute("aria-selected", String(o.dataset.code === code)));
+  }
+  layout();
+}
+function buildLangPicker() {
+  const box = $("[data-lang]");
+  box.innerHTML = `<button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="lang-menu" role="listbox" hidden>${LANGS.map((l) => `<li role="option" tabindex="-1" data-code="${l.code}">${flagSVG(l.code)}<span>${l.name}</span></li>`).join("")}</ul>`;
+  const btn = $(".lang-btn", box), menu = $(".lang-menu", box);
+  const opts = $$("[role=option]", menu);
+  const open = (v) => {
+    menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); box.classList.toggle("open", v);
+    if (v) (opts.find((o) => o.dataset.code === LANG) || opts[0]).focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); open(menu.hidden); });
+  opts.forEach((o) => o.addEventListener("click", () => { applyLang(o.dataset.code); open(false); btn.focus({ preventScroll: true }); }));
+  menu.addEventListener("keydown", (e) => {
+    const i = opts.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); opts[(i + opts.length - 1) % opts.length].focus(); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); document.activeElement.click(); }
+    else if (e.key === "Escape") { open(false); btn.focus(); }
+    else if (e.key === "Tab") open(false);
+  });
+  document.addEventListener("click", (e) => { if (!box.contains(e.target)) open(false); });
+  applyLang(LANG, false);
+}
 
 let rz;
 addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
