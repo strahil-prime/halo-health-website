@@ -2,6 +2,7 @@
 // Strings with <em> are set as HTML; everything else as text.
 export const LANGS = [
   { code: "en", name: "English" },
+  { code: "bg", name: "Български" },
   { code: "sr", name: "Srpski" },
   { code: "ru", name: "Русский" },
 ];
@@ -56,6 +57,57 @@ const T = {
       ["Stress", "Calm is <em>a skill.</em>", "Six slow breaths before the next busy moment. Practised daily, calm compounds."],
       ["Connection", "Time is <em>the new luxury.</em>", "Spend it with the people who make you laugh. Close ties are among the strongest signals of a long, healthy life."],
       ["No risky substances", "Clarity is <em>the best gift.</em>", "Raise a glass of something lighter. Fewer toxins, more mornings that feel like this one."],
+    ],
+  },
+  bg: {
+    docTitle: "Шест малки подаръка за повече хубави години · CADIEUX",
+    season: "Честити празници · 2026 / 27",
+    share: "Сподели",
+    lang: "Език",
+    introEyebrow: "Честити празници",
+    introTitle: "Нещо <em>се оформя.</em>",
+    introLede: "Малък подарък от всички нас в CADIEUX, за да изпратим годината красиво и да посрещнем следващата добре.",
+    start: "Отворете картичката",
+    treeEyebrow: "Подарък от шест части",
+    treeTitle: "Шест малки подаръка за <em>повече хубави години.</em>",
+    treeLede: "Този сезон превърнахме шестте стълба на дълголетието в коледни играчки. Отворете всяка и вземете със себе си по една малка идея за Новата година.",
+    hint: "Докоснете играчка, за да я отворите",
+    completeEyebrow: "И шестте са отворени",
+    completeTitle: "Още един подарък, <em>само за вас.</em>",
+    completeLede: "Шест малки идеи за по-дълъг и по-здравословен живот. Седмата ви чака под елхата.",
+    openGift: "Отворете подаръка",
+    treeAria: "Коледна елха с шест играчки",
+    giftAria: "Отворете подаръка под елхата",
+    finEyebrow: "Вашият седми подарък",
+    finTitle: "Новият CADIEUX<br /><em>е тук.</em>",
+    finLede: "По-спокоен и по-личен начин да разберете и удължите здравите си години. Заповядайте.",
+    explore: "Разгледайте новия сайт",
+    shareCard: "Споделете картичката",
+    replay: "Вижте отново",
+    greet: "Весели празници и дълга, здрава Нова година.",
+    sign: "Сърдечно, екипът на CADIEUX",
+    progress: "Отворени {n} от 6",
+    progressAria: "Отворени {n} от 6 играчки",
+    soundOn: "Звук вкл.",
+    soundOff: "Звук изкл.",
+    next: "Следваща играчка",
+    back: "Обратно към елхата",
+    close: "Затвори",
+    sharePanel: "Споделете картичката",
+    copy: "Копирай линка",
+    email: "Имейл",
+    copied: "Линкът е копиран",
+    copyThis: "Копирайте този линк:",
+    ornAria: "Играчка {n}, {p}. Отворете за съвет за дълголетие",
+    shareTitle: "Шест малки подаръка за повече хубави години",
+    shareText: "Празнична картичка от CADIEUX: отворете шест играчки и открийте шест малки идеи за по-дълъг и по-здравословен живот.",
+    orn: [
+      ["Хранене", "Храната като <em>лекарство.</em>", "Напълнете половината си чиния с цвят. Това, което ядете днес, тихо оформя годините напред."],
+      ["Движение", "Движете се малко, <em>но често.</em>", "Бодрата разходка след празничната трапеза е един от най-простите подаръци, които можете да направите на тялото си."],
+      ["Сън", "Почивката е <em>истинският лукс.</em>", "Лягайте по едно и също време и през празниците. Седем до девет часа сън са времето, в което тялото се възстановява."],
+      ["Стрес", "Спокойствието е <em>умение.</em>", "Шест бавни вдишвания преди следващия напрегнат момент. Когато се упражнява всеки ден, спокойствието се натрупва."],
+      ["Близост", "Времето е <em>новият лукс.</em>", "Прекарвайте го с хората, които ви карат да се смеете. Близките връзки са сред най-силните признаци за дълъг и здрав живот."],
+      ["Без рискови вещества", "Яснотата е <em>най-хубавият подарък.</em>", "Вдигнете чаша с нещо по-леко. По-малко токсини, повече сутрини като тази."],
     ],
   },
   sr: {
@@ -169,6 +221,7 @@ export function pickLang() {
   for (const l of navigator.languages || [navigator.language || "en"]) {
     const p = String(l).toLowerCase().split("-")[0];
     if (["sr", "hr", "bs", "me", "sh"].includes(p)) return "sr";
+    if (p === "bg") return "bg";
     if (["ru", "be", "uk", "kk"].includes(p)) return "ru";
     if (p === "en") return "en";
   }
@@ -190,6 +243,8 @@ export function flagSVG(code) {
       <path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/>
       <path d="M15 0V30M0 15H30" stroke="#fff" stroke-width="9"/>
       <path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="5"/>`;
+  } else if (code === "bg") {
+    g = `<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#00966E"/><rect y="20" width="30" height="10" fill="#D62612"/>`;
   } else if (code === "sr") {
     g = `<rect width="30" height="10" fill="#C6363C"/><rect y="10" width="30" height="10" fill="#0C4076"/><rect y="20" width="30" height="10" fill="#fff"/>`;
   } else {

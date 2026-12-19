@@ -327,8 +327,8 @@ body.stacked .finale .text-btn { margin-top: 10px; }
 }
 
 /* ------------------------------------------------------------ languages */
-html[lang="ru"] .display, html[lang="ru"] .tip-title, html[lang="ru"] .greeting em, html[lang="ru"] .finale-greeting em { font-weight: 500; font-synthesis: none; letter-spacing: -.012em; }
-html[lang="ru"] .display { font-size: clamp(40px, 4.9vw, 78px); }
+html[lang="ru"] .display, html[lang="ru"] .tip-title, html[lang="ru"] .greeting em, html[lang="ru"] .finale-greeting em , html[lang="bg"] .display, html[lang="bg"] .tip-title, html[lang="bg"] .greeting em, html[lang="bg"] .finale-greeting em { font-weight: 500; font-synthesis: none; letter-spacing: -.012em; }
+html[lang="ru"] .display, html[lang="bg"] .display { font-size: clamp(40px, 4.9vw, 78px); }
 .lang { position: relative; }
 .lang-btn { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px 0 5px; border: 1px solid rgba(227,225,224,.55); border-radius: 999px; color: var(--mist); transition: background .3s, border-color .3s; }
 .lang-btn:hover, .lang.open .lang-btn { background: rgba(227,225,224,.08); border-color: rgba(227,225,224,.85); }
@@ -346,3 +346,5 @@ html[lang="ru"] .display { font-size: clamp(40px, 4.9vw, 78px); }
 body.stacked .top-right { gap: 12px; }
 
 @media (max-width: 1599px) { .season { display: none; } }
+/* Bulgarian: keep the standard Cyrillic letterforms (the fonts would otherwise switch to the handwriting-like Bulgarian forms) */
+html[lang="bg"] body, html[lang="bg"] button, html[lang="bg"] input { font-feature-settings: "locl" 0; }
