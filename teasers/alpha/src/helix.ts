@@ -2,6 +2,8 @@
 // them, a brass "Today" marker and an age axis. Drawn on scroll; breathes gently while visible;
 // on desktop the hatching brightens around the pointer.
 
+import { t as tr } from './i18n';
+
 const NS = 'http://www.w3.org/2000/svg';
 const W = 680;
 const H = 560;
@@ -54,7 +56,7 @@ export function buildHelix(host: HTMLElement, reduced: boolean) {
 
   const todayG = el('g', { class: 'today' });
   const label = el('text', { x: TODAY, y: 52, 'text-anchor': 'middle' });
-  label.textContent = 'Today';
+  label.textContent = tr('helix.today', 'Today');
   const tLine = el('line', { class: 'today-line', x1: TODAY, x2: TODAY, y1: 66, y2: CY + 150 });
   const tStem = el('line', { class: 'today-stem', x1: TODAY, x2: TODAY, y1: CY + 160, y2: AXIS });
   const d1 = el('circle', { class: 'dot', cx: TODAY, cy: 0, r: 3 });
@@ -63,9 +65,9 @@ export function buildHelix(host: HTMLElement, reduced: boolean) {
 
   const axis = el('line', { class: 'axis', x1: 0, x2: W, y1: AXIS, y2: AXIS });
   const age = el('text', { x: 0, y: AXIS + 28 });
-  age.textContent = 'Age';
+  age.textContent = tr('helix.age', 'Age');
   const hs = el('text', { x: W, y: AXIS + 28, 'text-anchor': 'end', class: 'hl' });
-  hs.textContent = 'Healthspan →';
+  hs.textContent = tr('helix.span', 'Healthspan →');
   const probe = el('line', { class: 'probe', x1: 0, x2: 0, y1: 20, y2: AXIS });
 
   svg.append(g, axis, age, hs, todayG, probe);

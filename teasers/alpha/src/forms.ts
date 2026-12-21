@@ -3,6 +3,7 @@
 // consent record and send the double opt-in email. Without it nothing leaves the browser (alpha
 // preview). Nothing is written to cookies or localStorage.
 import gsap from 'gsap';
+import { t, LANG } from './i18n';
 
 const ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT as string | undefined;
 export const CONSENT_VERSION = 'teaser-2026-12-21-draft';
@@ -10,8 +11,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const DONE = `<div class="done-wrap">
   <svg class="done-check" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="M15 22.5l4.6 4.6L29.5 17"/></svg>
-  <p class="done-title">${ENDPOINT ? 'Almost there. Please confirm in your inbox.' : 'Thank you. You’re in the first circle.'}</p>
-  <p class="done-sub">${ENDPOINT ? 'One click in our email, and your seat is saved.' : 'We’ll be in touch soon.'}</p>
+  <p class="done-title">${ENDPOINT ? t('signup.confirm', 'Almost there. Please confirm in your inbox.') : t('signup.thanks', 'Thank you. You’re in the first circle.')}</p>
+  <p class="done-sub">${ENDPOINT ? t('signup.confirmSub', 'One click in our email, and your seat is saved.') : t('signup.touch', 'We’ll be in touch soon.')}</p>
 </div>`;
 
 function showDone(form: HTMLFormElement, animate: boolean) {
@@ -50,7 +51,7 @@ export function initForms(reduced: boolean) {
         form.classList.remove('is-invalid');
         void form.offsetWidth;
         form.classList.add('is-invalid');
-        note.textContent = 'Please check your email address.';
+        note.textContent = t('signup.error', 'Please enter a valid email address.');
         input.focus();
         return;
       }
@@ -58,14 +59,14 @@ export function initForms(reduced: boolean) {
       btn.disabled = true;
       try {
         if (ENDPOINT) {
-          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, source: form.classList.contains('signup-join') ? 'teaser-alpha-footer' : 'teaser-alpha-hero', consent: { text: form.querySelector('[data-consent-text]')?.textContent?.trim(), version: CONSENT_VERSION, at: new Date().toISOString(), page: location.href } }) });
+          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, source: form.classList.contains('signup-join') ? 'teaser-alpha-footer' : 'teaser-alpha-hero', consent: { text: form.querySelector('[data-consent-text]')?.textContent?.trim(), version: CONSENT_VERSION, at: new Date().toISOString(), page: location.href, lang: LANG } }) });
           if (!res.ok) throw new Error(String(res.status));
         } else {
           await new Promise((r) => setTimeout(r, 650));
         }
         forms.forEach((f) => showDone(f, !reduced));
       } catch {
-        note.textContent = 'Something went wrong. Please try again in a moment.';
+        note.textContent = t('signup.failed', 'Something went wrong. Please try again in a moment.');
       } finally {
         btn.classList.remove('is-busy');
         btn.disabled = false;

@@ -1,8 +1,10 @@
 // Team: desktop accordion (hovered card opens with the bio, its neighbours fold into named
 // strips), and on touch or narrow screens a bottom sheet with previous / next.
+import { t, LANG } from './i18n';
 import gsap from 'gsap';
 import { TEAM, type Member } from './team';
 
+const quote = (x: string) => (LANG === 'ru' ? `«${x}»` : LANG === 'sr' ? `„${x}“` : `“${x}”`);
 const PLACEHOLDER = 'team-portrait-placeholder';
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const nn = (i: number) => String(i + 1).padStart(2, '0');
@@ -10,21 +12,21 @@ const MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/><
 
 function card(m: Member, i: number) {
   const src = `/img/${m.photo || PLACEHOLDER}.webp`;
-  return `<div class="tcard" data-i="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="${esc(m.name)}, ${esc(m.role)}. Read story" data-cursor="Read">
+  return `<div class="tcard" data-i="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="${esc(t('team.storyOf', '{name}, {role}. Read story').replace('{name}', m.name).replace('{role}', m.role))}" data-cursor="${esc(t('team.readShort', 'Read'))}">
   <div class="tcard-media">
-    <img src="${src}" alt="${m.photo ? `Portrait of ${esc(m.name)}` : ''}" loading="lazy" width="900" height="1125" />
-    ${m.photo ? '' : '<span class="tcard-soon">Portrait coming soon</span>'}
-    <span class="read" aria-hidden="true"><span>Read story</span><span class="plus"></span></span>
+    <img src="${src}" alt="${m.photo ? esc(t('team.portraitOf', 'Portrait of {name}').replace('{name}', m.name)) : ''}" loading="lazy" width="900" height="1125" />
+    ${m.photo ? '' : `<span class="tcard-soon">${esc(t('team.soon', 'Portrait coming soon'))}</span>`}
+    <span class="read" aria-hidden="true"><span>${esc(t('team.read', 'Read story'))}</span><span class="plus"></span></span>
     <div class="tcard-strip" aria-hidden="true"><span class="sn">${nn(i)}</span><span class="sv">${esc(m.name.replace(', MSc', ''))}</span></div>
     <div class="tcard-bio">
       <p class="bn">${nn(i)} — ${nn(TEAM.length - 1)}</p>
       <h3>${esc(m.name)}</h3>
       <p class="br">${esc(m.role)}</p>
-      <blockquote>“${esc(m.belief)}”</blockquote>
+      <blockquote>${quote(esc(m.belief))}</blockquote>
       <span class="rule-b"></span>
       <div class="bio-text" data-lenis-prevent>${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     </div>
-    <button class="icon-btn tcard-close" type="button" aria-label="Close ${esc(m.name)}" tabindex="-1">${MINUS}</button>
+    <button class="icon-btn tcard-close" type="button" aria-label="${esc(t('team.closeOf', 'Close {name}').replace('{name}', m.name))}" tabindex="-1">${MINUS}</button>
   </div>
   <div class="tcard-meta"><p class="tcard-name">${esc(m.name)}</p><p class="tcard-role">${esc(m.role)}</p></div>
 </div>`;
@@ -124,9 +126,9 @@ export function initTeam(scrollLock: (on: boolean) => void, reduced: boolean) {
     const next = TEAM[(i + 1) % TEAM.length]!;
     const short = (s: string) => s.replace(', MSc', '');
     body.innerHTML = `<div class="sb-head"><img src="/img/${m.photo || PLACEHOLDER}.webp" alt="" /><div><p class="bn">${nn(i)} — ${nn(TEAM.length - 1)}</p><h3 id="sheet-name">${esc(m.name)}</h3><p class="br">${esc(m.role)}</p></div></div>
-<blockquote>“${esc(m.belief)}”</blockquote><span class="rule-b"></span>
+<blockquote>${quote(esc(m.belief))}</blockquote><span class="rule-b"></span>
 <div class="bio-text">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-<nav class="sb-nav" aria-label="Team"><button type="button" data-step="-1">← ${esc(short(prev.name))}</button><button type="button" data-step="1">${esc(short(next.name).split(' ')[0]!)} →</button></nav>`;
+<nav class="sb-nav" aria-label="${esc(t('team.members', 'Team members'))}"><button type="button" data-step="-1">← ${esc(short(prev.name))}</button><button type="button" data-step="1">${esc(short(next.name).split(' ')[0]!)} →</button></nav>`;
     body.scrollTop = 0;
   };
   const step = (d: number) => {

@@ -1,0 +1,170 @@
+{
+ "t004": {
+  "sr": "CADIEUX · Maison de longévité",
+  "ru": "CADIEUX · Maison de longévité"
+ },
+ "t005": {
+  "sr": "<span class=\"display\" data-hero-split=\"\">Vreme je novi luksuz.</span>\n<span class=\"accent\" data-hero-split=\"\">Umetnost življenja</span>",
+  "ru": "<span class=\"display\" data-hero-split=\"\">Время — это новая роскошь.</span>\n<span class=\"accent\" data-hero-split=\"\">Искусство жить</span>"
+ },
+ "t006": {
+  "sr": "Ispunjenije godine sa ljudima koje volite. <br/>Metod dugovečnosti koji vas prati svuda.",
+  "ru": "Более полные годы рядом с теми, кого вы любите. <br/>Метод долголетия, который всегда с вами."
+ },
+ "t007": {
+  "sr": "Vaša imejl adresa",
+  "ru": "Ваш адрес электронной почты"
+ },
+ "t070": {
+  "sr": "Vaša imejl adresa",
+  "ru": "Ваш адрес электронной почты"
+ },
+ "t062": {
+  "sr": "Imejl",
+  "ru": "Эл. почта"
+ },
+ "t071": {
+  "sr": "Imejl",
+  "ru": "Эл. почта"
+ },
+ "t008": {
+  "sr": "Pridružite se prvom krugu",
+  "ru": "Войти в первый круг"
+ },
+ "t063": {
+  "sr": "Sačuvajte mi mesto",
+  "ru": "Забронировать место"
+ },
+ "t009": {
+  "sr": "Saznajte prvi kada CADIEUX počne. Bez buke, samo dobre vesti.",
+  "ru": "Узнайте первыми, когда CADIEUX откроется. Без лишнего шума, только хорошие новости."
+ },
+ "t064": {
+  "sr": "Bez buke. Jedno pismo kada otvorimo, i ništa više.",
+  "ru": "Без лишнего шума. Одно письмо, когда мы откроемся, и ничего больше."
+ },
+ "t010": {
+  "sr": "Prijavom pristajete da vam CADIEUX šalje imejlove o svom pokretanju. Možete se odjaviti u bilo kom trenutku. <a class=\"link-line\" href=\"/privacy\">Obaveštenje o privatnosti</a>",
+  "ru": "Подписываясь, вы соглашаетесь получать от CADIEUX письма о его запуске. Отписаться можно в любой момент. <a class=\"link-line\" href=\"/privacy\">Уведомление о конфиденциальности</a>"
+ },
+ "t065": {
+  "sr": "Prijavom pristajete da vam CADIEUX šalje imejlove o svom pokretanju. Možete se odjaviti u bilo kom trenutku. <a class=\"link-line\" href=\"/privacy\">Obaveštenje o privatnosti</a>",
+  "ru": "Подписываясь, вы соглашаетесь получать от CADIEUX письма о его запуске. Отписаться можно в любой момент. <a class=\"link-line\" href=\"/privacy\">Уведомление о конфиденциальности</a>"
+ },
+ "t002": {
+  "sr": "Uskoro",
+  "ru": "Скоро"
+ },
+ "t060": {
+  "sr": "Uskoro",
+  "ru": "Скоро"
+ },
+ "t039": {
+  "sr": "Sedam razloga da dođete kod nas",
+  "ru": "Семь причин прийти к нам"
+ },
+ "t040": {
+  "sr": "Dugovečnost",
+  "ru": "Долголетие"
+ },
+ "t041": {
+  "sr": "Kada želite da svaka godina nosi više života.",
+  "ru": "Когда вы хотите, чтобы в каждом году было больше жизни."
+ },
+ "t042": {
+  "sr": "Prevencija",
+  "ru": "Профилактика"
+ },
+ "t043": {
+  "sr": "Kada želite da budete korak ispred.",
+  "ru": "Когда вы хотите быть на шаг впереди."
+ },
+ "t044": {
+  "sr": "Metabolički balans",
+  "ru": "Метаболический баланс"
+ },
+ "t045": {
+  "sr": "Kada želite lakoću u telu i energiju tokom celog dana.",
+  "ru": "Когда вы хотите лёгкости в теле и энергии на весь день."
+ },
+ "t046": {
+  "sr": "Zdravlje žena",
+  "ru": "Женское здоровье"
+ },
+ "t047": {
+  "sr": "Kada želite da se osećate kao svoja u svakoj fazi života.",
+  "ru": "Когда вы хотите чувствовать себя собой на каждом этапе жизни."
+ },
+ "t048": {
+  "sr": "San i oporavak",
+  "ru": "Сон и восстановление"
+ },
+ "t049": {
+  "sr": "Kada želite da se budite odmorni.",
+  "ru": "Когда вы хотите просыпаться отдохнувшими."
+ },
+ "t050": {
+  "sr": "Snaga i pokret",
+  "ru": "Сила и движение"
+ },
+ "t051": {
+  "sr": "Kada želite telo koje prati vaše planove.",
+  "ru": "Когда вы хотите, чтобы тело успевало за вашими планами."
+ },
+ "t052": {
+  "sr": "Lideri i timovi",
+  "ru": "Лидеры и команды"
+ },
+ "t053": {
+  "sr": "Kada vaša energija pokreće i druge.",
+  "ru": "Когда ваша энергия вдохновляет и других."
+ },
+ "t069": {
+  "sr": "<span>© <span data-year=\"\">2026</span> CADIEUX</span><i>·</i><a class=\"link-line\" href=\"/privacy\">Privatnost</a><i>·</i><a class=\"link-line\" href=\"/imprint\">Impresum</a>",
+  "ru": "<span>© <span data-year=\"\">2026</span> CADIEUX</span><i>·</i><a class=\"link-line\" href=\"/privacy\">Конфиденциальность</a><i>·</i><a class=\"link-line\" href=\"/imprint\">Выходные данные</a>"
+ },
+ "signup.thanks": {
+  "sr": "Hvala vam. Sada ste u prvom krugu.",
+  "ru": "Спасибо. Теперь вы в первом круге."
+ },
+ "signup.touch": {
+  "sr": "Javićemo vam se uskoro.",
+  "ru": "Мы скоро с вами свяжемся."
+ },
+ "signup.error": {
+  "sr": "Unesite ispravnu imejl adresu.",
+  "ru": "Введите корректный адрес электронной почты."
+ },
+ "signup.privacy": {
+  "sr": "Obaveštenje o privatnosti",
+  "ru": "Уведомление о конфиденциальности"
+ },
+ "team.read": {
+  "sr": "Pročitajte priču",
+  "ru": "Читать историю"
+ },
+ "team.readShort": {
+  "sr": "Čitaj",
+  "ru": "Читать"
+ },
+ "team.close": {
+  "sr": "Zatvori",
+  "ru": "Закрыть"
+ },
+ "team.soon": {
+  "sr": "Portret uskoro",
+  "ru": "Портрет скоро появится"
+ },
+ "team.portraitOf": {
+  "sr": "Portret: {name}",
+  "ru": "Портрет: {name}"
+ },
+ "team.members": {
+  "sr": "Članovi tima",
+  "ru": "Члены команды"
+ },
+ "lang.label": {
+  "sr": "Jezik",
+  "ru": "Язык"
+ }
+}

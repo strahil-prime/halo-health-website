@@ -4,6 +4,18 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { logoSVG, playReveal, bindHover } from './cadieux-mark';
+import { applyI18n, LANG, t } from './i18n';
+
+applyI18n();
+if (LANG !== 'en') {
+  // The legal text itself stays English until the lawyer has signed it off.
+  const note = document.createElement('p');
+  note.className = 'legal-lang-note';
+  note.lang = LANG === 'sr' ? 'sr-Latn' : LANG;
+  note.textContent = t('enOnly', '');
+  document.querySelector('.legal-draft')?.after(note);
+  document.querySelector('.legal-grid')?.setAttribute('lang', 'en');
+}
 
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');

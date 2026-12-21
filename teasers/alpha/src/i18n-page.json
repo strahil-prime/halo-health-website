@@ -1,0 +1,282 @@
+{
+ "t001": {
+  "sr": "Preskoči na sadržaj",
+  "ru": "Перейти к содержанию"
+ },
+ "t003": {
+  "sr": "Pridružite se<span class=\"long\"> prvom krugu</span>",
+  "ru": "Вступить<span class=\"long\"> в первый круг</span>"
+ },
+ "t011": {
+  "sr": "Skrolujte",
+  "ru": "Листайте"
+ },
+ "t012": {
+  "sr": "Većina nas ima fioku punu nalaza koje nikada zaista nismo razumeli.",
+  "ru": "У многих из нас есть ящик с анализами, которые мы так и не поняли до конца."
+ },
+ "t013": {
+  "sr": "Verujemo da postoji bolji način.",
+  "ru": "Мы верим, что есть путь лучше."
+ },
+ "t014": {
+  "sr": "Počinje uskoro.",
+  "ru": "Скоро начало."
+ },
+ "t015": {
+  "sr": "Sl. — Dug ručak, putovanje, ples",
+  "ru": "Рис. — Долгий обед, поездка, танец"
+ },
+ "t016": {
+  "sr": "Šta je dugovečnost",
+  "ru": "Что такое долголетие"
+ },
+ "t017": {
+  "sr": "<span class=\"display\" data-split=\"\">Šta je</span><span class=\"accent indent\" data-split=\"\">dugovečnost</span>",
+  "ru": "<span class=\"display\" data-split=\"\">Что такое</span><span class=\"accent indent\" data-split=\"\">долголетие</span>"
+ },
+ "t018": {
+  "sr": "Dugovečnost nije večni život. To su godine u kojima se osećate snažno, bistro i potpuno prisutno. Godine u kojima kažete da putovanju, plesu, dugom ručku sa ljudima koje volite.",
+  "ru": "Долголетие — это не вечная жизнь. Это годы, когда вы чувствуете себя сильными, ясными и полностью присутствующими. Годы, когда вы говорите «да» поездке, танцу, долгому обеду с теми, кого любите."
+ },
+ "t019": {
+  "sr": "Veliki deo toga nije zapisan u vašim genima. Zapisan je u vašim danima: kako jedete, krećete se, spavate i odmarate, i sa kim sve to delite.",
+  "ru": "Многое из этого записано не в ваших генах, а в ваших днях: как вы едите, двигаетесь, спите и отдыхаете, и с кем всё это разделяете."
+ },
+ "t020": {
+  "sr": "<span>01</span>Hrana",
+  "ru": "<span>01</span>Питание"
+ },
+ "t021": {
+  "sr": "<span>02</span>Kretanje",
+  "ru": "<span>02</span>Движение"
+ },
+ "t022": {
+  "sr": "<span>03</span>San",
+  "ru": "<span>03</span>Сон"
+ },
+ "t023": {
+  "sr": "<span>04</span>Odmor",
+  "ru": "<span>04</span>Отдых"
+ },
+ "t024": {
+  "sr": "<span>05</span>Zajedništvo",
+  "ru": "<span>05</span>Общение"
+ },
+ "t025": {
+  "sr": "„Dugovečnost nije u tome da životu dodamo više godina. Već da godinama dodamo više života.“",
+  "ru": "«Долголетие — это не о том, чтобы добавить годы к жизни. Это о том, чтобы добавить жизни к годам»."
+ },
+ "t026": {
+  "sr": "Nikada nije prerano, i nikada nije kasno, za početak.",
+  "ru": "Начать никогда не рано и никогда не поздно."
+ },
+ "t027": {
+  "sr": "Zdravi vek naspram životnog veka",
+  "ru": "Здоровая жизнь и продолжительность жизни"
+ },
+ "t028": {
+  "sr": "<span class=\"span-a\" data-split=\"\">Životni vek je koliko dugo živite.</span>\n<span class=\"accent span-b\" data-split=\"\">Zdravi vek je koliko dugo živite dobro.</span>",
+  "ru": "<span class=\"span-a\" data-split=\"\">Продолжительность жизни — это сколько вы живёте.</span>\n<span class=\"accent span-b\" data-split=\"\">Здоровая жизнь — это сколько вы живёте хорошо.</span>"
+ },
+ "t029": {
+  "sr": "Tokom većeg dela prošlog veka medicina se bavila prvim. Dodala je godine našim životima, i to je bilo izuzetno dostignuće. Ali mnoge od tih dodatnih godina provedemo u lečenju bolesti, umesto u uživanju u životu.",
+  "ru": "Большую часть прошлого века медицина занималась первым. Она добавила годы к нашей жизни, и это было выдающимся достижением. Но многие из этих лишних лет уходят на борьбу с болезнями, а не на радость жизни."
+ },
+ "t030": {
+  "sr": "Danas mnogi od nas žive duže nego ikada, ali ne uvek i bolje. Poslednje poglavlje se prečesto provede u bolesti.",
+  "ru": "Сегодня многие живут дольше, чем когда-либо, но не всегда лучше. Последняя глава слишком часто проходит в нездоровье."
+ },
+ "t031": {
+  "sr": "Zdravi vek postavlja drugačije pitanje. Ne „koliko dugo?“ već „koliko dobro, i koliko dugo?“",
+  "ru": "Здоровая жизнь задаёт другой вопрос. Не «как долго?», а «как хорошо и как долго?»"
+ },
+ "t032": {
+  "sr": "A evo šta većinu ljudi iznenadi:",
+  "ru": "И вот что удивляет большинство людей:"
+ },
+ "t033": {
+  "sr": "zdravi vek se gradi tiho, dugo pre nego što bilo šta krene naopako.",
+  "ru": "здоровая жизнь строится тихо, задолго до того, как что-то пойдёт не так."
+ },
+ "t034": {
+  "sr": "Godine u kojima se osećate dobro su godine koje su najvažnije.<br/>Tu mi počinjemo.",
+  "ru": "Годы, когда вы чувствуете себя хорошо, — самые важные.<br/>Именно с них мы начинаем."
+ },
+ "t035": {
+  "sr": "Dugovečnost i prevencija",
+  "ru": "Долголетие и профилактика"
+ },
+ "t036": {
+  "sr": "<span class=\"display\" data-split=\"\">O zdravlju se brine</span><span class=\"accent indent\" data-split=\"\">dok ga imamo</span>",
+  "ru": "<span class=\"display\" data-split=\"\">О здоровье заботятся,</span><span class=\"accent indent\" data-split=\"\">пока оно есть</span>"
+ },
+ "t037": {
+  "sr": "Iza svakog velikog plana stoji telo koje ga nosi. Zato CADIEUX počinje jednim uverenjem: o zdravlju se brine dok ga imamo.",
+  "ru": "За каждым большим планом стоит тело, которое его воплощает. Поэтому CADIEUX начинается с одного убеждения: о здоровье заботятся, пока оно есть."
+ },
+ "t038": {
+  "sr": "Ovde se susreću medicina, ishrana, kretanje i oporavak. U centru ste vi: vaš ritam, vaša priča i ono što vam je važno.",
+  "ru": "Здесь встречаются медицина, питание, движение и восстановление. В центре — вы: ваш ритм, ваша история и то, что для вас важно."
+ },
+ "t054": {
+  "sr": "Ostalo<br/>delimo<br/>uživo.",
+  "ru": "Остальное<br/>расскажем<br/>лично."
+ },
+ "t055": {
+  "sr": "CADIEUX. Uskoro",
+  "ru": "CADIEUX. Скоро"
+ },
+ "t056": {
+  "sr": "Tim",
+  "ru": "Команда"
+ },
+ "t057": {
+  "sr": "<span class=\"display\" data-split=\"\">Mali tim</span><span class=\"accent indent\" data-split=\"\">sa jednim uverenjem</span>",
+  "ru": "<span class=\"display\" data-split=\"\">Небольшая команда</span><span class=\"accent indent\" data-split=\"\">с одной верой</span>"
+ },
+ "t058": {
+  "sr": "Dugovečnost treba da bude za svakoga.",
+  "ru": "Долголетие должно быть доступно каждому."
+ },
+ "t059": {
+  "sr": "<span aria-hidden=\"true\" class=\"plus\"></span><span class=\"hint-desk\">Pređite mišem ili dodirnite portret da pročitate priču</span><span class=\"hint-mob\">Dodirnite portret da pročitate priču</span>",
+  "ru": "<span aria-hidden=\"true\" class=\"plus\"></span><span class=\"hint-desk\">Наведите или нажмите на портрет, чтобы прочитать историю</span><span class=\"hint-mob\">Нажмите на портрет, чтобы прочитать историю</span>"
+ },
+ "t061": {
+  "sr": "<span class=\"display\" data-split=\"\">Vreme je novi luksuz.</span><span class=\"accent\" data-split=\"\">Ostavite svoj imejl, a mi ćemo vam sačuvati mesto.</span>",
+  "ru": "<span class=\"display\" data-split=\"\">Время — новая роскошь.</span><span class=\"accent\" data-split=\"\">Оставьте свой email, и мы сохраним для вас место.</span>"
+ },
+ "t072": {
+  "sr": "Žena stoji na ivici bazena iznad planina u sumrak.",
+  "ru": "Женщина стоит у края бассейна над горами в сумерках."
+ },
+ "t073": {
+  "sr": "Troje prijatelja posmatra izlazak sunca sa vrha planine.",
+  "ru": "Трое друзей встречают рассвет на вершине горы."
+ },
+ "t074": {
+  "sr": "Figura stoji kraj planinskog jezera u zalazak sunca, ogleda se u vodi.",
+  "ru": "Фигура у горного озера на закате отражается в воде."
+ },
+ "t075": {
+  "sr": "Usamljeni šetač na poplavljenoj slanoj ravnici pod bledim nebom.",
+  "ru": "Одинокий путник на затопленной солончаковой равнине под бледным небом."
+ },
+ "t076": {
+  "sr": "Kriška limuna pada u bistru vodu.",
+  "ru": "Долька лимона падает в прозрачную воду."
+ },
+ "t077": {
+  "sr": "Profil žene, nežno osvetljen na tamnoj pozadini.",
+  "ru": "Профиль женщины в мягком свете на тёмном фоне."
+ },
+ "t078": {
+  "sr": "Mirni talasići na tamnoj vodi.",
+  "ru": "Спокойная рябь на тёмной воде."
+ },
+ "t079": {
+  "sr": "Plesačica balansira na steni u zalazak sunca, svilena marama na vetru.",
+  "ru": "Танцовщица балансирует на скале на закате, шёлковый шарф на ветру."
+ },
+ "t080": {
+  "sr": "Prijatelji zagrljeni gledaju u more.",
+  "ru": "Обнявшиеся друзья смотрят на море."
+ },
+ "t081": {
+  "sr": "CADIEUX, nazad na vrh",
+  "ru": "CADIEUX, наверх"
+ },
+ "t082": {
+  "sr": "CADIEUX, nazad na vrh",
+  "ru": "CADIEUX, наверх"
+ },
+ "t083": {
+  "sr": "Društvene mreže",
+  "ru": "Соцсети"
+ },
+ "t084": {
+  "sr": "Zatvori",
+  "ru": "Закрыть"
+ },
+ "t068": {
+  "sr": "[Kontakt imejl]",
+  "ru": "[Контактный email]"
+ },
+ "back": {
+  "sr": "← Nazad",
+  "ru": "← Назад"
+ },
+ "toc": {
+  "sr": "Na ovoj stranici",
+  "ru": "На этой странице"
+ },
+ "draft": {
+  "sr": "<strong>Nacrt za pravnu proveru.</strong> Ovaj tekst je radna verzija pripremljena za pravnog savetnika kompanije CADIEUX. Stavke <mark class=\"ph\">[u zagradama]</mark> tek treba popuniti. Poslednje ažuriranje 21. decembra 2026, verzija teaser-2026-12-21-draft.",
+  "ru": "<strong>Черновик для юридической проверки.</strong> Этот текст подготовлен для юридического консультанта CADIEUX. Пункты <mark class=\"ph\">[в скобках]</mark> ещё предстоит заполнить. Последнее обновление: 21 декабря 2026 г., версия teaser-2026-12-21-draft."
+ },
+ "enOnly": {
+  "sr": "Ovaj tekst je za sada dostupan samo na engleskom. Prevod na srpski sledi nakon pravne provere.",
+  "ru": "Пока этот текст доступен только на английском. Перевод на русский появится после юридической проверки."
+ },
+ "priv-eyebrow": {
+  "sr": "Obaveštenje o privatnosti",
+  "ru": "Уведомление о конфиденциальности"
+ },
+ "priv-h1": {
+  "sr": "<span class=\"display\" data-split>Vaš imejl,</span><span class=\"accent indent\" data-split>i ništa više</span>",
+  "ru": "<span class=\"display\" data-split>Ваш email —</span><span class=\"accent indent\" data-split>и ничего больше</span>"
+ },
+ "imp-eyebrow": {
+  "sr": "Impresum",
+  "ru": "Выходные данные"
+ },
+ "imp-h1": {
+  "sr": "<span class=\"display\" data-split>Ko stoji</span><span class=\"accent indent\" data-split>iza kompanije CADIEUX</span>",
+  "ru": "<span class=\"display\" data-split>Кто стоит</span><span class=\"accent indent\" data-split>за CADIEUX</span>"
+ },
+ "signup.confirm": {
+  "sr": "Još samo korak. Potvrdite prijavu u svom inboxu.",
+  "ru": "Почти готово. Подтвердите подписку в почте."
+ },
+ "signup.confirmSub": {
+  "sr": "Jedan klik u našem imejlu, i vaše mesto je sačuvano.",
+  "ru": "Один клик в нашем письме — и ваше место сохранено."
+ },
+ "signup.failed": {
+  "sr": "Nešto nije u redu. Pokušajte ponovo za trenutak.",
+  "ru": "Что-то пошло не так. Попробуйте ещё раз чуть позже."
+ },
+ "team.storyOf": {
+  "sr": "{name}, {role}. Pročitajte priču",
+  "ru": "{name}, {role}. Читать историю"
+ },
+ "team.closeOf": {
+  "sr": "Zatvori: {name}",
+  "ru": "Закрыть: {name}"
+ },
+ "title:/": {
+  "sr": "CADIEUX · Vreme je novi luksuz",
+  "ru": "CADIEUX · Время — это новая роскошь"
+ },
+ "title:/privacy": {
+  "sr": "Obaveštenje o privatnosti · CADIEUX",
+  "ru": "Уведомление о конфиденциальности · CADIEUX"
+ },
+ "title:/imprint": {
+  "sr": "Impresum · CADIEUX",
+  "ru": "Выходные данные · CADIEUX"
+ },
+ "helix.today": {
+  "sr": "Danas",
+  "ru": "Сегодня"
+ },
+ "helix.age": {
+  "sr": "Godine",
+  "ru": "Возраст"
+ },
+ "helix.span": {
+  "sr": "Zdravi vek →",
+  "ru": "Здоровая жизнь →"
+ }
+}

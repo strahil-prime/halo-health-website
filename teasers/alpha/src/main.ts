@@ -7,12 +7,14 @@ import { blastCompletion } from './intro-blast';
 import { buildHelix } from './helix';
 import { initTeam } from './team-ui';
 import { initForms } from './forms';
+import { applyI18n } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
 
+applyI18n();
 const root = document.documentElement;
 root.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

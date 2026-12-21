@@ -1,6 +1,8 @@
 // Generated from team-bios.md (project files). Bios for Ivan, Strahil and Predrag are drafts pending approval.
+import { LANG } from './i18n';
+import TEAM_I18N from './team-i18n.json';
 export interface Member { name: string; role: string; belief: string; bio: string[]; photo: string | null }
-export const TEAM: Member[] = [
+const TEAM_EN: Member[] = [
   {
     "name": "Maja Babić, MSc",
     "role": "Founder and Chairman",
@@ -83,3 +85,8 @@ export const TEAM: Member[] = [
     "photo": null
   }
 ];
+
+/** Team in the page language; photos come from the English list (same order). */
+export const TEAM: Member[] = LANG === 'en'
+  ? TEAM_EN
+  : TEAM_EN.map((m, i) => ({ ...m, ...(TEAM_I18N as Record<'sr' | 'ru', Omit<Member, 'photo'>[]>)[LANG as 'sr' | 'ru'][i] }));
