@@ -44,26 +44,26 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
 
   // Rays: most leave through the gap, the rest all around the O.
   const rays: Ray[] = [];
-  const nRays = small ? 54 : 78;
+  const nRays = small ? 26 : 36;
   for (let i = 0; i < nRays; i++) {
     const inGap = i < nRays * 0.62;
     const a = inGap ? rand(-GAP_HALF * 1.25, GAP_HALF * 1.25) : rand(0, Math.PI * 2);
     rays.push({
       a,
-      len: reach * (inGap ? rand(0.45, 1) : rand(0.2, 0.55)),
-      w: inGap ? rand(1.2, 4.2) : rand(0.6, 2),
+      len: reach * (inGap ? rand(0.35, 0.75) : rand(0.15, 0.4)),
+      w: inGap ? rand(5, 14) : rand(3, 7),
       delay: rand(0, 0.16),
-      alpha: inGap ? rand(0.5, 1) : rand(0.25, 0.6),
+      alpha: inGap ? rand(0.18, 0.4) : rand(0.08, 0.2),
     });
   }
-  const sparks: Spark[] = Array.from({ length: small ? 36 : 56 }, () => ({
+  const sparks: Spark[] = Array.from({ length: small ? 10 : 16 }, () => ({
     a: rand(-GAP_HALF * 1.4, GAP_HALF * 1.4),
     v: reach * rand(0.18, 0.6),
     size: rand(0.6, 1.8),
     delay: rand(0, 0.2),
   }));
 
-  const DUR = 1.5 / Math.max(1, speed * 0.75);
+  const DUR = 1.9 / Math.max(1, speed * 0.75);
   const gapMid = { x: cx + R, y: cy };
 
   // Light colours from the client palette: Mist white at the hot core, a light
@@ -86,10 +86,10 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const a0 = GAP_HALF;
       const a1 = GAP_HALF - ignite * GAP_HALF * 2;
       const passes: [number, number, string][] = [
-        [sw * 5.5, 0.08, DEEP],
-        [sw * 2.6, 0.22, BLUE],
-        [sw * 1.1, 0.8, ICE],
-        [sw * 0.45, 0.6, CORE],
+        [sw * 5.5, 0.06, DEEP],
+        [sw * 2.6, 0.14, BLUE],
+        [sw * 1.2, 0.4, ICE],
+        [sw * 0.5, 0.3, CORE],
       ];
       for (const [w, al, col] of passes) {
         ctx!.beginPath();
@@ -104,7 +104,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     // 2. The full O: the whole ring flares blue at the moment of completion.
     const ring = clamp((u - 0.16) / 0.1) * (1 - clamp((u - 0.3) / 0.5));
     if (ring > 0) {
-      for (const [w, al, col] of [[sw * 4, 0.1, BLUE], [sw * 1.6, 0.5, ICE], [sw * 0.5, 0.35, CORE]] as [number, number, string][]) {
+      for (const [w, al, col] of [[sw * 4, 0.08, BLUE], [sw * 1.8, 0.22, ICE], [sw * 0.6, 0.18, CORE]] as [number, number, string][]) {
         ctx!.beginPath();
         ctx!.arc(cx, cy, R, 0, Math.PI * 2);
         ctx!.strokeStyle = `rgba(${col},${al * ring})`;
@@ -114,18 +114,18 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     }
 
     // 3. Bloom: a big soft blue light from the gap, and a faint wash over the page.
-    const bloom = clamp((u - 0.15) / 0.08) * (1 - easeOut(clamp((u - 0.22) / 0.7)));
+    const bloom = clamp((u - 0.15) / 0.15) * (1 - easeInOut(clamp((u - 0.3) / 0.65)));
     if (bloom > 0) {
       const br = R * (1.6 + 3.2 * easeOut(clamp((u - 0.15) / 0.5)));
       const g = ctx!.createRadialGradient(gapMid.x, gapMid.y, 0, gapMid.x, gapMid.y, br);
-      g.addColorStop(0, `rgba(${CORE},${0.35 * bloom})`);
-      g.addColorStop(0.12, `rgba(${ICE},${0.55 * bloom})`);
-      g.addColorStop(0.45, `rgba(${BLUE},${0.3 * bloom})`);
+      g.addColorStop(0, `rgba(${CORE},${0.16 * bloom})`);
+      g.addColorStop(0.15, `rgba(${ICE},${0.26 * bloom})`);
+      g.addColorStop(0.5, `rgba(${BLUE},${0.16 * bloom})`);
       g.addColorStop(1, `rgba(${DEEP},0)`);
       ctx!.fillStyle = g;
       ctx!.fillRect(0, 0, W, H);
       const wash = ctx!.createRadialGradient(cx, cy, R, cx, cy, reach * 1.2);
-      wash.addColorStop(0, `rgba(${BLUE},${0.28 * bloom})`);
+      wash.addColorStop(0, `rgba(${BLUE},${0.14 * bloom})`);
       wash.addColorStop(1, `rgba(${DEEP},0)`);
       ctx!.fillStyle = wash;
       ctx!.fillRect(0, 0, W, H);
@@ -133,12 +133,12 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
 
     // 4. Rays blast out of the ring.
     for (const r of rays) {
-      const p = clamp((u - 0.18 - r.delay) / 0.55);
+      const p = clamp((u - 0.18 - r.delay) / 0.7);
       if (p <= 0) continue;
-      const fade = 1 - clamp((u - 0.4 - r.delay) / 0.55);
+      const fade = Math.sin(Math.PI * clamp((u - 0.18 - r.delay) / 0.75));
       if (fade <= 0) continue;
       const head = R + r.len * easeOut(p);
-      const tail = R + r.len * easeOut(clamp(p - 0.25)) * 0.85;
+      const tail = R * 1.02; // beams stay anchored to the ring, like light, not debris
       const cos = Math.cos(r.a), sin = Math.sin(r.a);
       const x0 = cx + cos * tail, y0 = cy + sin * tail;
       const x1 = cx + cos * head, y1 = cy + sin * head;
@@ -150,7 +150,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       g.addColorStop(1, `rgba(${BLUE},0)`);
       // Tapered blade: wide at the ring, a point at the head.
       const nx = -sin, ny = cos;
-      const w = r.w * (1 + 0.6 * (1 - p));
+      const w = r.w * (0.7 + 0.5 * p);
       ctx!.beginPath();
       ctx!.moveTo(x0 + nx * w, y0 + ny * w);
       ctx!.lineTo(x1, y1);
@@ -163,15 +163,15 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     // 5. Shockwave ring.
     const sp = clamp((u - 0.2) / 0.6);
     if (sp > 0 && sp < 1) {
-      const rr = R * (1 + 5 * easeOut(sp));
+      const rr = R * (1 + 3 * easeOut(sp));
       ctx!.beginPath();
       ctx!.arc(cx, cy, rr, 0, Math.PI * 2);
-      ctx!.strokeStyle = `rgba(${ICE},${0.55 * (1 - sp)})`;
+      ctx!.strokeStyle = `rgba(${ICE},${0.18 * (1 - sp)})`;
       ctx!.lineWidth = Math.max(0.5, sw * 0.9 * (1 - sp));
       ctx!.stroke();
       ctx!.beginPath();
       ctx!.arc(cx, cy, rr * 0.92, 0, Math.PI * 2);
-      ctx!.strokeStyle = `rgba(${BLUE},${0.2 * (1 - sp)})`;
+      ctx!.strokeStyle = `rgba(${BLUE},${0.1 * (1 - sp)})`;
       ctx!.lineWidth = sw * 3 * (1 - sp);
       ctx!.stroke();
     }
@@ -184,15 +184,15 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const x = cx + Math.cos(s.a) * d, y = cy + Math.sin(s.a) * d;
       ctx!.beginPath();
       ctx!.arc(x, y, s.size * (1 - p * 0.5), 0, Math.PI * 2);
-      ctx!.fillStyle = `rgba(${p < 0.3 ? CORE : ICE},${1 - p})`;
+      ctx!.fillStyle = `rgba(${ICE},${0.5 * (1 - p)})`;
       ctx!.fill();
     }
   }
 
   // The mark itself takes the hit: a small push and settle.
   mark.animate(
-    [{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: 0.18 }, { transform: 'scale(0.995)', offset: 0.55 }, { transform: 'scale(1)' }],
-    { duration: 900 / Math.max(1, speed * 0.75), delay: 200 / Math.max(1, speed * 0.75), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.025)', offset: 0.3 }, { transform: 'scale(1)' }],
+    { duration: 1400 / Math.max(1, speed * 0.75), delay: 200 / Math.max(1, speed * 0.75), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
   );
 
   return new Promise((resolve) => {
