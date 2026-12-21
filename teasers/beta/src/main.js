@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { logoSVG, markSVG, prepareReveal, playReveal, bindHover } from "./cadieux-mark.ts";
+import { blastCompletion } from "./intro-blast.ts";
 import { TEAM } from "./team.js";
 import { REASONS } from "./content.js";
 
@@ -140,16 +141,18 @@ function introTimeline() {
     // the C draws, the dots reach round, the O closes for a moment: then the curtain lifts
     const introMark = logoIn(".intro__mark");
     prepareReveal(introMark);
-    tl.to(".intro__line span", { scaleX: 1, duration: 2.4, ease: "power2.inOut" }, 0)
+    tl.to(".intro__line span", { scaleX: 1, duration: 2.9, ease: "power2.inOut" }, 0)
       .add(() => playReveal(introMark), 0.1)
-      .to(".intro__mark", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 2.5)
-      .to(".intro__line", { opacity: 0, duration: 0.4 }, 2.5)
-      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 2.75)
-      .add(() => root.classList.remove("is-loading"), 3.2);
+      // the completion moment: soft Dusk navy light closes the C into an O (same as alpha)
+      .add(() => blastCompletion($(".intro"), introMark), 0.1 + 1.42)
+      .to(".intro__mark", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 3.1)
+      .to(".intro__line", { opacity: 0, duration: 0.4 }, 3.1)
+      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 3.62)
+      .add(() => root.classList.remove("is-loading"), 4.05);
   } else {
     tl.add(() => root.classList.remove("is-loading"), 0);
   }
-  const t0 = seen ? 0 : 2.85;
+  const t0 = seen ? 0 : 3.72;
   tl.to(heroImg, { scale: 1.06, filter: "brightness(1)", duration: 3.2, ease: "expo.out" }, t0)
     .to(".nav", { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.6)
     .add(() => playReveal(navLogo, { speed: 1.4 }), t0 + 0.6)
