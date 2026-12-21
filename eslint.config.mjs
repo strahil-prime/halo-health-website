@@ -4,7 +4,14 @@ import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
 export default defineConfig([
-  globalIgnores(['node_modules/**', '.next/**', 'out/**', 'next-env.d.ts']),
+  globalIgnores([
+    'node_modules/**',
+    '.next/**',
+    'out/**',
+    'next-env.d.ts',
+    'cards/**',
+    'teasers/**',
+  ]),
   ...nextVitals,
   ...nextTs,
   prettier,
