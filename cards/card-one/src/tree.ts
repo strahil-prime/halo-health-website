@@ -7,7 +7,27 @@ const CX = 260, Y0 = 78, Y1 = 610, AMAX = 222, TURNS = 5;
 const A = (y: number) => (AMAX * (y - Y0)) / (Y1 - Y0);
 const TH = (y: number) => ((y - Y0) / (Y1 - Y0)) * Math.PI * 2 * TURNS;
 
-export const DEFS = `
+// Each ornament wears its own colour from the agreed Direction 1 palette (brand book 08).
+// Order: Nutrition, Movement, Sleep / Stress, Connection / No risky substances.
+export const ORN_COLORS: { hex: string; light: boolean }[] = [
+  { hex: '#B7AFA6', light: true },  // Warm stone
+  { hex: '#393E50', light: false }, // Dusk navy
+  { hex: '#E3E1E0', light: true },  // Mist white
+  { hex: '#2C3541', light: false }, // Slate navy
+  { hex: '#BAA084', light: true },  // Brass glow
+  { hex: '#858989', light: false }, // Pewter
+];
+const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const mix = (a: string, b: string, t: number) => '#' + rgb(a).map((v, k) => Math.round(v + (rgb(b)[k] - v) * t).toString(16).padStart(2, '0')).join('');
+const ornGradients = ORN_COLORS.map(({ hex }, i) => `
+<radialGradient id="g-orn-${i}" cx="0.38" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="${mix(hex, '#FFFFFF', 0.42)}"/><stop offset="0.5" stop-color="${hex}"/><stop offset="1" stop-color="${mix(hex, '#0A0A0B', 0.72)}"/>
+</radialGradient>
+<radialGradient id="g-orn-lit-${i}" cx="0.38" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="${mix(hex, '#FFF6E6', 0.7)}"/><stop offset="0.45" stop-color="${mix(hex, '#FFF6E6', 0.16)}"/><stop offset="1" stop-color="${mix(hex, '#2A2116', 0.55)}"/>
+</radialGradient>`).join('');
+
+export const DEFS = `${ornGradients}
 <radialGradient id="g-dark" cx="0.38" cy="0.32" r="0.75">
   <stop offset="0" stop-color="#3a4158"/><stop offset="0.55" stop-color="#151E29"/><stop offset="1" stop-color="#0A0A0B"/>
 </radialGradient>
@@ -24,13 +44,13 @@ export const DEFS = `
 function ornamentMarkup(i: number) {
   const g = GIFTS[i];
   return `
-<g class="orn" data-i="${i}" transform="translate(${g.x} ${g.y})" tabindex="0" role="button" aria-label="${t.orn(i + 1, g.pillar, false)}">
+<g class="orn${ORN_COLORS[i].light ? ' tone-light' : ''}" data-i="${i}" transform="translate(${g.x} ${g.y})" tabindex="0" role="button" aria-label="${t.orn(i + 1, g.pillar, false)}">
   <g class="sway">
     <circle class="orn-glow" r="62" fill="url(#g-glow)" opacity="0"/>
     <line x1="0" y1="-62" x2="0" y2="-49" class="orn-thread"/>
     <circle cx="0" cy="-45.5" r="3.6" class="orn-ring"/>
     <rect x="-6.5" y="-40" width="13" height="8.5" rx="1.6" class="orn-cap"/>
-    <circle r="32" class="orn-sphere" fill="url(#g-dark)"/>
+    <circle r="32" class="orn-sphere" fill="url(#g-orn-${i})"/>
     <g class="orn-lines">
       <ellipse rx="22" ry="32"/><ellipse rx="10" ry="32"/><line x1="0" y1="-32" x2="0" y2="32"/><ellipse rx="32" ry="7"/>
     </g>

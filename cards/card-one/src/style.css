@@ -126,6 +126,10 @@ html[data-lang="ru"], html[data-lang="bg"] { --serif: 'Cormorant RU', 'Instrumen
 .orn.is-lit .orn-lines { stroke: #F4EADB; stroke-opacity: .35; }
 .orn.is-lit .orn-ring { stroke: var(--brass); }
 .orn.is-lit .orn-cap { fill: var(--brass); }
+.orn.tone-light .orn-sphere { stroke: #0A0A0B; stroke-opacity: .35; }
+.orn.tone-light .orn-lines { stroke: #0A0A0B; stroke-opacity: .2; }
+.orn.tone-light.is-lit .orn-sphere { stroke: var(--brass); stroke-opacity: .95; }
+.orn.tone-light.is-lit .orn-lines { stroke: #2A2116; stroke-opacity: .25; }
 .orn-label text { font-family: var(--sans); font-weight: 500; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; fill: var(--stone); transition: fill .4s; }
 .orn-label-bg { fill: var(--ink); fill-opacity: .88; }
 .orn.is-lit .orn-label text { fill: var(--brass); }
@@ -156,6 +160,8 @@ html[data-lang="ru"], html[data-lang="bg"] { --serif: 'Cormorant RU', 'Instrumen
 .o-thread { stroke: var(--mist); stroke-opacity: .35; stroke-width: 1.2; }
 .o-shell { stroke: var(--mist); stroke-opacity: .5; stroke-width: 1.3; }
 .o-mer { fill: none; stroke: var(--mist); stroke-opacity: .16; stroke-width: 1; }
+.tone-light .o-shell { stroke: #0A0A0B; stroke-opacity: .3; }
+.tone-light .o-mer { stroke: #0A0A0B; stroke-opacity: .18; }
 .o-rim { fill: none; stroke: var(--brass); stroke-opacity: .55; stroke-width: 1.2; }
 .o-cap { fill: var(--stone); }
 .o-ring { fill: none; stroke: var(--stone); stroke-width: 2; }

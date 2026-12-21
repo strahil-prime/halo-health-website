@@ -13,6 +13,7 @@ import { langMarkup, initLang } from './lang';
 import { loadRuSerif } from './fonts-ru';
 import { startSnow } from './snow';
 import { ICONS } from './icons';
+import { ORN_COLORS } from './tree';
 
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'expo.out';
@@ -199,7 +200,7 @@ function setLit(i: number, lit: boolean, animate = true) {
   o.classList.toggle('is-lit', lit);
   const glow = $('.orn-glow', o);
   const sph = $('.orn-sphere', o);
-  sph.setAttribute('fill', lit ? 'url(#g-lit)' : 'url(#g-dark)');
+  sph.setAttribute('fill', lit ? `url(#g-orn-lit-${i})` : `url(#g-orn-${i})`);
   o.setAttribute('aria-label', t.orn(i + 1, GIFTS[i].pillar, lit));
   if (animate) gsap.fromTo(glow, { opacity: lit ? 1 : 0.4, scale: lit ? 1.4 : 1 }, { opacity: lit ? 0.85 : 0, scale: 1, transformOrigin: '50% 50%', duration: 1.4, ease: EASE });
   else gsap.set(glow, { opacity: lit ? 0.85 : 0 });
@@ -239,6 +240,8 @@ function revealSequence(i: number) {
   resetArt();
   setCopy(i);
   iconG.innerHTML = ICONS[i];
+  $$('.o-shell', art).forEach((sh) => sh.setAttribute('fill', `url(#g-orn-${i})`));
+  art.classList.toggle('tone-light', ORN_COLORS[i].light);
   const copyEls = [$('.eyebrow', open), $('.rule', open), $('.tip-body', open), $('.open-actions', open)];
   const words = $$('.tip .w', open);
   gsap.set([...copyEls, ...words], { opacity: 0 });
