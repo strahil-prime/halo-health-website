@@ -98,7 +98,7 @@ const ornBox = $(".ornaments");
 ORN.forEach((o, i) => {
   const el = document.createElement("div");
   el.className = "orn";
-  el.dataset.tone = ["brass", "dusk", "stone", "plum", "pewter", "midnight"][i];
+  el.dataset.tone = ["bronze", "dusk", "slate", "plum", "pewter", "midnight"][i];
   el.style.cssText = `--x:${o.x};--y:${o.y};--d:${o.d};--sw:${5 + (i % 3) * 0.9}s;--sd:${-i * 1.3}s`;
   el.innerHTML = `
     <div class="orn-sway"><div class="orn-in" style="transition-delay:${0.15 + [4, 3, 5, 1, 2, 0][i] * 0.14}s">
@@ -113,7 +113,11 @@ ORN.forEach((o, i) => {
   ornBox.appendChild(el);
   o.el = el;
   o.btn = $(".orn-btn", el);
-  o.btn.addEventListener("click", () => openTip(i));
+  o.btn.addEventListener("click", async () => {
+    // the tree is visible before "Open your card": a tap on an ornament opens the card and that ornament
+    if (S.state === "intro") { if (!treeWrap.classList.contains("grown")) return; await start(); }
+    openTip(i);
+  });
 });
 
 /* -------------------------------------------------------------- layout */
@@ -294,7 +298,7 @@ function intro() {
   setDraw(0);
   if (reduced) { setDraw(1); treeWrap.classList.add("grown"); return; }
   // light falls and the garland draws itself, base to star; then the star and ornaments appear
-  introDraw = wait(700).then(() => drawGarland(5200)).then(() => treeWrap.classList.add("grown"));
+  introDraw = wait(700).then(() => drawGarland(5200)).then(() => { treeWrap.classList.add("grown"); ORN.forEach((o) => (o.btn.tabIndex = 0)); });
 }
 
 async function start() {
@@ -546,4 +550,6 @@ layout();
 document.fonts?.ready.then(layout);
 requestAnimationFrame(frame);
 requestAnimationFrame(() => body.classList.add("ready"));
+// transitions stay off until the first frames are painted, so nothing fades out on load (Safari)
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("preload")));
 intro();

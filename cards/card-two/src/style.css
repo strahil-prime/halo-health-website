@@ -180,7 +180,7 @@ body[data-state="complete"] .gift { cursor: pointer; animation: nudge 3.2s ease-
 body[data-state="gift"] .gift-lid, body[data-state="finale"] .gift-lid { transform: translate(14%, -150%) rotate(-16deg); }
 
 /* states move the tree */
-body[data-state="intro"] .orn, body[data-state="intro"] .topper { pointer-events: none; }
+body[data-state="intro"] .tree-wrap:not(.grown) .orn, body[data-state="intro"] .topper { pointer-events: none; }
 body[data-state="tip"] .tree-wrap { transform: translateX(var(--tip-dx, 0)) scale(var(--tip-s, .56)); opacity: .45; }
 body[data-state="finale"] .tree-wrap, body[data-state="gift"] .tree-wrap { transform: translate(var(--fin-dx, 0), var(--fin-dy, 0)); }
 body[data-state="finale"] .tree .ornaments, body[data-state="finale"] .garland, body[data-state="finale"] .topper { opacity: .1; transition: opacity 1.6s var(--ease); }
@@ -349,10 +349,16 @@ body.stacked .top-right { gap: 12px; }
 /* Bulgarian: keep the standard Cyrillic letterforms (the fonts would otherwise switch to the handwriting-like Bulgarian forms) */
 html[lang="bg"] body, html[lang="bg"] button, html[lang="bg"] input { font-feature-settings: "locl" 0; }
 
-/* Ornament colours from the night palette (brand book, colour palette page) */
-.orn[data-tone="brass"]    { --o-hi: #E2CFB6; --o-mid: #BAA084; --o-lo: #5E4C3A; --o-num: #2B2219; }
+/* Closed ornaments: varied dark tones from the night palette. Opened ornaments: light glass around the photo. */
+.orn[data-tone="bronze"]   { --o-hi: #7A664F; --o-mid: #3F3428; --o-lo: #110E0B; }
 .orn[data-tone="dusk"]     { --o-hi: #5C6380; --o-mid: #393E50; --o-lo: #14161D; }
-.orn[data-tone="stone"]    { --o-hi: #E6E0D9; --o-mid: #B7AFA6; --o-lo: #605A54; --o-num: #2E2A26; }
+.orn[data-tone="slate"]    { --o-hi: #4A5770; --o-mid: #2C3541; --o-lo: #0E1116; }
 .orn[data-tone="plum"]     { --o-hi: #4D4758; --o-mid: #211F27; --o-lo: #0A090D; }
-.orn[data-tone="pewter"]   { --o-hi: #C2C5C5; --o-mid: #858989; --o-lo: #3A3D3D; --o-num: #1E2122; }
+.orn[data-tone="pewter"]   { --o-hi: #6A6E70; --o-mid: #383B3D; --o-lo: #111314; }
 .orn[data-tone="midnight"] { --o-hi: #33445A; --o-mid: #151E29; --o-lo: #06080B; }
+.orn.open { --o-hi: #FFFFFF; --o-mid: #E3E1E0; --o-lo: #9E9B98; }
+.orn.open .orn-orb { border-color: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 0 34px rgba(227,225,224,.35), 0 10px 30px rgba(0,0,0,.4); }
+.orn.open .orn-orb img { inset: 11%; width: 78%; height: 78%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(11,12,15,.25); }
+.orn.open .orn-halo { border-color: rgba(227,225,224,.55); }
+.orn.open .orn-label { opacity: 1; color: var(--mist); }
+html.preload *, html.preload *::before, html.preload *::after { transition: none !important; animation: none !important; }
