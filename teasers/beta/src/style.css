@@ -138,6 +138,30 @@ ol, ul { list-style: none; }
   .pill--light:hover::before { transform: translateY(0); border-radius: 0; }
 }
 .pill--sm { padding: 11px 20px; font-size: 13px; }
+/* Chrome ring (same effect as the alpha teaser's signup pill): a thin polished-metal
+   outline with light and small cyan / Dusk navy glints travelling round it, a soft
+   glow that grows on hover. A rotating conic light masked to a 1.5px ring. */
+.pill--chrome { overflow: visible; }
+.pill--chrome::before {
+  inset: 0;
+  transform: none;
+  border-radius: inherit;
+  clip-path: ellipse(75% 40% at 50% 175%);
+  transition: clip-path 0.7s var(--ease);
+}
+@media (hover: hover) {
+  .pill--chrome:hover::before { transform: none; border-radius: inherit; clip-path: ellipse(120% 160% at 50% 50%); }
+}
+.pill--chrome:focus-visible::before { clip-path: ellipse(120% 160% at 50% 50%); }
+.pill__ring, .pill__glow { position: absolute; inset: -3px; border-radius: 999px; pointer-events: none; overflow: hidden; z-index: -2; }
+.pill__ring { padding: 1.5px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pill__glow { inset: -5px; padding: 3.5px; filter: blur(5px); opacity: 0.45; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.6s var(--ease); }
+.pill__ring-light { position: absolute; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: conic-gradient(#3a3d48 0deg, #80858f 28deg, #e6e9ef 46deg, #fff 52deg, #9fe3ee 57deg, #b9b2df 61deg, #5b6380 70deg, #2c3541 98deg, #6d7280 145deg, #d9dde5 172deg, #44485a 196deg, #7d8290 236deg, #f4f6fa 258deg, #fff 262deg, #9fe3ee 266deg, #e6d3c2 270deg, #393e50 284deg, #2c3541 318deg, #3a3d48 360deg);
+  animation: chrome-spin 5.5s linear infinite; }
+.pill__glow .pill__ring-light { animation-delay: -0.15s; }
+.pill--chrome:hover .pill__glow, .pill--chrome:focus-visible .pill__glow { opacity: 0.8; }
+@keyframes chrome-spin { to { rotate: 360deg; } }
 .pill__label { display: inline-block; transition: opacity 0.3s, transform 0.4s var(--ease); }
 .pill__dots { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; opacity: 0; pointer-events: none; }
 .pill__dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: dot 1s infinite var(--ease-io); }
@@ -668,6 +692,7 @@ html.is-loading body { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pill__ring-light { animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .grain { display: none; }
 }
