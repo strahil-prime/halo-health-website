@@ -196,6 +196,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
   // It sits in the mark's SVG (sharp, not under the canvas blur).
   const sym = mark.querySelector('.cx-sym');
   let completion: SVGPathElement | null = null;
+  let completionDone: Promise<unknown> = Promise.resolve();
   if (sym) {
     const NS = 'http://www.w3.org/2000/svg';
     const C = R_UNITS;
@@ -212,16 +213,19 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     const len = completion.getTotalLength();
     completion.style.strokeDasharray = String(len);
     const dur = DUR * 1000;
-    completion.animate(
+    const HOLD_EXTRA = 500; // Strahil: the full O stays 0.5 s longer before it fades
+    const total = dur + HOLD_EXTRA;
+    const at = (f: number, extra = 0) => (f * dur + extra) / total;
+    completionDone = completion.animate(
       [
         { strokeDashoffset: len, opacity: 1, offset: 0 },
-        { strokeDashoffset: 0, opacity: 1, offset: 0.17, easing: 'ease-out' },
-        { strokeDashoffset: 0, opacity: 1, offset: 0.5, easing: 'ease-in-out' },
-        { strokeDashoffset: 0, opacity: 0, offset: 0.85 },
+        { strokeDashoffset: 0, opacity: 1, offset: at(0.17), easing: 'ease-out' },
+        { strokeDashoffset: 0, opacity: 1, offset: at(0.5, HOLD_EXTRA), easing: 'ease-in-out' },
+        { strokeDashoffset: 0, opacity: 0, offset: at(0.85, HOLD_EXTRA) },
         { strokeDashoffset: 0, opacity: 0, offset: 1 },
       ],
-      { duration: dur, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'both' },
-    );
+      { duration: total, fill: 'both' },
+    ).finished.catch(() => undefined);
   }
 
   mark.animate(
@@ -236,8 +240,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const t = (now - start) / 1000;
       if (t >= DUR) {
         canvas.remove();
-        completion?.remove();
-        resolve();
+        completionDone.then(() => { completion?.remove(); resolve(); });
         return;
       }
       frame(t);
