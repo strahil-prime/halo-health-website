@@ -460,6 +460,276 @@
    "en": "For Predrag, the case for longevity is a simple one: healthy people do their best work, and keep doing it for longer. He believes prevention is the most valuable investment a company can make in its people, and that the best benefit is one employees actually use and talk about at home. At CADIEUX he brings the method to the teams and leaders whose energy moves others, so that looking after your health becomes part of how great organisations work.",
    "sr": "Za Predraga je argument za dugovečnost jednostavan: zdravi ljudi rade najbolje i to duže. Veruje da je prevencija najvrednija investicija koju kompanija može da napravi u svoje ljude i da je najbolji benefit onaj koji zaposleni zaista koriste i o kome pričaju kod kuće. U CADIEUX donosi metod timovima i liderima čija energija pokreće druge, kako bi briga o zdravlju postala deo načina na koji rade sjajne organizacije.",
    "ru": "Для Предрага довод в пользу долголетия прост: здоровые люди работают лучше всего и дольше сохраняют форму. Он считает профилактику самой ценной инвестицией компании в своих людей, а лучшей льготой — ту, которой сотрудники действительно пользуются и о которой рассказывают дома. В CADIEUX он приносит метод командам и лидерам, чья энергия вдохновляет других, чтобы забота о здоровье стала частью того, как работают великие организации."
+  },
+  "statement.lead": {
+   "en": "Most of us have a drawer of lab results we never really understood.",
+   "sr": "Većina nas ima fioku punu nalaza koje nikada zaista nismo razumeli.",
+   "ru": "У многих из нас есть ящик с анализами, которые мы так и не поняли до конца.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "statement.accent": {
+   "en": "We think there’s a better way.",
+   "sr": "Verujemo da postoji bolji način.",
+   "ru": "Мы верим, что есть путь лучше.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "statement.soon": {
+   "en": "It begins soon.",
+   "sr": "Počinje uskoro.",
+   "ru": "Скоро начало.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.caption": {
+   "en": "Fig. — The long lunch, the trip, the dance",
+   "sr": "Sl. — Dug ručak, putovanje, ples",
+   "ru": "Рис. — Долгий обед, поездка, танец",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.eyebrow": {
+   "en": "What is longevity",
+   "sr": "Šta je dugovečnost",
+   "ru": "Что такое долголетие",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.title": {
+   "en": "<span class=\"display\" data-split=\"\">What is</span><span class=\"accent indent\" data-split=\"\">longevity</span>",
+   "sr": "<span class=\"display\" data-split=\"\">Šta je</span><span class=\"accent indent\" data-split=\"\">dugovečnost</span>",
+   "ru": "<span class=\"display\" data-split=\"\">Что такое</span><span class=\"accent indent\" data-split=\"\">долголетие</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.lead": {
+   "en": "Longevity is not about living forever. It’s the years you feel strong, clear and fully present. The years you say yes to the trip, the dance, the long lunch with the people you love.",
+   "sr": "Dugovečnost nije večni život. To su godine u kojima se osećate snažno, bistro i potpuno prisutno. Godine u kojima kažete da putovanju, plesu, dugom ručku sa ljudima koje volite.",
+   "ru": "Долголетие — это не вечная жизнь. Это годы, когда вы чувствуете себя сильными, ясными и полностью присутствующими. Годы, когда вы говорите «да» поездке, танцу, долгому обеду с теми, кого любите.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.body": {
+   "en": "Much of it isn’t written in your genes. It’s written in your days: how you eat, move, sleep and rest, and who you share it all with.",
+   "sr": "Veliki deo toga nije zapisan u vašim genima. Zapisan je u vašim danima: kako jedete, krećete se, spavate i odmarate, i sa kim sve to delite.",
+   "ru": "Многое из этого записано не в ваших генах, а в ваших днях: как вы едите, двигаетесь, спите и отдыхаете, и с кем всё это разделяете.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.pillar.1": {
+   "en": "<span>01</span>Eat",
+   "sr": "<span>01</span>Hrana",
+   "ru": "<span>01</span>Питание",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.pillar.2": {
+   "en": "<span>02</span>Move",
+   "sr": "<span>02</span>Kretanje",
+   "ru": "<span>02</span>Движение",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.pillar.3": {
+   "en": "<span>03</span>Sleep",
+   "sr": "<span>03</span>San",
+   "ru": "<span>03</span>Сон",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.pillar.4": {
+   "en": "<span>04</span>Rest",
+   "sr": "<span>04</span>Odmor",
+   "ru": "<span>04</span>Отдых",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "what.pillar.5": {
+   "en": "<span>05</span>Share",
+   "sr": "<span>05</span>Zajedništvo",
+   "ru": "<span>05</span>Общение",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "quote.text": {
+   "en": "“Longevity isn’t about adding more years to your life. It’s about adding more life to your years.”",
+   "sr": "„Dugovečnost nije u tome da životu dodamo više godina. Već da godinama dodamo više života.“",
+   "ru": "«Долголетие — это не о том, чтобы добавить годы к жизни. Это о том, чтобы добавить жизни к годам».",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "quote.foot": {
+   "en": "It’s never too early, and never too late, to begin.",
+   "sr": "Nikada nije prerano, i nikada nije kasno, za početak.",
+   "ru": "Начать никогда не рано и никогда не поздно.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.eyebrow": {
+   "en": "Healthspan vs lifespan",
+   "sr": "Zdravi vek naspram životnog veka",
+   "ru": "Здоровая жизнь и продолжительность жизни",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.title": {
+   "en": "<span class=\"span-a\" data-split=\"\">Lifespan is how long you live.</span>\n<span class=\"accent span-b\" data-split=\"\">Healthspan is how long you live well.</span>",
+   "sr": "<span class=\"span-a\" data-split=\"\">Životni vek je koliko dugo živite.</span>\n<span class=\"accent span-b\" data-split=\"\">Zdravi vek je koliko dugo živite dobro.</span>",
+   "ru": "<span class=\"span-a\" data-split=\"\">Продолжительность жизни — это сколько вы живёте.</span>\n<span class=\"accent span-b\" data-split=\"\">Здоровая жизнь — это сколько вы живёте хорошо.</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.body.1": {
+   "en": "For most of the last century, medicine focused on the first. It added years to our lives, and that was a remarkable achievement. But many of those extra years are spent managing illness rather than enjoying life.",
+   "sr": "Tokom većeg dela prošlog veka medicina se bavila prvim. Dodala je godine našim životima, i to je bilo izuzetno dostignuće. Ali mnoge od tih dodatnih godina provedemo u lečenju bolesti, umesto u uživanju u životu.",
+   "ru": "Большую часть прошлого века медицина занималась первым. Она добавила годы к нашей жизни, и это было выдающимся достижением. Но многие из этих лишних лет уходят на борьбу с болезнями, а не на радость жизни.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.body.2": {
+   "en": "Today many of us live longer than ever, but not always better. The last chapter is too often spent unwell.",
+   "sr": "Danas mnogi od nas žive duže nego ikada, ali ne uvek i bolje. Poslednje poglavlje se prečesto provede u bolesti.",
+   "ru": "Сегодня многие живут дольше, чем когда-либо, но не всегда лучше. Последняя глава слишком часто проходит в нездоровье.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.body.3": {
+   "en": "Healthspan asks a different question. Not “how long?” but “how well, and for how long?”",
+   "sr": "Zdravi vek postavlja drugačije pitanje. Ne „koliko dugo?“ već „koliko dobro, i koliko dugo?“",
+   "ru": "Здоровая жизнь задаёт другой вопрос. Не «как долго?», а «как хорошо и как долго?»",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.surprise": {
+   "en": "And here is what surprises most people:",
+   "sr": "A evo šta većinu ljudi iznenadi:",
+   "ru": "И вот что удивляет большинство людей:",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.big": {
+   "en": "healthspan is built quietly, long before anything feels wrong.",
+   "sr": "zdravi vek se gradi tiho, dugo pre nego što bilo šta krene naopako.",
+   "ru": "здоровая жизнь строится тихо, задолго до того, как что-то пойдёт не так.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "span.side": {
+   "en": "The years when you feel fine are the years that matter most.<br/>That is where we begin.",
+   "sr": "Godine u kojima se osećate dobro su godine koje su najvažnije.<br/>Tu mi počinjemo.",
+   "ru": "Годы, когда вы чувствуете себя хорошо, — самые важные.<br/>Именно с них мы начинаем.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "prevention.eyebrow": {
+   "en": "Longevity & prevention",
+   "sr": "Dugovečnost i prevencija",
+   "ru": "Долголетие и профилактика",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "prevention.title": {
+   "en": "<span class=\"display\" data-split=\"\">Health is nurtured</span><span class=\"accent indent\" data-split=\"\">while we have it</span>",
+   "sr": "<span class=\"display\" data-split=\"\">O zdravlju se brine</span><span class=\"accent indent\" data-split=\"\">dok ga imamo</span>",
+   "ru": "<span class=\"display\" data-split=\"\">О здоровье заботятся,</span><span class=\"accent indent\" data-split=\"\">пока оно есть</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "prevention.body.1": {
+   "en": "Behind every great plan is a body that carries it. That is why CADIEUX begins with one conviction: health is nurtured while we have it.",
+   "sr": "Iza svakog velikog plana stoji telo koje ga nosi. Zato CADIEUX počinje jednim uverenjem: o zdravlju se brine dok ga imamo.",
+   "ru": "За каждым большим планом стоит тело, которое его воплощает. Поэтому CADIEUX начинается с одного убеждения: о здоровье заботятся, пока оно есть.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "prevention.body.2": {
+   "en": "Here, medicine, nutrition, movement, and recovery meet. At the center is you: your rhythm, your story, and what matters to you.",
+   "sr": "Ovde se susreću medicina, ishrana, kretanje i oporavak. U centru ste vi: vaš ritam, vaša priča i ono što vam je važno.",
+   "ru": "Здесь встречаются медицина, питание, движение и восстановление. В центре — вы: ваш ритм, ваша история и то, что для вас важно.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "team.eyebrow": {
+   "en": "The team",
+   "sr": "Tim",
+   "ru": "Команда",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "team.title": {
+   "en": "<span class=\"display\" data-split=\"\">A small team</span><span class=\"accent indent\" data-split=\"\">with one belief</span>",
+   "sr": "<span class=\"display\" data-split=\"\">Mali tim</span><span class=\"accent indent\" data-split=\"\">sa jednim uverenjem</span>",
+   "ru": "<span class=\"display\" data-split=\"\">Небольшая команда</span><span class=\"accent indent\" data-split=\"\">с одной верой</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "team.belief": {
+   "en": "Longevity should be for everyone.",
+   "sr": "Dugovečnost treba da bude za svakoga.",
+   "ru": "Долголетие должно быть доступно каждому.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "team.hint": {
+   "en": "<span aria-hidden=\"true\" class=\"plus\"></span><span class=\"hint-desk\">Hover or tap a portrait to read their story</span><span class=\"hint-mob\">Tap a portrait to read their story</span>",
+   "sr": "<span aria-hidden=\"true\" class=\"plus\"></span><span class=\"hint-desk\">Pređite mišem ili dodirnite portret da pročitate priču</span><span class=\"hint-mob\">Dodirnite portret da pročitate priču</span>",
+   "ru": "<span aria-hidden=\"true\" class=\"plus\"></span><span class=\"hint-desk\">Наведите или нажмите на портрет, чтобы прочитать историю</span><span class=\"hint-mob\">Нажмите на портрет, чтобы прочитать историю</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "invite.title": {
+   "en": "<span class=\"display\" data-split=\"\">Time is the new luxury.</span><span class=\"accent\" data-split=\"\">Leave your email, and we’ll save you a seat.</span>",
+   "sr": "<span class=\"display\" data-split=\"\">Vreme je novi luksuz.</span><span class=\"accent\" data-split=\"\">Ostavite svoj imejl, a mi ćemo vam sačuvati mesto.</span>",
+   "ru": "<span class=\"display\" data-split=\"\">Время — новая роскошь.</span><span class=\"accent\" data-split=\"\">Оставьте свой email, и мы сохраним для вас место.</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "a11y.skip": {
+   "en": "Skip to content",
+   "sr": "Preskoči na sadržaj",
+   "ru": "Перейти к содержанию",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "hero.scroll": {
+   "en": "Scroll",
+   "sr": "Skrolujte",
+   "ru": "Листайте",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "nav.join": {
+   "en": "Join<span class=\"long\"> the first circle</span>",
+   "sr": "Pridružite se<span class=\"long\"> prvom krugu</span>",
+   "ru": "Вступить<span class=\"long\"> в первый круг</span>",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "helix.today": {
+   "en": "Today",
+   "sr": "Danas",
+   "ru": "Сегодня",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "helix.age": {
+   "en": "Age",
+   "sr": "Godine",
+   "ru": "Возраст",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "helix.span": {
+   "en": "Healthspan →",
+   "sr": "Zdravi vek →",
+   "ru": "Здоровая жизнь →",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "legal.back": {
+   "en": "← Back",
+   "sr": "← Nazad",
+   "ru": "← Назад",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "legal.toc": {
+   "en": "On this page",
+   "sr": "Na ovoj stranici",
+   "ru": "На этой странице",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "legal.draft": {
+   "en": "<strong>Draft for legal review.</strong> …",
+   "sr": "<strong>Nacrt za pravnu proveru.</strong> Ovaj tekst je radna verzija pripremljena za pravnog savetnika kompanije CADIEUX. Stavke <mark class=\"ph\">[u zagradama]</mark> tek treba popuniti. Poslednje ažuriranje 21. decembra 2026, verzija teaser-2026-12-21-draft.",
+   "ru": "<strong>Черновик для юридической проверки.</strong> Этот текст подготовлен для юридического консультанта CADIEUX. Пункты <mark class=\"ph\">[в скобках]</mark> ещё предстоит заполнить. Последнее обновление: 21 декабря 2026 г., версия teaser-2026-12-21-draft.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "legal.enOnly": {
+   "en": "This text is available in English only for now. The translation follows legal review.",
+   "sr": "Ovaj tekst je za sada dostupan samo na engleskom. Prevod na srpski sledi nakon pravne provere.",
+   "ru": "Пока этот текст доступен только на английском. Перевод на русский появится после юридической проверки.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "signup.confirm": {
+   "en": "Almost there. Please confirm in your inbox.",
+   "sr": "Još samo korak. Potvrdite prijavu u svom inboxu.",
+   "ru": "Почти готово. Подтвердите подписку в почте.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "signup.confirmSub": {
+   "en": "One click in our email, and your seat is saved.",
+   "sr": "Jedan klik u našem imejlu, i vaše mesto je sačuvano.",
+   "ru": "Один клик в нашем письме — и ваше место сохранено.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
+  },
+  "signup.failed": {
+   "en": "Something went wrong. Please try again in a moment.",
+   "sr": "Nešto nije u redu. Pokušajte ponovo za trenutak.",
+   "ru": "Что-то пошло не так. Попробуйте ещё раз чуть позже.",
+   "_from": "alpha (HTML markup kept where the alpha layout needs it)"
   }
  }
 }

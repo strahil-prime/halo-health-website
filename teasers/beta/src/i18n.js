@@ -2,6 +2,7 @@
 // Nothing is stored (no cookies, no localStorage): the URL carries the choice.
 import SHARED from "./i18n/shared-copy.json";
 import { BETA } from "./i18n/beta.js";
+import { ALIGNED } from "./i18n/aligned.js";
 
 export const LANGS = ["en", "sr", "ru"];
 const LABEL = { en: "EN", sr: "SR", ru: "RU" };
@@ -24,6 +25,9 @@ const table = (id) => BETA[id] || SHARED.strings[id];
 export function t(id, vars) {
   const e = table(id);
   let v = e ? e[LANG] || e.en : id;
+  if (LANG !== "en" && ALIGNED[id]) {
+    try { v = ALIGNED[id](LANG) || v; } catch { /* keep beta's own wording */ }
+  }
   if (vars) for (const k in vars) v = v.replaceAll(`{${k}}`, vars[k]);
   return v;
 }

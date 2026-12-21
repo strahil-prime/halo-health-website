@@ -83,7 +83,7 @@ export const BETA = {
     "Zdrav vek postavlja drugačije pitanje. Ne „koliko dugo?”, već „koliko dobro, i koliko dugo?”",
     "Здоровые годы задают другой вопрос. Не «как долго?», а «как хорошо и как долго?»",
   ),
-  fig2: s("Fig. 02 — Healthspan: the years you live well, held wide for longer.", "Sl. 02 — Zdrav vek: godine u kojima živite dobro, šire i duže.", "Рис. 02 — Здоровые годы: годы хорошей жизни, широкие и долгие."),
+  fig2: s("Fig. 02 — Healthspan: the years you live well, held wide for longer.", "Sl. 02 — Zdravi vek: godine u kojima živite dobro, šire i duže.", "Рис. 02 — Здоровая жизнь: годы, прожитые хорошо, шире и дольше."),
   "span.surprise": s("And here is what surprises most people:", "A evo šta većinu ljudi iznenadi:", "И вот что удивляет большинство людей:"),
   "span.quiet": s(
     "Healthspan is built quietly, <em>long before anything feels wrong.</em>",
