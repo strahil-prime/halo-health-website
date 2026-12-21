@@ -98,6 +98,7 @@ const ornBox = $(".ornaments");
 ORN.forEach((o, i) => {
   const el = document.createElement("div");
   el.className = "orn";
+  el.dataset.tone = ["brass", "dusk", "stone", "plum", "pewter", "midnight"][i];
   el.style.cssText = `--x:${o.x};--y:${o.y};--d:${o.d};--sw:${5 + (i % 3) * 0.9}s;--sd:${-i * 1.3}s`;
   el.innerHTML = `
     <div class="orn-sway"><div class="orn-in" style="transition-delay:${0.15 + [4, 3, 5, 1, 2, 0][i] * 0.14}s">

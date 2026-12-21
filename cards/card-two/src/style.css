@@ -141,12 +141,12 @@ body[data-state="tip"] .copy, body[data-state="finale"] .copy, body[data-state="
 .orn-cap { position: absolute; left: 50%; top: -5%; width: 14%; height: 8%; transform: translateX(-50%); border: 1px solid rgba(186,160,132,.9); border-radius: 2px; background: var(--midnight); }
 .orn-halo { position: absolute; inset: -8%; border-radius: 50%; border: 1px solid rgba(227,225,224,.12); transition: border-color .6s, transform .6s var(--ease); }
 .orn-orb { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; border: 1px solid rgba(227,225,224,.4);
-  background: radial-gradient(circle at 34% 30%, var(--dusk) 0%, var(--midnight) 58%, var(--base) 100%);
+  background: radial-gradient(circle at 34% 30%, var(--o-hi, var(--dusk)) 0%, var(--o-mid, var(--midnight)) 58%, var(--o-lo, var(--base)) 100%);
   box-shadow: 0 10px 30px rgba(0,0,0,.45); transform: translateZ(0); }
 .orn-orb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1.2s var(--ease), transform 1.6s var(--ease); }
 .orn-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(ellipse 22% 12% at 33% 22%, rgba(255,255,255,.32), rgba(255,255,255,0)), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, rgba(11,12,15,.5) 100%); }
-.orn-num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-style: italic; color: var(--stone); font-size: calc(var(--d) * .3 / 740 * 100cqw); transition: opacity .6s; }
+.orn-num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-style: italic; color: var(--o-num, var(--stone)); font-size: calc(var(--d) * .3 / 740 * 100cqw); transition: opacity .6s; }
 .orn-label { position: absolute; left: 50%; top: calc(100% + 12%); transform: translateX(-50%); white-space: nowrap; font-size: max(8.5px, calc(9.5 / 740 * 100cqw)); letter-spacing: .18em; text-transform: uppercase; font-weight: 400; color: rgba(227,225,224,.72); transition: color .4s; }
 .orn.open .orn-orb img { opacity: 1; transform: none; }
 .orn.open .orn-num { opacity: 0; }
@@ -227,7 +227,7 @@ body[data-state="finale"] .finale-inner { opacity: 1; visibility: visible; point
 .tip.on .tip-x { opacity: .75; }
 
 .flyer { position: fixed; z-index: 31; left: 0; top: 0; border-radius: 50%; overflow: hidden; border: 1px solid rgba(227,225,224,.6); pointer-events: none; transform-origin: 0 0; will-change: transform;
-  background: radial-gradient(circle at 34% 30%, var(--dusk) 0%, var(--midnight) 58%, var(--base) 100%); }
+  background: radial-gradient(circle at 34% 30%, var(--o-hi, var(--dusk)) 0%, var(--o-mid, var(--midnight)) 58%, var(--o-lo, var(--base)) 100%); }
 .flyer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 
 /* ---------- share ---------- */
@@ -348,3 +348,11 @@ body.stacked .top-right { gap: 12px; }
 @media (max-width: 1599px) { .season { display: none; } }
 /* Bulgarian: keep the standard Cyrillic letterforms (the fonts would otherwise switch to the handwriting-like Bulgarian forms) */
 html[lang="bg"] body, html[lang="bg"] button, html[lang="bg"] input { font-feature-settings: "locl" 0; }
+
+/* Ornament colours from the night palette (brand book, colour palette page) */
+.orn[data-tone="brass"]    { --o-hi: #E2CFB6; --o-mid: #BAA084; --o-lo: #5E4C3A; --o-num: #2B2219; }
+.orn[data-tone="dusk"]     { --o-hi: #5C6380; --o-mid: #393E50; --o-lo: #14161D; }
+.orn[data-tone="stone"]    { --o-hi: #E6E0D9; --o-mid: #B7AFA6; --o-lo: #605A54; --o-num: #2E2A26; }
+.orn[data-tone="plum"]     { --o-hi: #4D4758; --o-mid: #211F27; --o-lo: #0A090D; }
+.orn[data-tone="pewter"]   { --o-hi: #C2C5C5; --o-mid: #858989; --o-lo: #3A3D3D; --o-num: #1E2122; }
+.orn[data-tone="midnight"] { --o-hi: #33445A; --o-mid: #151E29; --o-lo: #06080B; }
