@@ -141,18 +141,18 @@ function introTimeline() {
     // the C draws, the dots reach round, the O closes for a moment: then the curtain lifts
     const introMark = logoIn(".intro__mark");
     prepareReveal(introMark);
-    tl.to(".intro__line span", { scaleX: 1, duration: 2.9, ease: "power2.inOut" }, 0)
+    tl.to(".intro__line span", { scaleX: 1, duration: 3.5, ease: "power2.inOut" }, 0)
       .add(() => playReveal(introMark), 0.1)
       // the completion moment: soft Dusk navy light closes the C into an O (same as alpha)
       .add(() => blastCompletion($(".intro"), introMark), 0.1 + 1.42)
-      .to(".intro__mark", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 3.1)
-      .to(".intro__line", { opacity: 0, duration: 0.4 }, 3.1)
-      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 3.62)
-      .add(() => root.classList.remove("is-loading"), 4.05);
+      .to(".intro__mark", { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.in" }, 3.75)
+      .to(".intro__line", { opacity: 0, duration: 0.4 }, 3.75)
+      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 4.12)
+      .add(() => root.classList.remove("is-loading"), 4.55);
   } else {
     tl.add(() => root.classList.remove("is-loading"), 0);
   }
-  const t0 = seen ? 0 : 3.72;
+  const t0 = seen ? 0 : 4.22;
   tl.to(heroImg, { scale: 1.06, filter: "brightness(1)", duration: 3.2, ease: "expo.out" }, t0)
     .to(".nav", { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.6)
     .add(() => playReveal(navLogo, { speed: 1.4 }), t0 + 0.6)

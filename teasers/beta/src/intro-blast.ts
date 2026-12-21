@@ -191,6 +191,43 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
   }
 
   // The mark itself takes the hit: a small push and settle.
+  // The completing arc: a solid pastel cyan stroke, as thick as the C, closes
+  // the gap so the mark reads as a full O for a moment, then fades away.
+  // It sits in the mark's SVG (sharp, not under the canvas blur).
+  const sym = mark.querySelector('.cx-sym');
+  let completion: SVGPathElement | null = null;
+  let completionDone: Promise<unknown> = Promise.resolve();
+  if (sym) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = R_UNITS;
+    const p = (a: number) => `${(C + R_UNITS * Math.cos(a)).toFixed(2)} ${(C + R_UNITS * Math.sin(a)).toFixed(2)}`;
+    completion = document.createElementNS(NS, 'path');
+    completion.setAttribute('class', 'cx-complete');
+    // From the bottom tip, through the open side, to the top tip (same order as the dots).
+    completion.setAttribute('d', `M${p(GAP_HALF)}A${R_UNITS} ${R_UNITS} 0 0 0 ${p(-GAP_HALF)}`);
+    completion.setAttribute('fill', 'none');
+    completion.setAttribute('stroke', 'var(--cx-complete, #9fe3ee)');
+    completion.setAttribute('stroke-width', String(STROKE_UNITS));
+    completion.style.filter = 'drop-shadow(0 0 6px rgba(159, 227, 238, 0.6))';
+    sym.append(completion);
+    const len = completion.getTotalLength();
+    completion.style.strokeDasharray = String(len);
+    const dur = DUR * 1000;
+    const HOLD_EXTRA = 500; // Strahil: the full O stays 0.5 s longer before it fades
+    const total = dur + HOLD_EXTRA;
+    const at = (f: number, extra = 0) => (f * dur + extra) / total;
+    completionDone = completion.animate(
+      [
+        { strokeDashoffset: len, opacity: 1, offset: 0 },
+        { strokeDashoffset: 0, opacity: 1, offset: at(0.17), easing: 'ease-out' },
+        { strokeDashoffset: 0, opacity: 1, offset: at(0.5, HOLD_EXTRA), easing: 'ease-in-out' },
+        { strokeDashoffset: 0, opacity: 0, offset: at(0.85, HOLD_EXTRA) },
+        { strokeDashoffset: 0, opacity: 0, offset: 1 },
+      ],
+      { duration: total, fill: 'both' },
+    ).finished.catch(() => undefined);
+  }
+
   mark.animate(
     [{ transform: 'scale(1)' }, { transform: 'scale(1.015)', offset: 0.35 }, { transform: 'scale(1)' }],
     { duration: 1400 / Math.max(1, speed * 0.75), delay: 200 / Math.max(1, speed * 0.75), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
@@ -203,7 +240,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const t = (now - start) / 1000;
       if (t >= DUR) {
         canvas.remove();
-        resolve();
+        completionDone.then(() => { completion?.remove(); resolve(); });
         return;
       }
       frame(t);
