@@ -19,4 +19,9 @@ npm run build    # dist/ (Vercel builds this; see the project settings)
   (members without a photo use `team-portrait-placeholder-640.webp`).
 - Signup: front-end only. Nothing is sent or stored (the marketing repo holds no PII).
   Plug a mailing service into the submit handler in `src/main.js` when one is chosen.
+- Privacy: `/privacy/` and `/imprint/` (source `privacy/index.html`, `imprint/index.html`) hold
+  DRAFT placeholder legal text, marked on the page; final wording comes from CADIEUX's counsel.
+  The site sets no cookies and no browser storage (the intro is skipped only when arriving from
+  another page of this site, via `document.referrer`), so it needs no cookie banner. Keep it that
+  way: any analytics must be cookieless and added to the privacy notice.
 - `prefers-reduced-motion` turns off smooth scroll, parallax and reveals.

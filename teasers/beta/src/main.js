@@ -138,7 +138,6 @@ function introTimeline() {
       .to(".intro__line", { opacity: 0, duration: 0.4 }, 2.15)
       .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 2.45)
       .add(() => root.classList.remove("is-loading"), 2.9);
-    try { sessionStorage.setItem("cx-intro", "1"); } catch (e) { /* private mode */ }
   } else {
     tl.add(() => root.classList.remove("is-loading"), 0);
   }
@@ -493,7 +492,7 @@ function markSigned() {
   root.classList.add("signed");
   $("[data-nav]").classList.remove("show-cta");
   $$("[data-signup]").forEach((f) => f.classList.add("is-done"));
-  $$(".signup__note, .invite__note").forEach((n) => gsap.to(n, { opacity: 0.0001, duration: 0.4 }));
+  $$(".signup__note, .invite__note, .signup__consent").forEach((n) => gsap.to(n, { opacity: 0.0001, duration: 0.4 }));
 }
 $$("[data-signup]").forEach((form) => {
   const input = form.querySelector("input");

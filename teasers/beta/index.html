@@ -22,7 +22,8 @@
     <link rel="preload" as="image" href="/img/hero-1200.webp" media="(max-width: 900px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/img/hero-2400.webp" media="(min-width: 901px)" fetchpriority="high" />
     <script>
-      try { if (sessionStorage.getItem("cx-intro")) document.documentElement.classList.add("intro-seen"); } catch (e) {}
+      // No cookies or browser storage: skip the intro only when arriving from another page of this site.
+      try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add("intro-seen"); } catch (e) {}
     </script>
   </head>
   <body>
@@ -74,6 +75,7 @@
             </div>
           </form>
           <p class="signup__note" data-hero-in>Be the first to hear when CADIEUX begins. No noise, just the good news.</p>
+          <p class="signup__consent" data-hero-in>By joining, you agree that CADIEUX may email you about its launch. Unsubscribe at any time. <a class="ulink" href="/privacy/">Privacy notice</a></p>
           <p class="signup__error" role="alert"></p>
         </div>
         <div class="hero__foot wrap" data-hero-in>
@@ -212,6 +214,7 @@
             </div>
           </form>
           <p class="eyebrow stone invite__note" data-fade>No noise. One letter when we open, and nothing else.</p>
+          <p class="signup__consent signup__consent--center" data-fade>By leaving your email, you agree that CADIEUX may email you about its launch. Unsubscribe at any time. <a class="ulink" href="/privacy/">Privacy notice</a></p>
           <p class="signup__error" role="alert"></p>
         </div>
       </section>
@@ -231,7 +234,7 @@
         <i class="rule rule--full" data-draw></i>
         <div class="foot__bottom">
           <span>© 2026 CADIEUX. All rights reserved.</span>
-          <span class="foot__legal"><a class="ulink" href="#" data-soon>Privacy</a><span>·</span><span class="langs"><b>EN</b> / <span title="Coming soon">SR</span> / <span title="Coming soon">RU</span></span></span>
+          <span class="foot__legal"><a class="ulink" href="/privacy/">Privacy</a><span>·</span><a class="ulink" href="/imprint/">Imprint</a><span>·</span><span class="langs"><b>EN</b> / <span title="Coming soon">SR</span> / <span title="Coming soon">RU</span></span></span>
         </div>
         <div class="foot__mark" data-logo="mark" aria-hidden="true"></div>
       </div>
