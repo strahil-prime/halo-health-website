@@ -7,8 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
-import { logoSVG } from "./logo.js";
-import { drawLogo, prepLogo, hoverLogo } from "./logo-motion.js";
+import { logoSVG, markSVG, prepareReveal, playReveal, bindHover } from "./cadieux-mark.ts";
 import { TEAM } from "./team.js";
 import { REASONS } from "./content.js";
 
@@ -23,7 +22,15 @@ const isTouchLayout = () => matchMedia("(hover: none), (max-width: 900px)").matc
 const ease = "expo.out";
 
 /* ------------------------------------------------------------------ logos */
-$$("[data-logo]").forEach((el) => (el.innerHTML = logoSVG()));
+// Shared CADIEUX "Potential" mark (same module as the alpha teaser and the platform).
+// The intro shows the bare symbol; everywhere else the horizontal lockup.
+$$("[data-logo]").forEach((el) => {
+  const svg = el.dataset.logo === "intro" ? markSVG({ className: "logo" }) : logoSVG({ className: "logo" });
+  svg.setAttribute("aria-hidden", "true");
+  svg.removeAttribute("role");
+  el.replaceChildren(svg);
+});
+const logoIn = (sel) => $(sel + " svg");
 
 /* --------------------------------------------------------------- reasons */
 const reasonsEl = $("[data-reasons]");
@@ -109,7 +116,7 @@ const say = (msg) => {
 $$("[data-soon]").forEach((a) => a.addEventListener("click", (e) => (e.preventDefault(), say("Coming soon, with the full website."))));
 
 /* ---------------------------------------------------------------- intro */
-if (!reduce && finePointer) $$(".nav__brand, .foot__brand").forEach(hoverLogo);
+$$(".nav__brand, .foot__brand").forEach((a) => bindHover(a, a.querySelector("svg")));
 const heroLines = $$("[data-hero-line]");
 heroLines.forEach((l) => (l.innerHTML = `<span>${l.innerHTML}</span>`));
 
@@ -127,19 +134,25 @@ function introTimeline() {
   gsap.set("[data-hero-in]", { opacity: 0, y: 24 });
   gsap.set(".nav", { opacity: 0, y: -16 });
 
+  const navLogo = logoIn(".nav__brand");
+  prepareReveal(navLogo);
   if (!seen) {
-    tl.to(".intro__line span", { scaleX: 1, duration: 2.1, ease: "power2.inOut" }, 0)
-      .add(drawLogo($(".intro .logo")), 0.1)
-      .to(".intro__mark", { opacity: 0, y: -14, duration: 0.7, ease: "power2.in" }, 2.15)
-      .to(".intro__line", { opacity: 0, duration: 0.4 }, 2.15)
-      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 2.45)
-      .add(() => root.classList.remove("is-loading"), 2.9);
+    // the C draws, the dots reach round, the O closes for a moment: then the curtain lifts
+    const introMark = logoIn(".intro__mark");
+    prepareReveal(introMark);
+    tl.to(".intro__line span", { scaleX: 1, duration: 2.4, ease: "power2.inOut" }, 0)
+      .add(() => playReveal(introMark), 0.1)
+      .to(".intro__mark", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 2.5)
+      .to(".intro__line", { opacity: 0, duration: 0.4 }, 2.5)
+      .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 2.75)
+      .add(() => root.classList.remove("is-loading"), 3.2);
   } else {
     tl.add(() => root.classList.remove("is-loading"), 0);
   }
-  const t0 = seen ? 0 : 2.55;
+  const t0 = seen ? 0 : 2.85;
   tl.to(heroImg, { scale: 1.06, filter: "brightness(1)", duration: 3.2, ease: "expo.out" }, t0)
     .to(".nav", { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.6)
+    .add(() => playReveal(navLogo, { speed: 1.4 }), t0 + 0.6)
     .to($(".hero__eyebrow"), { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.55)
     .to(heroLines.map((l) => l.firstElementChild), { yPercent: 0, rotate: 0, duration: 1.5, stagger: 0.11 }, t0 + 0.6)
     .to($$("[data-hero-in]").filter((e) => !e.classList.contains("hero__eyebrow")), { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, t0 + 1.05);
@@ -236,9 +249,9 @@ function setupScroll() {
   gsap.fromTo(".invite__media img", { yPercent: -10, scale: 1.12 }, { yPercent: 8, scale: 1, ease: "none", scrollTrigger: { trigger: ".invite", start: "top bottom", end: "bottom top", scrub: true } });
 
   // footer logo draws itself
-  $$(".foot__brand .logo, .foot__mark .logo").forEach((svg) => {
-    prepLogo(svg);
-    ScrollTrigger.create({ trigger: ".foot", start: "top 85%", once: true, onEnter: () => drawLogo(svg, { speed: 0.8 }) });
+  [logoIn(".foot__brand"), logoIn(".foot__mark")].forEach((svg, i) => {
+    prepareReveal(svg);
+    ScrollTrigger.create({ trigger: i ? ".foot__mark" : ".foot", start: "top 90%", once: true, onEnter: () => playReveal(svg) });
   });
 
   // nav: hide on the way down, return on the way up; swap in the CTA after the hero

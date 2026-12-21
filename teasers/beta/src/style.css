@@ -2,6 +2,7 @@
    Figma: R3ePEU2Lu231DCFewXHvMr, desktop 361:2133, mobile 363:2305 */
 
 :root {
+  --cx-mark-accent: #baa084; /* brass glow: the hairline O and the hover pulse */
   --ink: #0b0c0f;
   --ink-2: #111114;
   --midnight: #151e29;
@@ -217,7 +218,7 @@ ol, ul { list-style: none; }
   place-items: center;
   pointer-events: none;
 }
-.intro__mark { width: min(260px, 56vw); color: var(--mist); }
+.intro__mark { width: min(150px, 38vw); color: var(--mist); }
 .intro__mark .logo { width: 100%; height: auto; overflow: visible; }
 .intro__line { position: absolute; left: 50%; bottom: 14vh; width: 120px; height: 1px; transform: translateX(-50%); background: rgb(227 225 224 / 0.12); overflow: hidden; }
 .intro__line span { position: absolute; inset: 0; background: var(--brass); transform-origin: left; transform: scaleX(0); }

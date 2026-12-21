@@ -25,3 +25,9 @@ npm run build    # dist/ (Vercel builds this; see the project settings)
   another page of this site, via `document.referrer`), so it needs no cookie banner. Keep it that
   way: any analytics must be cookieless and added to the privacy notice.
 - `prefers-reduced-motion` turns off smooth scroll, parallax and reveals.
+
+## Logo motion
+
+`src/cadieux-mark.ts` is the shared CADIEUX "Potential" animation, copied unchanged from
+the alpha teaser (spec: project file `brand/logo-animation/README.md`). Do not fork it here:
+update the shared copy and re-copy, so the teasers and the platform stay identical.

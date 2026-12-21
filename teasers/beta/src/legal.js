@@ -2,9 +2,16 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/kumbh-sans/index.css";
 import "./style.css";
-import { logoSVG } from "./logo.js";
+import { logoSVG, playReveal, bindHover } from "./cadieux-mark.ts";
 
-document.querySelectorAll("[data-logo]").forEach((el) => (el.innerHTML = logoSVG()));
+document.querySelectorAll("[data-logo]").forEach((el) => {
+  const svg = logoSVG({ className: "logo" });
+  svg.setAttribute("aria-hidden", "true");
+  svg.removeAttribute("role");
+  el.replaceChildren(svg);
+  playReveal(svg, { speed: 1.4 });
+  bindHover(el, svg);
+});
 
 // Gentle entrance, nothing more on a page people come to read.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
