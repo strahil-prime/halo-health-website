@@ -1,6 +1,7 @@
 import "./style.css";
 import { animate } from "motion/mini";
 import { logoSVG, monogramSVG } from "./logo.js";
+import { prepLogo, drawLogo, showLogo, closeAgain, hoverLogo } from "./logo-motion.js";
 import { share, initShare, setShareData } from "./share.js";
 import { LANGS, pickLang, saveLang, dict, fmt, flagSVG } from "./i18n.js";
 import { sound } from "./sound.js";
@@ -35,7 +36,17 @@ function setState(s) { S.state = s; body.dataset.state = s; }
 
 /* --------------------------------------------------------------- build */
 $("[data-logo]").innerHTML = logoSVG();
-$("[data-mono]").innerHTML = monogramSVG(18);
+$("[data-mono]").innerHTML = monogramSVG(20);
+const brandSVG = $("[data-logo] svg"), starSVG = $("[data-mono] svg");
+// the star is the new logo: the C draws, then the dots close it into an O once the tree has grown
+let starDrawn = false;
+function drawStar() {
+  if (starDrawn) return;
+  starDrawn = true;
+  if (reduced) showLogo(starSVG); else drawLogo(starSVG, { speed: 1.15 });
+}
+if (!reduced) { prepLogo(brandSVG); prepLogo(starSVG); }
+hoverLogo($("[data-logo]"));
 $$("[data-site]").forEach((a) => (a.href = SITE_URL));
 
 const treeWrap = $(".tree-wrap");
@@ -296,9 +307,9 @@ let introDraw;
 function intro() {
   setState("intro");
   setDraw(0);
-  if (reduced) { setDraw(1); treeWrap.classList.add("grown"); return; }
+  if (reduced) { setDraw(1); treeWrap.classList.add("grown"); drawStar(); return; }
   // light falls and the garland draws itself, base to star; then the star and ornaments appear
-  introDraw = wait(700).then(() => drawGarland(5200)).then(() => { treeWrap.classList.add("grown"); ORN.forEach((o) => (o.btn.tabIndex = 0)); });
+  introDraw = wait(700).then(() => drawGarland(5200)).then(() => { treeWrap.classList.add("grown"); drawStar(); ORN.forEach((o) => (o.btn.tabIndex = 0)); });
 }
 
 async function start() {
@@ -308,8 +319,11 @@ async function start() {
   setState("tree");
   treeWrap.classList.add("grown", "lit");
   ORN.forEach((o) => (o.btn.tabIndex = 0));
+  const fresh = !starDrawn;
+  drawStar();
   await wait(400);
   $(".topper").classList.add("pulse");
+  if (!fresh && !reduced) closeAgain(starSVG);
   const first = ORN[0].btn;
   if (!matchMedia("(pointer: coarse)").matches) setTimeout(() => first.focus({ preventScroll: true }), 1600);
 }
@@ -400,7 +414,7 @@ async function complete() {
   S.wave = 0; // brightening wave from base to star
   sound.chime([0, 4, 7, 9, 12], 0.16);
   await wait(1300);
-  const t = $(".topper"); t.classList.remove("pulse"); void t.offsetWidth; t.classList.add("pulse");
+  const t = $(".topper"); t.classList.remove("pulse"); void t.offsetWidth; t.classList.add("pulse"); if (!reduced) closeAgain(starSVG, { stagger: 70 });
   setState("complete");
   $(".gift").tabIndex = 0;
   await wait(900);
@@ -441,6 +455,7 @@ function replay() {
   S.opened.clear(); S.current = -1; S.wave = -1; sparks = [];
   ORN.forEach((o) => { o.el.classList.remove("open", "away", "pop"); o.btn.tabIndex = -1; });
   treeWrap.classList.remove("lit", "grown");
+  starDrawn = false; if (!reduced) prepLogo(starSVG);
   $(".topper").classList.remove("pulse");
   $(".gift").tabIndex = -1;
   updateProgress();
@@ -551,5 +566,8 @@ document.fonts?.ready.then(layout);
 requestAnimationFrame(frame);
 requestAnimationFrame(() => body.classList.add("ready"));
 // transitions stay off until the first frames are painted, so nothing fades out on load (Safari)
-requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("preload")));
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.documentElement.classList.remove("preload");
+  if (!reduced) setTimeout(() => drawLogo(brandSVG), 350);
+}));
 intro();
