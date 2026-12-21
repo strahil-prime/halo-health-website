@@ -1,16 +1,17 @@
 // Waitlist forms. If VITE_WAITLIST_ENDPOINT is set at build time, the email is POSTed there as
-// JSON { email, source }. Otherwise nothing leaves the browser (alpha preview) and we only
-// remember locally that this visitor joined, so the page greets them as "in the first circle".
+// JSON { email, source, consent: { text, version, at, page } } so the mailing service can keep a
+// consent record and send the double opt-in email. Without it nothing leaves the browser (alpha
+// preview). Nothing is written to cookies or localStorage.
 import gsap from 'gsap';
 
 const ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT as string | undefined;
-const KEY = 'cx-first-circle';
+export const CONSENT_VERSION = 'teaser-2026-12-21-draft';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const DONE = `<div class="done-wrap">
   <svg class="done-check" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="M15 22.5l4.6 4.6L29.5 17"/></svg>
-  <p class="done-title">Thank you. You’re in the first circle.</p>
-  <p class="done-sub">We’ll be in touch soon.</p>
+  <p class="done-title">${ENDPOINT ? 'Almost there. Please confirm in your inbox.' : 'Thank you. You’re in the first circle.'}</p>
+  <p class="done-sub">${ENDPOINT ? 'One click in our email, and your seat is saved.' : 'We’ll be in touch soon.'}</p>
 </div>`;
 
 function showDone(form: HTMLFormElement, animate: boolean) {
@@ -35,7 +36,6 @@ function showDone(form: HTMLFormElement, animate: boolean) {
 
 export function initForms(reduced: boolean) {
   const forms = [...document.querySelectorAll<HTMLFormElement>('[data-signup]')];
-  if (localStorage.getItem(KEY)) forms.forEach((f) => showDone(f, false));
 
   forms.forEach((form) => {
     const input = form.querySelector<HTMLInputElement>('input')!;
@@ -58,12 +58,11 @@ export function initForms(reduced: boolean) {
       btn.disabled = true;
       try {
         if (ENDPOINT) {
-          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, source: form.classList.contains('signup-join') ? 'teaser-alpha-footer' : 'teaser-alpha-hero' }) });
+          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, source: form.classList.contains('signup-join') ? 'teaser-alpha-footer' : 'teaser-alpha-hero', consent: { text: form.querySelector('[data-consent-text]')?.textContent?.trim(), version: CONSENT_VERSION, at: new Date().toISOString(), page: location.href } }) });
           if (!res.ok) throw new Error(String(res.status));
         } else {
           await new Promise((r) => setTimeout(r, 650));
         }
-        localStorage.setItem(KEY, '1');
         forms.forEach((f) => showDone(f, !reduced));
       } catch {
         note.textContent = 'Something went wrong. Please try again in a moment.';
@@ -73,18 +72,4 @@ export function initForms(reduced: boolean) {
       }
     });
   });
-
-  // Privacy note
-  const note = document.querySelector<HTMLElement>('[data-note]')!;
-  const panel = note.querySelector<HTMLElement>('.note-panel')!;
-  const openBtn = document.querySelector<HTMLElement>('[data-privacy]')!;
-  const close = () => gsap.to(note, { opacity: 0, duration: 0.3, onComplete: () => { note.hidden = true; openBtn.focus({ preventScroll: true }); } });
-  openBtn.addEventListener('click', () => {
-    note.hidden = false;
-    gsap.fromTo(note, { opacity: 0 }, { opacity: 1, duration: 0.4 });
-    gsap.fromTo(panel, { y: 30, scale: 0.98 }, { y: 0, scale: 1, duration: 0.8, ease: 'expo.out' });
-    note.querySelector<HTMLElement>('.icon-btn')!.focus({ preventScroll: true });
-  });
-  note.querySelectorAll('[data-note-close]').forEach((b) => b.addEventListener('click', close));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !note.hidden) close(); });
 }
