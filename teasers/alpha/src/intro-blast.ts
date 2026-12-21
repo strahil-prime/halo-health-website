@@ -44,32 +44,33 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
 
   // Rays: most leave through the gap, the rest all around the O.
   const rays: Ray[] = [];
-  const nRays = small ? 26 : 36;
+  const nRays = small ? 22 : 30;
   for (let i = 0; i < nRays; i++) {
     const inGap = i < nRays * 0.62;
     const a = inGap ? rand(-GAP_HALF * 1.25, GAP_HALF * 1.25) : rand(0, Math.PI * 2);
     rays.push({
       a,
       len: reach * (inGap ? rand(0.35, 0.75) : rand(0.15, 0.4)),
-      w: inGap ? rand(5, 14) : rand(3, 7),
+      w: inGap ? rand(8, 20) : rand(5, 10),
       delay: rand(0, 0.16),
-      alpha: inGap ? rand(0.18, 0.4) : rand(0.08, 0.2),
+      alpha: inGap ? rand(0.12, 0.28) : rand(0.05, 0.13),
     });
   }
-  const sparks: Spark[] = Array.from({ length: small ? 10 : 16 }, () => ({
+  const sparks: Spark[] = Array.from({ length: small ? 6 : 10 }, () => ({
     a: rand(-GAP_HALF * 1.4, GAP_HALF * 1.4),
     v: reach * rand(0.18, 0.6),
     size: rand(0.6, 1.8),
     delay: rand(0, 0.2),
   }));
 
-  const DUR = 1.9 / Math.max(1, speed * 0.75);
+  const DUR = 2.1 / Math.max(1, speed * 0.75);
   const gapMid = { x: cx + R, y: cy };
 
-  // Light colours from the client palette: Mist white at the hot core, a light
-  // tint of Dusk navy, Dusk navy itself and Slate navy for the outer glow.
+  // Light colours from the client palette: Dusk navy at several brightnesses,
+  // with Slate navy for the outer glow.
   // Additive blending lets the navies stack up into a cool blue light.
-  const CORE = '227,225,224'; // Mist white #E3E1E0
+  // No neutral white core any more: everything stays in the Dusk navy hue.
+  const CORE = '160,174,224'; // Dusk navy #393E50 at 2.8x brightness
   const ICE = '137,149,192'; // Dusk navy #393E50 at 2.4x brightness (same hue)
   const BLUE = '91,99,128'; // Dusk navy #393E50 at 1.6x brightness
   const DEEP = '44,53,65'; // Slate navy #2C3541
@@ -88,8 +89,8 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const passes: [number, number, string][] = [
         [sw * 5.5, 0.06, DEEP],
         [sw * 2.6, 0.14, BLUE],
-        [sw * 1.2, 0.4, ICE],
-        [sw * 0.5, 0.3, CORE],
+        [sw * 1.4, 0.28, ICE],
+        [sw * 0.6, 0.2, CORE],
       ];
       for (const [w, al, col] of passes) {
         ctx!.beginPath();
@@ -104,7 +105,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     // 2. The full O: the whole ring flares blue at the moment of completion.
     const ring = clamp((u - 0.16) / 0.1) * (1 - clamp((u - 0.3) / 0.5));
     if (ring > 0) {
-      for (const [w, al, col] of [[sw * 4, 0.08, BLUE], [sw * 1.8, 0.22, ICE], [sw * 0.6, 0.18, CORE]] as [number, number, string][]) {
+      for (const [w, al, col] of [[sw * 5, 0.1, BLUE], [sw * 2, 0.16, ICE], [sw * 0.8, 0.12, CORE]] as [number, number, string][]) {
         ctx!.beginPath();
         ctx!.arc(cx, cy, R, 0, Math.PI * 2);
         ctx!.strokeStyle = `rgba(${col},${al * ring})`;
@@ -118,14 +119,14 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
     if (bloom > 0) {
       const br = R * (1.6 + 3.2 * easeOut(clamp((u - 0.15) / 0.5)));
       const g = ctx!.createRadialGradient(gapMid.x, gapMid.y, 0, gapMid.x, gapMid.y, br);
-      g.addColorStop(0, `rgba(${CORE},${0.16 * bloom})`);
-      g.addColorStop(0.15, `rgba(${ICE},${0.26 * bloom})`);
-      g.addColorStop(0.5, `rgba(${BLUE},${0.16 * bloom})`);
+      g.addColorStop(0, `rgba(${CORE},${0.14 * bloom})`);
+      g.addColorStop(0.2, `rgba(${ICE},${0.18 * bloom})`);
+      g.addColorStop(0.55, `rgba(${BLUE},${0.16 * bloom})`);
       g.addColorStop(1, `rgba(${DEEP},0)`);
       ctx!.fillStyle = g;
       ctx!.fillRect(0, 0, W, H);
       const wash = ctx!.createRadialGradient(cx, cy, R, cx, cy, reach * 1.2);
-      wash.addColorStop(0, `rgba(${BLUE},${0.14 * bloom})`);
+      wash.addColorStop(0, `rgba(${BLUE},${0.18 * bloom})`);
       wash.addColorStop(1, `rgba(${DEEP},0)`);
       ctx!.fillStyle = wash;
       ctx!.fillRect(0, 0, W, H);
@@ -144,7 +145,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const x1 = cx + cos * head, y1 = cy + sin * head;
       const g = ctx!.createLinearGradient(x0, y0, x1, y1);
       const al = r.alpha * fade;
-      g.addColorStop(0, `rgba(${CORE},${al * 0.35})`);
+      g.addColorStop(0, `rgba(${CORE},${al * 0.5})`);
       g.addColorStop(0.12, `rgba(${ICE},${al})`);
       g.addColorStop(0.5, `rgba(${BLUE},${al * 0.6})`);
       g.addColorStop(1, `rgba(${BLUE},0)`);
@@ -166,7 +167,7 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const rr = R * (1 + 3 * easeOut(sp));
       ctx!.beginPath();
       ctx!.arc(cx, cy, rr, 0, Math.PI * 2);
-      ctx!.strokeStyle = `rgba(${ICE},${0.18 * (1 - sp)})`;
+      ctx!.strokeStyle = `rgba(${ICE},${0.12 * (1 - sp)})`;
       ctx!.lineWidth = Math.max(0.5, sw * 0.9 * (1 - sp));
       ctx!.stroke();
       ctx!.beginPath();
@@ -184,14 +185,14 @@ export function blastCompletion(host: HTMLElement, mark: SVGSVGElement, { speed 
       const x = cx + Math.cos(s.a) * d, y = cy + Math.sin(s.a) * d;
       ctx!.beginPath();
       ctx!.arc(x, y, s.size * (1 - p * 0.5), 0, Math.PI * 2);
-      ctx!.fillStyle = `rgba(${ICE},${0.5 * (1 - p)})`;
+      ctx!.fillStyle = `rgba(${ICE},${0.3 * (1 - p)})`;
       ctx!.fill();
     }
   }
 
   // The mark itself takes the hit: a small push and settle.
   mark.animate(
-    [{ transform: 'scale(1)' }, { transform: 'scale(1.025)', offset: 0.3 }, { transform: 'scale(1)' }],
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.015)', offset: 0.35 }, { transform: 'scale(1)' }],
     { duration: 1400 / Math.max(1, speed * 0.75), delay: 200 / Math.max(1, speed * 0.75), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
   );
 
