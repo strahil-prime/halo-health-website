@@ -2,7 +2,7 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { LOGO_SVG, MONO_SVG } from './logo';
+import { logoSVG, markSVG, prepareReveal, playReveal, loopPotential, bindHover } from './cadieux-mark';
 import { buildHelix } from './helix';
 import { initTeam } from './team-ui';
 import { initForms } from './forms';
@@ -19,16 +19,26 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EASE = 'expo.out';
 
 /* ---------- Static bits ---------- */
-$$('[data-logo]').forEach((el) => (el.innerHTML = LOGO_SVG));
-$$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
-$('[data-intro-mark]').innerHTML = MONO_SVG('', 1.6);
-$$('[data-draw-mark]').forEach((el) => (el.innerHTML = MONO_SVG('', el.hasAttribute('data-mark-big') ? 1.6 : 2.2)));
-// Path lengths for stroke drawing (logo strand hover + monograms)
-$$<SVGPathElement>('svg path').forEach((p) => {
-  const len = p.getTotalLength();
-  p.style.setProperty('--len', `${len}`);
-  p.style.strokeDasharray = `${len}`;
+const logos = $$('[data-logo]').map((el) => {
+  const svg = logoSVG({ label: 'CADIEUX' });
+  el.append(svg);
+  bindHover(el, svg);
+  return svg;
 });
+$$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+const introMark = markSVG({ label: 'CADIEUX' });
+$('[data-intro-mark]').append(introMark);
+prepareReveal(introMark);
+const marks = $$('[data-draw-mark]').map((el) => {
+  const svg = markSVG({ label: 'CADIEUX' });
+  svg.setAttribute('aria-hidden', 'true');
+  el.append(svg);
+  prepareReveal(svg);
+  bindHover(el, svg);
+  return { el, svg };
+});
+const headerLogo = logos[0]!;
+if (!reduced) prepareReveal(headerLogo);
 
 /* ---------- Split words ---------- */
 function splitWords(el: HTMLElement, cls: 'mask' | 'scrub') {
@@ -94,20 +104,32 @@ function intro(): Promise<void> {
   if (reduced) { el.remove(); root.classList.remove('is-loading'); return Promise.resolve(); }
   const seen = sessionStorage.getItem('cx-intro') === '1';
   sessionStorage.setItem('cx-intro', '1');
-  const paths = $$<SVGPathElement>('path', el);
   const count = $('[data-intro-count]');
+  const heroImg = $<HTMLImageElement>('.hero-media img');
   return new Promise((resolve) => {
-    const tl = gsap.timeline({ onComplete: () => { el.remove(); resolve(); } });
-    const n = { v: 0 };
-    const dur = seen ? 0.7 : 1.9;
-    paths.forEach((p) => gsap.set(p, { strokeDashoffset: p.getTotalLength() }));
-    tl.to(paths, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut', stagger: 0.12 }, 0)
-      .to(n, { v: 100, duration: dur, ease: 'power2.inOut', onUpdate: () => (count.textContent = String(Math.round(n.v)).padStart(2, '0')) }, 0)
-      .to('.intro-mark', { scale: 0.86, opacity: 0, duration: 0.7, ease: 'power3.in' }, dur + 0.05)
-      .to('.intro-count', { opacity: 0, duration: 0.4 }, dur)
-      .add(() => { root.classList.remove('is-loading'); resolve(); }, dur + 0.45)
-      .to(el, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, dur + 0.35);
     gsap.set(el, { clipPath: 'inset(0 0 0% 0)' });
+    const n = { v: 0 };
+    const speed = seen ? 2.2 : 1;
+    const minDur = seen ? 1.1 : 2.4;
+    gsap.to(n, { v: 100, duration: minDur, ease: 'power2.inOut', onUpdate: () => (count.textContent = String(Math.round(n.v)).padStart(2, '0')) });
+    const ready = Promise.all([
+      playReveal(introMark, { speed, delay: 0.1 }),
+      document.fonts.ready.catch(() => undefined),
+      heroImg.complete ? Promise.resolve() : new Promise((r) => { heroImg.addEventListener('load', r, { once: true }); heroImg.addEventListener('error', r, { once: true }); }),
+      new Promise((r) => setTimeout(r, minDur * 1000)),
+    ]);
+    // If anything is still loading after the reveal, the dots keep breathing.
+    let stopLoop = () => {};
+    const loopTimer = setTimeout(() => (stopLoop = loopPotential(introMark)), (minDur + 0.2) * 1000);
+    ready.then(() => {
+      clearTimeout(loopTimer);
+      stopLoop();
+      gsap.timeline({ onComplete: () => el.remove() })
+        .to('.intro-count', { opacity: 0, duration: 0.4 }, 0)
+        .to('.intro-mark', { scale: 0.9, opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
+        .add(() => { root.classList.remove('is-loading'); resolve(); }, 0.4)
+        .to(el, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.3);
+    });
   });
 }
 
@@ -130,6 +152,7 @@ function heroIn() {
     .to('.hero-title .accent .wi', { yPercent: 0, duration: 1.6, ease: EASE, stagger: 0.09 }, 0.6)
     .to('.hero-sub, .hero-content .signup', { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.12 }, 0.95)
     .to(header, { opacity: 1, y: 0, duration: 1.2, ease: EASE, clearProps: 'transform,opacity' }, 0.9)
+    .add(() => void playReveal(headerLogo, { speed: 1.4 }), 0.8)
     .to('.scroll-cue', { opacity: 1, duration: 1.2 }, 1.4);
 
   // Scroll parallax: image drifts slower than the page, copy lifts and fades.
@@ -187,10 +210,8 @@ function reveals() {
     });
   });
   // Monograms draw themselves
-  $$('[data-draw-mark]').forEach((el) => {
-    const ps = $$<SVGPathElement>('path', el);
-    ps.forEach((p) => gsap.set(p, { strokeDashoffset: p.getTotalLength() }));
-    gsap.to(ps, { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', stagger: 0.15, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+  marks.forEach(({ el, svg }) => {
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => void playReveal(svg, { speed: el.hasAttribute('data-mark-big') ? 0.85 : 1 }) });
   });
   // Seven count
   const c = $('[data-count-to]');

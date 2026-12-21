@@ -3,14 +3,19 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { LOGO_SVG } from './logo';
+import { logoSVG, playReveal, bindHover } from './cadieux-mark';
 
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
 
-$$('[data-logo]').forEach((el) => (el.innerHTML = LOGO_SVG));
+$$('[data-logo]').forEach((el, i) => {
+  const svg = logoSVG({ label: 'CADIEUX' });
+  el.append(svg);
+  bindHover(el, svg);
+  if (i === 0) void playReveal(svg, { speed: 1.3, delay: 0.1 });
+});
 $$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 $$('[data-split]').forEach((el) => {
   const t = el.textContent!.trim();
