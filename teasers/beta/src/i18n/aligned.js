@@ -21,7 +21,7 @@ export const ALIGNED = {
     const s = g("what.lead", l).split(/(?<=\.)\s+/);
     const second = s[1] || "";
     // emphasise the closing phrase of the second sentence, as in English
-    const m = second.match(/^(.*?)(\S+,\s.*)$/);
+    const m = second.match(/^(.*\s)(\S+,\s[^,]*)$/);
     return `${s[0]} ${m ? `${m[1]}<em>${m[2]}</em>` : second}`;
   },
   "what.lead": (l) => g("what.lead", l).split(/(?<=\.)\s+/).slice(2).join(" "),
