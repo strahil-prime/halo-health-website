@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { logoSVG } from "./logo.js";
+import { drawLogo, prepLogo, hoverLogo } from "./logo-motion.js";
 import { TEAM } from "./team.js";
 import { REASONS } from "./content.js";
 
@@ -108,6 +109,7 @@ const say = (msg) => {
 $$("[data-soon]").forEach((a) => a.addEventListener("click", (e) => (e.preventDefault(), say("Coming soon, with the full website."))));
 
 /* ---------------------------------------------------------------- intro */
+if (!reduce && finePointer) $$(".nav__brand, .foot__brand").forEach(hoverLogo);
 const heroLines = $$("[data-hero-line]");
 heroLines.forEach((l) => (l.innerHTML = `<span>${l.innerHTML}</span>`));
 
@@ -126,14 +128,8 @@ function introTimeline() {
   gsap.set(".nav", { opacity: 0, y: -16 });
 
   if (!seen) {
-    const paths = $$(".intro .logo path");
-    paths.forEach((p) => {
-      const len = p.getTotalLength();
-      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-    });
     tl.to(".intro__line span", { scaleX: 1, duration: 2.1, ease: "power2.inOut" }, 0)
-      .to(".intro .logo-mono path", { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: 0.12 }, 0.1)
-      .to(".intro .logo-word path", { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", stagger: 0.07 }, 0.55)
+      .add(drawLogo($(".intro .logo")), 0.1)
       .to(".intro__mark", { opacity: 0, y: -14, duration: 0.7, ease: "power2.in" }, 2.15)
       .to(".intro__line", { opacity: 0, duration: 0.4 }, 2.15)
       .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "expo.inOut" }, 2.45)
@@ -240,12 +236,10 @@ function setupScroll() {
   gsap.fromTo(".invite__media img", { yPercent: -10, scale: 1.12 }, { yPercent: 8, scale: 1, ease: "none", scrollTrigger: { trigger: ".invite", start: "top bottom", end: "bottom top", scrub: true } });
 
   // footer logo draws itself
-  const footPaths = $$(".foot__brand .logo path, .foot__mark .logo path");
-  footPaths.forEach((p) => {
-    const len = p.getTotalLength();
-    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+  $$(".foot__brand .logo, .foot__mark .logo").forEach((svg) => {
+    prepLogo(svg);
+    ScrollTrigger.create({ trigger: ".foot", start: "top 85%", once: true, onEnter: () => drawLogo(svg, { speed: 0.8 }) });
   });
-  gsap.to(footPaths, { strokeDashoffset: 0, duration: 2.4, stagger: 0.04, ease: "power2.inOut", scrollTrigger: { trigger: ".foot", start: "top 85%", once: true } });
 
   // nav: hide on the way down, return on the way up; swap in the CTA after the hero
   const nav = $("[data-nav]");
