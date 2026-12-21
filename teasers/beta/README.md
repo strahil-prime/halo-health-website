@@ -31,3 +31,13 @@ npm run build    # dist/ (Vercel builds this; see the project settings)
 `src/cadieux-mark.ts` is the shared CADIEUX "Potential" animation, copied unchanged from
 the alpha teaser (spec: project file `brand/logo-animation/README.md`). Do not fork it here:
 update the shared copy and re-copy, so the teasers and the platform stay identical.
+
+## Languages (EN / SR Latin / RU)
+
+`src/i18n.js` picks the language from `?lang=sr|ru`, else the browser language; nothing is
+stored. Marked elements (`data-i18n`, `data-i18n-attr`) are swapped before any animation splits
+text. Shared copy (hero, signup, consent, footer, seven reasons, team) is
+`src/i18n/shared-copy.json`, a copy of the project file
+`marketing-site/teaser-i18n/shared-copy.json` that both teasers use; beta-only copy is in
+`src/i18n/beta.js`. Russian falls back to Cormorant Garamond and Manrope for Cyrillic.
+Legal pages translate their chrome only; the body stays English until a reviewed translation exists.

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0B0C0F" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>CADIEUX · Time is the new luxury</title>
-    <meta name="description" content="CADIEUX, maison de longévité. Fuller years with the people you love. A longevity method that follows you everywhere. Coming soon." />
+    <title data-i18n-title="meta.title">CADIEUX · Time is the new luxury</title>
+    <meta name="description" data-i18n-content="meta.desc" content="CADIEUX, maison de longévité. Fuller years with the people you love. A longevity method that follows you everywhere. Coming soon." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CADIEUX" />
     <meta property="og:title" content="CADIEUX · Time is the new luxury" />
@@ -27,7 +27,7 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
     <!-- Intro curtain -->
     <div class="intro" aria-hidden="true">
@@ -36,13 +36,13 @@
     </div>
 
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label">Read</span></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label" data-i18n="team.readShort">Read</span></div>
 
     <header class="nav" data-nav>
-      <a class="nav__brand" href="#top" aria-label="CADIEUX, back to top" data-logo="nav"></a>
+      <a class="nav__brand" href="#top" aria-label="CADIEUX, back to top" data-i18n-attr="aria-label=backTop" data-logo="nav"></a>
       <div class="nav__right">
-        <span class="nav__soon">Coming soon</span>
-        <a class="pill pill--light pill--sm nav__cta magnetic" href="#join"><span>Save my seat</span></a>
+        <span data-lang-switch="lang--nav"></span><span class="nav__soon" data-i18n="nav.soon">Coming soon</span>
+        <a class="pill pill--light pill--sm nav__cta magnetic" href="#join"><span data-i18n="signup.seat">Save my seat</span></a>
       </div>
     </header>
 
@@ -52,7 +52,7 @@
         <div class="hero__media">
           <picture>
             <source media="(max-width: 900px)" srcset="/img/hero-1200.webp" />
-            <img class="hero__img" src="/img/hero-2400.webp" alt="A lone figure at dusk before a still mountain lake that mirrors the peaks." fetchpriority="high" />
+            <img class="hero__img" src="/img/hero-2400.webp" data-i18n-attr="alt=alt.hero" alt="A lone figure at dusk before a still mountain lake that mirrors the peaks." fetchpriority="high" />
           </picture>
           <div class="hero__glow"></div>
           <div class="hero__shade"></div>
@@ -60,59 +60,59 @@
         <div class="hero__content wrap">
           <p class="eyebrow hero__eyebrow" data-hero-in>CADIEUX · Maison de longévité</p>
           <h1 class="hero__title">
-            <span class="line" data-hero-line>Time is the</span>
-            <span class="line" data-hero-line>new luxury.</span>
-            <span class="line line--it" data-hero-line><em>The art of living</em></span>
+            <span class="line" data-hero-line data-i18n="hero.title.1">Time is the</span>
+            <span class="line" data-hero-line data-i18n="hero.title.2">new luxury.</span>
+            <span class="line line--it" data-hero-line><em data-i18n="hero.title.3">The art of living</em></span>
           </h1>
-          <p class="hero__lead" data-hero-in>Fuller years with the people you love. A longevity method that follows you everywhere.</p>
+          <p class="hero__lead" data-hero-in data-i18n="hero.lead">Fuller years with the people you love. A longevity method that follows you everywhere.</p>
           <form class="signup" data-signup data-hero-in novalidate>
-            <label class="sr" for="email-hero">Your email address</label>
-            <input id="email-hero" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email address" required />
-            <button class="pill pill--light pill--chrome" type="submit"><span class="pill__ring" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__glow" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__label">Join the first circle</span><span class="pill__dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <label class="sr" for="email-hero" data-i18n="signup.email">Your email address</label>
+            <input id="email-hero" type="email" name="email" inputmode="email" autocomplete="email" data-i18n-attr="placeholder=signup.email" placeholder="Your email address" required />
+            <button class="pill pill--light pill--chrome" type="submit"><span class="pill__ring" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__glow" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__label" data-i18n="signup.join">Join the first circle</span><span class="pill__dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
             <div class="signup__done" aria-live="polite">
               <span class="signup__check"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8" /></svg></span>
-              <span class="signup__thanks"><em>Thank you. You’re in the first circle.</em><small>We’ll be in touch soon.</small></span>
+              <span class="signup__thanks"><em data-i18n="signup.thanks">Thank you. You’re in the first circle.</em><small data-i18n="signup.touch">We’ll be in touch soon.</small></span>
             </div>
           </form>
-          <p class="signup__note" data-hero-in>Be the first to hear when CADIEUX begins. No noise, just the good news.</p>
-          <p class="signup__consent" data-hero-in>By joining, you agree that CADIEUX may email you about its launch. Unsubscribe at any time. <a class="ulink" href="/privacy/">Privacy notice</a></p>
+          <p class="signup__note" data-hero-in data-i18n="signup.note">Be the first to hear when CADIEUX begins. No noise, just the good news.</p>
+          <p class="signup__consent" data-hero-in><span data-i18n="signup.consent">By joining, you agree that CADIEUX may email you about its launch. Unsubscribe at any time.</span> <a class="ulink" href="/privacy/" data-i18n="signup.privacy">Privacy notice</a></p>
           <p class="signup__error" role="alert"></p>
         </div>
         <div class="hero__foot wrap" data-hero-in>
-          <span>Longevity · Prevention · The art of living</span>
-          <a class="scroll-cue" href="#intro"><span>Scroll</span><i></i></a>
+          <span data-i18n="hero.foot">Longevity · Prevention · The art of living</span>
+          <a class="scroll-cue" href="#intro"><span data-i18n="scroll">Scroll</span><i></i></a>
         </div>
       </section>
 
       <!-- 02 Intro -->
       <section class="intro-s band" id="intro">
         <div class="wrap">
-          <div class="label" data-label><span>A better way</span><i class="rule"></i></div>
-          <p class="statement" data-scrub-words>
+          <div class="label" data-label><span data-i18n="label.better">A better way</span><i class="rule"></i></div>
+          <p class="statement" data-scrub-words data-i18n="statement">
             Most of us have a drawer of lab results we never really understood. <em>We think there’s a better way.</em>
           </p>
-          <p class="eyebrow muted" data-fade>It begins soon.</p>
+          <p class="eyebrow muted" data-fade data-i18n="begins">It begins soon.</p>
         </div>
       </section>
 
       <!-- 03 What is longevity -->
       <section class="what band">
         <div class="wrap">
-          <div class="label" data-label><span>What is longevity</span><i class="rule"></i></div>
+          <div class="label" data-label><span data-i18n="label.what">What is longevity</span><i class="rule"></i></div>
           <div class="what__grid">
             <figure class="what__fig">
               <div class="what__photo" data-reveal-photo>
-                <img src="/img/dance-1400.webp" srcset="/img/dance-800.webp 800w, /img/dance-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 40vw" alt="A dancer silhouetted against the sunset, holding a sheer scarf in the wind." loading="lazy" />
+                <img src="/img/dance-1400.webp" srcset="/img/dance-800.webp 800w, /img/dance-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 40vw" data-i18n-attr="alt=alt.dance" alt="A dancer silhouetted against the sunset, holding a sheer scarf in the wind." loading="lazy" />
               </div>
-              <figcaption class="fig" data-fade>Fig. 01 — The trip, the dance, the long lunch</figcaption>
+              <figcaption class="fig" data-fade data-i18n="fig1">Fig. 01 — The trip, the dance, the long lunch</figcaption>
             </figure>
             <div class="what__text">
-              <h2 class="h-xl" data-lines>Longevity is not about living forever. It’s the years you feel <em>strong, clear and fully present.</em></h2>
-              <p class="body-l" data-fade>The years you say yes to the trip, the dance, the long lunch with the people you love.</p>
-              <p class="body muted" data-fade>Much of it isn’t written in your genes. It’s written in your days: how you eat, move, sleep and rest, and who you share it all with.</p>
+              <h2 class="h-xl" data-lines data-i18n="what.title">Longevity is not about living forever. It’s the years you feel <em>strong, clear and fully present.</em></h2>
+              <p class="body-l" data-fade data-i18n="what.lead">The years you say yes to the trip, the dance, the long lunch with the people you love.</p>
+              <p class="body muted" data-fade data-i18n="what.body">Much of it isn’t written in your genes. It’s written in your days: how you eat, move, sleep and rest, and who you share it all with.</p>
               <i class="brass-rule" data-draw></i>
-              <blockquote class="quote" data-lines>“Longevity isn’t about adding more years to your life. <em>It’s about adding more life to your years.”</em></blockquote>
-              <p class="eyebrow stone" data-fade>It’s never too early, and never too late, to begin.</p>
+              <blockquote class="quote" data-lines data-i18n="what.quote">“Longevity isn’t about adding more years to your life. <em>It’s about adding more life to your years.”</em></blockquote>
+              <p class="eyebrow stone" data-fade data-i18n="what.begin">It’s never too early, and never too late, to begin.</p>
             </div>
           </div>
         </div>
@@ -121,12 +121,12 @@
       <!-- 04 Healthspan vs lifespan -->
       <section class="span band">
         <div class="wrap">
-          <div class="label" data-label><span>Healthspan vs lifespan</span><i class="rule"></i></div>
-          <h2 class="h-xxl" data-lines>Lifespan is how long you live.<br /><em>Healthspan is how long you live well.</em></h2>
+          <div class="label" data-label><span data-i18n="span.label">Healthspan vs lifespan</span><i class="rule"></i></div>
+          <h2 class="h-xxl" data-lines data-i18n="span.title">Lifespan is how long you live.<br /><em>Healthspan is how long you live well.</em></h2>
           <ol class="cols">
-            <li data-col><i class="rule"></i><span class="num">01</span><h3>The last century</h3><p>For most of the last century, medicine focused on the first. It added years to our lives, and that was a remarkable achievement. But many of those extra years are spent managing illness rather than enjoying life.</p></li>
-            <li data-col><i class="rule"></i><span class="num">02</span><h3>Longer, not better</h3><p>Today many of us live longer than ever, but not always better. The last chapter is too often spent unwell.</p></li>
-            <li data-col><i class="rule"></i><span class="num">03</span><h3>A different question</h3><p>Healthspan asks a different question. Not “how long?” but “how well, and for how long?”</p></li>
+            <li data-col><i class="rule"></i><span class="num">01</span><h3 data-i18n="span.c1.h">The last century</h3><p data-i18n="span.c1.p">For most of the last century, medicine focused on the first. It added years to our lives, and that was a remarkable achievement. But many of those extra years are spent managing illness rather than enjoying life.</p></li>
+            <li data-col><i class="rule"></i><span class="num">02</span><h3 data-i18n="span.c2.h">Longer, not better</h3><p data-i18n="span.c2.p">Today many of us live longer than ever, but not always better. The last chapter is too often spent unwell.</p></li>
+            <li data-col><i class="rule"></i><span class="num">03</span><h3 data-i18n="span.c3.h">A different question</h3><p data-i18n="span.c3.p">Healthspan asks a different question. Not “how long?” but “how well, and for how long?”</p></li>
           </ol>
         </div>
         <figure class="helix" data-helix>
@@ -148,15 +148,15 @@
             <circle class="helix__dot" r="8.8" />
             <circle class="helix__halo" r="8.8" />
           </svg>
-          <figcaption class="fig wrap" data-fade>Fig. 02 — Healthspan: the years you live well, held wide for longer.</figcaption>
+          <figcaption class="fig wrap" data-fade data-i18n="fig2">Fig. 02 — Healthspan: the years you live well, held wide for longer.</figcaption>
         </figure>
         <div class="wrap">
           <div class="span__quiet">
             <i class="rule rule--full" data-draw></i>
-            <p class="eyebrow stone" data-fade>And here is what surprises most people:</p>
+            <p class="eyebrow stone" data-fade data-i18n="span.surprise">And here is what surprises most people:</p>
             <div class="span__quiet-row">
-              <h2 class="h-xl" data-lines>Healthspan is built quietly, <em>long before anything feels wrong.</em></h2>
-              <p class="body-l soft" data-fade>The years when you feel fine are the years that matter most. That is where we begin.</p>
+              <h2 class="h-xl" data-lines data-i18n="span.quiet">Healthspan is built quietly, <em>long before anything feels wrong.</em></h2>
+              <p class="body-l soft" data-fade data-i18n="span.quiet.body">The years when you feel fine are the years that matter most. That is where we begin.</p>
             </div>
           </div>
         </div>
@@ -166,15 +166,15 @@
       <section class="reasons" data-light>
         <div class="reasons__sheet">
           <div class="wrap">
-            <div class="label label--ink" data-label><span>Longevity &amp; Prevention</span><i class="rule"></i></div>
+            <div class="label label--ink" data-label><span data-i18n="prev.label">Longevity &amp; Prevention</span><i class="rule"></i></div>
             <div class="reasons__head">
-              <h2 class="h-xl" data-lines>Health is nurtured <em>while we have it.</em></h2>
+              <h2 class="h-xl" data-lines data-i18n="prev.title">Health is nurtured <em>while we have it.</em></h2>
               <div class="reasons__copy">
-                <p data-fade>Behind every great plan is a body that carries it. That is why CADIEUX begins with one conviction: health is nurtured while we have it.</p>
-                <p class="soft" data-fade>Here, medicine, nutrition, movement, and recovery meet. At the center is you: your rhythm, your story, and what matters to you.</p>
+                <p data-fade data-i18n="prev.p1">Behind every great plan is a body that carries it. That is why CADIEUX begins with one conviction: health is nurtured while we have it.</p>
+                <p class="soft" data-fade data-i18n="prev.p2">Here, medicine, nutrition, movement, and recovery meet. At the center is you: your rhythm, your story, and what matters to you.</p>
               </div>
             </div>
-            <h3 class="reasons__sub" data-lines>Seven reasons <em>to come to us</em></h3>
+            <h3 class="reasons__sub" data-lines data-i18n="reasons.sub">Seven reasons <em>to come to us</em></h3>
             <ul class="reasons__grid" data-reasons></ul>
           </div>
         </div>
@@ -183,12 +183,12 @@
       <!-- 06 Team -->
       <section class="team" id="team">
         <div class="wrap">
-          <div class="label" data-label><span>The team</span><i class="rule"></i></div>
+          <div class="label" data-label><span data-i18n="team.label">The team</span><i class="rule"></i></div>
           <div class="team__head">
-            <h2 class="h-xl team__title" data-lines>A small team with one belief: <em>longevity should be for everyone.</em></h2>
+            <h2 class="h-xl team__title" data-lines data-i18n="team.title">A small team with one belief: <em>longevity should be for everyone.</em></h2>
             <p class="team__hint" data-fade>
               <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" /><path d="M11 7v8M7 11h8" /></svg>
-              <span class="hint-hover">Hover or tap a portrait to read their story</span><span class="hint-tap">Tap a portrait to read their story</span>
+              <span class="hint-hover" data-i18n="hint.hover">Hover or tap a portrait to read their story</span><span class="hint-tap" data-i18n="hint.tap">Tap a portrait to read their story</span>
             </p>
           </div>
           <div class="team__grid" data-team></div>
@@ -198,23 +198,23 @@
       <!-- 07 Invitation -->
       <section class="invite" id="join">
         <div class="invite__media">
-          <img src="/img/invite-2400.webp" srcset="/img/invite-1200.webp 1200w, /img/invite-2400.webp 2400w" sizes="100vw" alt="An infinity pool at dusk overlooking a mountain range." loading="lazy" />
+          <img src="/img/invite-2400.webp" srcset="/img/invite-1200.webp 1200w, /img/invite-2400.webp 2400w" sizes="100vw" data-i18n-attr="alt=alt.invite" alt="An infinity pool at dusk overlooking a mountain range." loading="lazy" />
           <div class="invite__shade"></div>
         </div>
         <div class="invite__content wrap">
-          <p class="eyebrow" data-fade>Coming soon</p>
-          <h2 class="invite__title" data-lines>Time is the new luxury.<br /><em>Leave your email, and we’ll save you a seat.</em></h2>
+          <p class="eyebrow" data-fade data-i18n="nav.soon">Coming soon</p>
+          <h2 class="invite__title" data-lines data-i18n="invite.title">Time is the new luxury.<br /><em>Leave your email, and we’ll save you a seat.</em></h2>
           <form class="signup signup--center" data-signup data-fade novalidate>
-            <label class="sr" for="email-join">Email</label>
-            <input id="email-join" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email" required />
-            <button class="pill pill--light pill--chrome" type="submit"><span class="pill__ring" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__glow" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__label">Save my seat</span><span class="pill__dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <label class="sr" for="email-join" data-i18n="signup.email.short">Email</label>
+            <input id="email-join" type="email" name="email" inputmode="email" autocomplete="email" data-i18n-attr="placeholder=signup.email.short" placeholder="Email" required />
+            <button class="pill pill--light pill--chrome" type="submit"><span class="pill__ring" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__glow" aria-hidden="true"><span class="pill__ring-light"></span></span><span class="pill__label" data-i18n="signup.seat">Save my seat</span><span class="pill__dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
             <div class="signup__done" aria-live="polite">
               <span class="signup__check"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8" /></svg></span>
-              <span class="signup__thanks"><em>Thank you. You’re in the first circle.</em><small>We’ll be in touch soon.</small></span>
+              <span class="signup__thanks"><em data-i18n="signup.thanks">Thank you. You’re in the first circle.</em><small data-i18n="signup.touch">We’ll be in touch soon.</small></span>
             </div>
           </form>
-          <p class="eyebrow stone invite__note" data-fade>No noise. One letter when we open, and nothing else.</p>
-          <p class="signup__consent signup__consent--center" data-fade>By leaving your email, you agree that CADIEUX may email you about its launch. Unsubscribe at any time. <a class="ulink" href="/privacy/">Privacy notice</a></p>
+          <p class="eyebrow stone invite__note" data-fade data-i18n="signup.note.join">No noise. One letter when we open, and nothing else.</p>
+          <p class="signup__consent signup__consent--center" data-fade><span data-i18n="signup.consent.join">By leaving your email, you agree that CADIEUX may email you about its launch. Unsubscribe at any time.</span> <a class="ulink" href="/privacy/" data-i18n="signup.privacy">Privacy notice</a></p>
           <p class="signup__error" role="alert"></p>
         </div>
       </section>
@@ -223,18 +223,18 @@
     <footer class="foot">
       <div class="wrap">
         <div class="foot__top">
-          <a class="foot__brand" href="#top" aria-label="CADIEUX, back to top" data-logo="foot"></a>
-          <p class="foot__about">Physician-led preventive health.<br />Belgrade · Vienna · Online</p>
-          <nav class="foot__links" aria-label="Social">
+          <a class="foot__brand" href="#top" aria-label="CADIEUX, back to top" data-i18n-attr="aria-label=backTop" data-logo="foot"></a>
+          <p class="foot__about"><span data-i18n="foot.about.1">Physician-led preventive health.</span><br /><span data-i18n="foot.about.2">Belgrade · Vienna · Online</span></p>
+          <nav class="foot__links" aria-label="Social" data-i18n-attr="aria-label=social">
             <a class="ulink" href="#" data-soon>Instagram</a><span>·</span>
             <a class="ulink" href="#" data-soon>LinkedIn</a><span>·</span>
-            <a class="ulink" href="#" data-soon>Contact</a>
+            <a class="ulink" href="#" data-soon data-i18n="foot.contact">Contact</a>
           </nav>
         </div>
         <i class="rule rule--full" data-draw></i>
         <div class="foot__bottom">
-          <span>© 2026 CADIEUX. All rights reserved.</span>
-          <span class="foot__legal"><a class="ulink" href="/privacy/">Privacy</a><span>·</span><a class="ulink" href="/imprint/">Imprint</a><span>·</span><span class="langs"><b>EN</b> / <span title="Coming soon">SR</span> / <span title="Coming soon">RU</span></span></span>
+          <span data-i18n="foot.rights">© 2026 CADIEUX. All rights reserved.</span>
+          <span class="foot__legal"><a class="ulink" href="/privacy/" data-i18n="foot.privacy">Privacy</a><span>·</span><a class="ulink" href="/imprint/" data-i18n="foot.imprint">Imprint</a><span>·</span><span data-lang-switch="lang--foot"></span></span>
         </div>
         <div class="foot__mark" data-logo="mark" aria-hidden="true"></div>
       </div>
@@ -244,13 +244,13 @@
     <div class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
       <div class="sheet__bar">
         <span class="sheet__brand" data-logo="sheet"></span>
-        <button class="sheet__close" type="button" aria-label="Close" data-sheet-close><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg></button>
+        <button class="sheet__close" type="button" aria-label="Close" data-i18n-attr="aria-label=team.close" data-sheet-close><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg></button>
       </div>
       <div class="sheet__scroll" data-lenis-prevent>
         <div class="sheet__body" data-sheet-body></div>
       </div>
       <div class="sheet__fade" aria-hidden="true"></div>
-      <nav class="sheet__nav" aria-label="Team members">
+      <nav class="sheet__nav" aria-label="Team members" data-i18n-attr="aria-label=team.members">
         <button type="button" data-sheet-prev><span aria-hidden="true">←</span> <b></b></button>
         <span class="sheet__count"></span>
         <button type="button" data-sheet-next><b></b> <span aria-hidden="true">→</span></button>

@@ -11,13 +11,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="legal-page">
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
     <header class="nav is-scrolled" data-nav>
-      <a class="nav__brand" href="/" aria-label="CADIEUX, home" data-logo="nav"></a>
-      <div class="nav__right"><a class="legal__back ulink" href="/">Back to CADIEUX</a></div>
+      <a class="nav__brand" href="/" aria-label="CADIEUX, home" data-i18n-attr="aria-label=home" data-logo="nav"></a>
+      <div class="nav__right"><span data-lang-switch="lang--nav"></span><a class="legal__back ulink" href="/" data-i18n="legal.back">Back to CADIEUX</a></div>
     </header>
     <main id="main" class="legal">
       <div class="wrap legal__wrap">
+        <p class="legal__note" role="note" data-legal-note hidden></p>
         <p class="legal__draft" role="note"><b>Draft.</b> This text is a placeholder for review. The final wording will come from CADIEUX’s legal counsel. Items in [brackets] still need to be filled in.</p>
         <p class="eyebrow stone">Legal</p>
         <h1 class="legal__title">Imprint <em>&amp; legal notice</em></h1>
@@ -61,8 +62,8 @@
       <div class="wrap">
         <i class="rule rule--full"></i>
         <div class="foot__bottom">
-          <span>© 2026 CADIEUX. All rights reserved.</span>
-          <span class="foot__legal"><a class="ulink" href="/privacy/">Privacy</a><span>·</span><a class="ulink" href="/imprint/">Imprint</a></span>
+          <span data-i18n="foot.rights">© 2026 CADIEUX. All rights reserved.</span>
+          <span class="foot__legal"><a class="ulink" href="/privacy/" data-i18n="foot.privacy">Privacy</a><span>·</span><a class="ulink" href="/imprint/" data-i18n="foot.imprint">Imprint</a></span>
         </div>
       </div>
     </footer>

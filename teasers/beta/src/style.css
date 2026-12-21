@@ -13,8 +13,8 @@
   --mist: #e3e1e0;
   --white: #e3e1e0;
 
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --sans: "Kumbh Sans Variable", "Kumbh Sans", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Kumbh Sans Variable", "Kumbh Sans", "Manrope Variable", system-ui, sans-serif;
 
   --pad: clamp(22px, 3.9vw, 56px);
   --max: 1440px;
@@ -541,7 +541,7 @@ html.is-loading body { overflow: hidden; }
 .invite__media { position: absolute; inset: 0; overflow: hidden; }
 .invite__media img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; object-position: 50% 40%; will-change: transform; }
 .invite__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 12 15 / 0.15) 0%, rgb(11 12 15 / 0.35) 40%, rgb(11 12 15 / 0.7) 60%, rgb(11 12 15 / 0.95) 100%); }
-.invite__content { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding-bottom: clamp(140px, 21vh, 200px); }
+.invite__content { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-bottom: clamp(140px, 21vh, 200px); }
 .invite__content .eyebrow { margin-bottom: 20px; }
 .invite__title { font-size: clamp(40px, 4.45vw, 64px); margin-bottom: 52px; }
 .signup--center { margin: 0 auto; }
@@ -724,3 +724,27 @@ html.is-loading body { overflow: hidden; }
 .foot--legal { padding-top: 0; }
 .foot--legal .rule { background: rgb(227 225 224 / 0.3); }
 @media (max-width: 640px) { .legal__list > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- language switch: three quiet letters ---------- */
+.lang { display: inline-flex; align-items: center; gap: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; line-height: 1; }
+.lang a, .lang span { position: relative; padding: 6px 0; opacity: 0.42; transition: opacity 0.4s var(--ease); }
+.lang a:hover, .lang a:focus-visible { opacity: 0.9; }
+.lang .lang__on { opacity: 1; }
+.lang .lang__on::after { content: ""; position: absolute; left: 0; right: 0.16em; bottom: 1px; height: 1px; background: var(--brass); }
+.lang--nav { margin-right: 32px; transition: opacity 0.5s, color 0.6s var(--ease); }
+.nav.on-light .lang--nav { color: var(--ink); }
+.nav__soon { min-width: 172px; text-align: right; }
+.foot__legal .lang { margin-left: 4px; font-size: 11px; }
+.legal__note { font-size: 13px; line-height: 1.5; opacity: 0.7; margin-bottom: 18px; }
+@media (max-width: 900px) {
+  /* on phones the switch takes the place of "Coming soon" */
+  .nav__soon { display: none; }
+  .lang--nav { margin-right: 0; }
+  .nav.show-cta .lang--nav { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 900px) { .legal-page .lang--nav { margin-right: 20px; } }
+@media (max-width: 420px) {
+  /* legal pages: the logo already links home, keep the bar to logo + language */
+  .legal-page .legal__back { display: none; }
+  .legal-page .lang--nav { margin-right: 0; }
+}

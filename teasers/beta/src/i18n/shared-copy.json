@@ -1,0 +1,465 @@
+{
+ "_about": "Shared EN/SR/RU copy for both CADIEUX teasers. Serbian in Latin script. Keyed by id; each entry has en, sr, ru. Beta thread wrote team, reasons, hero, signup, consent, nav/footer; alpha thread adds the other stakeholder sections. Re-read and merge before writing; never overwrite the other thread's entries. Translations are Claude drafts, to be checked by a native speaker.",
+ "team_order": [
+  "maja-babic",
+  "jovana-babic",
+  "gabrielle-laramee",
+  "dzihan-abazovic",
+  "ivan-petrov",
+  "ivaylo-yanev",
+  "strahil-hadzhiev",
+  "predrag-daskalovic"
+ ],
+ "strings": {
+  "hero.eyebrow": {
+   "en": "CADIEUX · Maison de longévité",
+   "sr": "CADIEUX · Maison de longévité",
+   "ru": "CADIEUX · Maison de longévité"
+  },
+  "hero.title.1": {
+   "en": "Time is the",
+   "sr": "Vreme je",
+   "ru": "Время — это"
+  },
+  "hero.title.2": {
+   "en": "new luxury.",
+   "sr": "novi luksuz.",
+   "ru": "новая роскошь."
+  },
+  "hero.title.3": {
+   "en": "The art of living",
+   "sr": "Umetnost življenja",
+   "ru": "Искусство жить"
+  },
+  "hero.title.full": {
+   "en": "Time is the new luxury.",
+   "sr": "Vreme je novi luksuz.",
+   "ru": "Время — это новая роскошь."
+  },
+  "hero.lead": {
+   "en": "Fuller years with the people you love. A longevity method that follows you everywhere.",
+   "sr": "Ispunjenije godine sa ljudima koje volite. Metod dugovečnosti koji vas prati svuda.",
+   "ru": "Более полные годы рядом с теми, кого вы любите. Метод долголетия, который всегда с вами."
+  },
+  "hero.foot": {
+   "en": "Longevity · Prevention · The art of living",
+   "sr": "Dugovečnost · Prevencija · Umetnost življenja",
+   "ru": "Долголетие · Профилактика · Искусство жить"
+  },
+  "signup.email": {
+   "en": "Your email address",
+   "sr": "Vaš imejl",
+   "ru": "Ваш e-mail"
+  },
+  "signup.email.short": {
+   "en": "Email",
+   "sr": "Imejl",
+   "ru": "E-mail"
+  },
+  "signup.join": {
+   "en": "Join the first circle",
+   "sr": "Pridružite se prvom krugu",
+   "ru": "Войти в первый круг"
+  },
+  "signup.seat": {
+   "en": "Save my seat",
+   "sr": "Sačuvajte mi mesto",
+   "ru": "Забронировать место"
+  },
+  "signup.thanks": {
+   "en": "Thank you. You’re in the first circle.",
+   "sr": "Hvala vam. Sada ste u prvom krugu.",
+   "ru": "Спасибо. Теперь вы в первом круге."
+  },
+  "signup.touch": {
+   "en": "We’ll be in touch soon.",
+   "sr": "Javićemo vam se uskoro.",
+   "ru": "Мы скоро с вами свяжемся."
+  },
+  "signup.note": {
+   "en": "Be the first to hear when CADIEUX begins. No noise, just the good news.",
+   "sr": "Saznajte prvi kada CADIEUX počne. Bez buke, samo dobre vesti.",
+   "ru": "Узнайте первыми, когда CADIEUX откроется. Без лишнего шума, только хорошие новости."
+  },
+  "signup.note.join": {
+   "en": "No noise. One letter when we open, and nothing else.",
+   "sr": "Bez buke. Jedno pismo kada otvorimo, i ništa više.",
+   "ru": "Без лишнего шума. Одно письмо, когда мы откроемся, и ничего больше."
+  },
+  "signup.consent": {
+   "en": "By joining, you agree that CADIEUX may email you about its launch. Unsubscribe at any time.",
+   "sr": "Prijavom pristajete da vam CADIEUX šalje imejlove o svom pokretanju. Možete se odjaviti u bilo kom trenutku.",
+   "ru": "Подписываясь, вы соглашаетесь получать от CADIEUX письма о его запуске. Отписаться можно в любой момент."
+  },
+  "signup.consent.join": {
+   "en": "By leaving your email, you agree that CADIEUX may email you about its launch. Unsubscribe at any time.",
+   "sr": "Ostavljanjem imejl adrese pristajete da vam CADIEUX šalje imejlove o svom pokretanju. Možete se odjaviti u bilo kom trenutku.",
+   "ru": "Оставляя адрес электронной почты, вы соглашаетесь получать от CADIEUX письма о его запуске. Отписаться можно в любой момент."
+  },
+  "signup.privacy": {
+   "en": "Privacy notice",
+   "sr": "Obaveštenje o privatnosti",
+   "ru": "Уведомление о конфиденциальности"
+  },
+  "signup.error": {
+   "en": "Please enter a valid email address.",
+   "sr": "Unesite ispravnu imejl adresu.",
+   "ru": "Введите корректный адрес электронной почты."
+  },
+  "nav.soon": {
+   "en": "Coming soon",
+   "sr": "Uskoro",
+   "ru": "Скоро"
+  },
+  "foot.about.1": {
+   "en": "Physician-led preventive health.",
+   "sr": "Preventivno zdravlje koje vode lekari.",
+   "ru": "Профилактическая медицина под руководством врачей."
+  },
+  "foot.about.2": {
+   "en": "Belgrade · Vienna · Online",
+   "sr": "Beograd · Beč · Onlajn",
+   "ru": "Белград · Вена · Онлайн"
+  },
+  "foot.contact": {
+   "en": "Contact",
+   "sr": "Kontakt",
+   "ru": "Контакты"
+  },
+  "foot.rights": {
+   "en": "© 2026 CADIEUX. All rights reserved.",
+   "sr": "© 2026 CADIEUX. Sva prava zadržana.",
+   "ru": "© 2026 CADIEUX. Все права защищены."
+  },
+  "foot.privacy": {
+   "en": "Privacy",
+   "sr": "Privatnost",
+   "ru": "Конфиденциальность"
+  },
+  "foot.imprint": {
+   "en": "Imprint",
+   "sr": "Impresum",
+   "ru": "Выходные данные"
+  },
+  "foot.soon": {
+   "en": "Coming soon, with the full website.",
+   "sr": "Uskoro, zajedno sa celim sajtom.",
+   "ru": "Скоро, вместе с полной версией сайта."
+  },
+  "lang.label": {
+   "en": "Language",
+   "sr": "Jezik",
+   "ru": "Язык"
+  },
+  "reasons.title": {
+   "en": "Seven reasons to come to us",
+   "sr": "Sedam razloga da dođete kod nas",
+   "ru": "Семь причин прийти к нам"
+  },
+  "reason.longevity.name": {
+   "en": "Longevity",
+   "sr": "Dugovečnost",
+   "ru": "Долголетие"
+  },
+  "reason.longevity.line": {
+   "en": "When you want every year to hold more life.",
+   "sr": "Kada želite da svaka godina nosi više života.",
+   "ru": "Когда вы хотите, чтобы в каждом году было больше жизни."
+  },
+  "reason.prevention.name": {
+   "en": "Prevention",
+   "sr": "Prevencija",
+   "ru": "Профилактика"
+  },
+  "reason.prevention.line": {
+   "en": "When you want to be one step ahead.",
+   "sr": "Kada želite da budete korak ispred.",
+   "ru": "Когда вы хотите быть на шаг впереди."
+  },
+  "reason.metabolic.name": {
+   "en": "Metabolic Balance",
+   "sr": "Metabolički balans",
+   "ru": "Метаболический баланс"
+  },
+  "reason.metabolic.line": {
+   "en": "When you want lightness in your body and energy all day.",
+   "sr": "Kada želite lakoću u telu i energiju tokom celog dana.",
+   "ru": "Когда вы хотите лёгкости в теле и энергии на весь день."
+  },
+  "reason.women.name": {
+   "en": "Women’s Health",
+   "sr": "Zdravlje žena",
+   "ru": "Женское здоровье"
+  },
+  "reason.women.line": {
+   "en": "When you want to feel like yourself at every stage of life.",
+   "sr": "Kada želite da se osećate kao svoja u svakoj fazi života.",
+   "ru": "Когда вы хотите чувствовать себя собой на каждом этапе жизни."
+  },
+  "reason.sleep.name": {
+   "en": "Sleep & Recovery",
+   "sr": "San i oporavak",
+   "ru": "Сон и восстановление"
+  },
+  "reason.sleep.line": {
+   "en": "When you want to wake up rested.",
+   "sr": "Kada želite da se budite odmorni.",
+   "ru": "Когда вы хотите просыпаться отдохнувшими."
+  },
+  "reason.strength.name": {
+   "en": "Strength & Movement",
+   "sr": "Snaga i pokret",
+   "ru": "Сила и движение"
+  },
+  "reason.strength.line": {
+   "en": "When you want a body that keeps up with your plans.",
+   "sr": "Kada želite telo koje prati vaše planove.",
+   "ru": "Когда вы хотите, чтобы тело успевало за вашими планами."
+  },
+  "reason.leaders.name": {
+   "en": "Leaders & Teams",
+   "sr": "Lideri i timovi",
+   "ru": "Лидеры и команды"
+  },
+  "reason.leaders.line": {
+   "en": "When your energy moves others, too.",
+   "sr": "Kada vaša energija pokreće i druge.",
+   "ru": "Когда ваша энергия вдохновляет и других."
+  },
+  "team.soon": {
+   "en": "Portrait coming soon",
+   "sr": "Portret uskoro",
+   "ru": "Портрет скоро появится"
+  },
+  "team.read": {
+   "en": "Read story",
+   "sr": "Pročitajte priču",
+   "ru": "Читать историю"
+  },
+  "team.readShort": {
+   "en": "Read",
+   "sr": "Čitaj",
+   "ru": "Читать"
+  },
+  "team.portraitOf": {
+   "en": "Portrait of {name}",
+   "sr": "Portret: {name}",
+   "ru": "Портрет: {name}"
+  },
+  "team.close": {
+   "en": "Close",
+   "sr": "Zatvori",
+   "ru": "Закрыть"
+  },
+  "team.members": {
+   "en": "Team members",
+   "sr": "Članovi tima",
+   "ru": "Члены команды"
+  },
+  "member.maja-babic.name": {
+   "en": "Maja Babić, MSc",
+   "sr": "Maja Babić, MSc",
+   "ru": "Майя Бабич, MSc"
+  },
+  "member.maja-babic.role": {
+   "en": "Founder and Chairman",
+   "sr": "Osnivačica i predsednica",
+   "ru": "Основательница и председатель"
+  },
+  "member.maja-babic.quote": {
+   "en": "You don’t fix one habit. You fix the day around it.",
+   "sr": "Ne menjate jednu naviku. Menjate dan oko nje.",
+   "ru": "Меняют не одну привычку. Меняют день вокруг неё."
+  },
+  "member.maja-babic.bio.1": {
+   "en": "Maja holds a Master’s degree in Food Technology. She spent almost twenty years in marketing, which means she knows exactly what is in our food, and exactly why we buy it anyway. In 2013 she discovered lifestyle medicine and the idea that health is shaped not only by what we eat, but by how we move, sleep, handle stress and connect with others. She went on to train as a Health & Wellness Coach at Mayo Clinic, studied at Harvard Medical School Executive Education, and completed the American College of Lifestyle Medicine’s Food as Medicine and Food for Longevity programmes. In 2023 she created the MAJAMAYO method, which today is at the heart of CADIEUX.",
+   "sr": "Maja je master inženjer prehrambene tehnologije. Skoro dvadeset godina provela je u marketingu, pa tačno zna šta se nalazi u našoj hrani i tačno zašto je ipak kupujemo. Godine 2013. otkrila je medicinu životnog stila i ideju da zdravlje ne oblikuje samo ono što jedemo, već i to kako se krećemo, spavamo, nosimo sa stresom i povezujemo sa drugima. Zatim se obučila za Health & Wellness Coach na klinici Mayo, pohađala Harvard Medical School Executive Education i završila programe Food as Medicine i Food for Longevity američkog koledža za medicinu životnog stila (American College of Lifestyle Medicine). Godine 2023. stvorila je metod MAJAMAYO, koji je danas u samom srcu CADIEUX-a.",
+   "ru": "У Майи степень магистра в области пищевых технологий. Почти двадцать лет она проработала в маркетинге, поэтому точно знает, что входит в нашу еду и почему мы всё равно её покупаем. В 2013 году она открыла для себя медицину образа жизни и идею о том, что здоровье формирует не только то, что мы едим, но и то, как мы двигаемся, спим, справляемся со стрессом и общаемся с другими. Затем она прошла подготовку как Health & Wellness Coach в клинике Мэйо, училась в Harvard Medical School Executive Education и окончила программы Food as Medicine и Food for Longevity Американского колледжа медицины образа жизни. В 2023 году она создала метод MAJAMAYO, который сегодня лежит в основе CADIEUX."
+  },
+  "member.maja-babic.bio.2": {
+   "en": "At CADIEUX, she brings this rare mix of science and real-life understanding to her mission of changing the way the world thinks about ageing and health. She believes you don’t fix one habit, you fix the day around it, and that people change when something becomes part of their day, not when someone lectures them about it. For Maja, longevity is not about one test and a piece of paper left in a drawer, but about a method that follows you home and stays with you. Her vision is a brand that is both luxurious and for everyone, so that more people can enjoy more good years with the people they love.",
+   "sr": "U CADIEUX ovu retku kombinaciju nauke i razumevanja stvarnog života unosi u svoju misiju da promeni način na koji svet razmišlja o starenju i zdravlju. Veruje da se ne menja jedna navika, već dan oko nje, i da se ljudi menjaju kada nešto postane deo njihovog dana, a ne kada im neko drži predavanje. Za Maju dugovečnost nije jedan test i papir zaboravljen u fioci, već metod koji vas prati kući i ostaje sa vama. Njena vizija je brend koji je istovremeno luksuzan i za svakoga, kako bi što više ljudi uživalo u što više dobrih godina sa onima koje vole.",
+   "ru": "В CADIEUX она привносит это редкое сочетание науки и понимания реальной жизни в свою миссию: изменить то, как мир думает о старении и здоровье. Она уверена, что меняют не одну привычку, а день вокруг неё, и что люди меняются, когда что-то становится частью их дня, а не когда им читают нотации. Для Майи долголетие — это не один анализ и листок бумаги, забытый в ящике, а метод, который идёт с вами домой и остаётся с вами. Её видение — бренд одновременно роскошный и доступный каждому, чтобы как можно больше людей прожили как можно больше хороших лет рядом с теми, кого они любят."
+  },
+  "member.jovana-babic.name": {
+   "en": "Jovana Babić",
+   "sr": "Jovana Babić",
+   "ru": "Йована Бабич"
+  },
+  "member.jovana-babic.role": {
+   "en": "CEO",
+   "sr": "Izvršna direktorka",
+   "ru": "Генеральный директор"
+  },
+  "member.jovana-babic.quote": {
+   "en": "Living well should feel less like an effort and more like who we are.",
+   "sr": "Dobar život treba da bude manje napor, a više ono što jesmo.",
+   "ru": "Жить хорошо должно быть не усилием, а частью того, кто мы есть."
+  },
+  "member.jovana-babic.bio.1": {
+   "en": "Jovana holds a Bachelor of Science in Psychology and a Master’s degree in Research and Experimental Psychology from San José State University. Her work is grounded in behavioural science: how habits form, why they fade, and what helps people stay with a change over time. Her training as a researcher taught her to ask one simple question of every idea: does it actually work? It also showed her something most health advice overlooks: knowing what is good for us and actually doing it are two very different things.",
+   "sr": "Jovana je diplomirala psihologiju i stekla master iz istraživačke i eksperimentalne psihologije na Državnom univerzitetu San Hose (San José State University). Njen rad počiva na bihejvioralnoj nauci: kako navike nastaju, zašto blede i šta pomaže ljudima da istraju u promeni. Istraživačko obrazovanje naučilo ju je da svakoj ideji postavi jedno jednostavno pitanje: da li zaista funkcioniše? Pokazalo joj je i nešto što većina zdravstvenih saveta zanemaruje: znati šta je dobro za nas i to zaista raditi dve su veoma različite stvari.",
+   "ru": "Йована получила степень бакалавра психологии и магистра исследовательской и экспериментальной психологии в Университете штата Сан-Хосе. Её работа опирается на поведенческую науку: как формируются привычки, почему они угасают и что помогает людям сохранять перемены со временем. Опыт исследователя научил её задавать каждой идее один простой вопрос: это действительно работает? И показал то, что упускают большинство советов о здоровье: знать, что для нас полезно, и действительно это делать — две совершенно разные вещи."
+  },
+  "member.jovana-babic.bio.2": {
+   "en": "At CADIEUX, Jovana is driven by a simple belief: a long, healthy life should not depend on luck, wealth or waiting until something goes wrong. The science behind it is already well established. What has been missing is a way to make it part of ordinary life, and to begin long before it feels urgent. She sees CADIEUX as that bridge between knowing and living: a method rooted in evidence, a community that keeps people going, and steady guidance that stays with them long after the first assessment. Her hope is that one day, living well will feel less like an effort and more like who we are.",
+   "sr": "U CADIEUX Jovanu pokreće jednostavno uverenje: dug i zdrav život ne bi trebalo da zavisi od sreće, bogatstva ili čekanja da nešto pođe po zlu. Nauka iza toga već je dobro utemeljena. Ono što je nedostajalo jeste način da ona postane deo svakodnevnog života i da se počne mnogo pre nego što postane hitno. CADIEUX vidi kao most između znanja i življenja: metod zasnovan na dokazima, zajednicu koja ljude drži na putu i postojanu podršku koja ostaje sa njima dugo posle prve procene. Nada se da će jednog dana dobar život biti manje napor, a više ono što jesmo.",
+   "ru": "В CADIEUX Йовану ведёт простое убеждение: долгая и здоровая жизнь не должна зависеть от удачи, богатства или ожидания, пока что-то пойдёт не так. Наука, стоящая за этим, уже хорошо изучена. Не хватало способа сделать её частью обычной жизни и начать задолго до того, как это станет срочным. Она видит CADIEUX как мост между знанием и жизнью: метод, основанный на доказательствах, сообщество, которое поддерживает, и постоянное сопровождение, которое остаётся с человеком надолго после первой оценки. Она надеется, что однажды жить хорошо станет не усилием, а частью того, кто мы есть."
+  },
+  "member.gabrielle-laramee.name": {
+   "en": "Gabrielle Laramée",
+   "sr": "Gabrielle Laramée",
+   "ru": "Габриэль Ларами"
+  },
+  "member.gabrielle-laramee.role": {
+   "en": "COO",
+   "sr": "Operativna direktorka",
+   "ru": "Операционный директор"
+  },
+  "member.gabrielle-laramee.quote": {
+   "en": "Taking care of ourselves should never mean putting life on hold.",
+   "sr": "Briga o sebi nikada ne bi trebalo da znači stavljanje života na čekanje.",
+   "ru": "Заботиться о себе никогда не должно означать ставить жизнь на паузу."
+  },
+  "member.gabrielle-laramee.bio.1": {
+   "en": "Gabrielle holds a Bachelor’s degree in Social Science – Criminology from the University of Montreal. Her professional journey has been shaped by a genuine interest in people, human behaviour, and the many ways we can support one another. With experience in social services and people management, she has always been drawn to work that makes a meaningful difference in people’s lives.",
+   "sr": "Gabrielle je diplomirala društvene nauke, smer kriminologija, na Univerzitetu u Montrealu. Njen profesionalni put oblikovalo je iskreno interesovanje za ljude, ljudsko ponašanje i brojne načine na koje možemo da podržimo jedni druge. Sa iskustvom u socijalnim službama i upravljanju ljudima, oduvek su je privlačili poslovi koji čine stvarnu razliku u životima ljudi.",
+   "ru": "Габриэль получила степень бакалавра социальных наук по специальности «криминология» в Монреальском университете. Её профессиональный путь сформировал искренний интерес к людям, человеческому поведению и множеству способов поддерживать друг друга. Имея опыт в социальных службах и управлении людьми, она всегда стремилась к работе, которая по-настоящему меняет жизнь людей."
+  },
+  "member.gabrielle-laramee.bio.2": {
+   "en": "At CADIEUX, she brings this people-centred perspective to her passion for redefining how we approach health and longevity. She believes that taking care of ourselves should never mean putting life on hold or giving up the things that bring us joy. For Gabrielle, longevity is about feeling good, staying curious, enjoying meaningful experiences, and having the health to make the most of life. Her vision is to make longevity more accessible and naturally integrated into everyday life, so that living well becomes something we enjoy, not something we feel obligated to do.",
+   "sr": "U CADIEUX ovaj pogled usmeren na ljude unosi u svoju strast da iznova definiše kako pristupamo zdravlju i dugovečnosti. Veruje da briga o sebi nikada ne bi trebalo da znači stavljanje života na čekanje ili odricanje od stvari koje nam donose radost. Za Gabrielle dugovečnost znači osećati se dobro, ostati radoznao, uživati u iskustvima koja nešto znače i imati zdravlja da se iz života izvuče najviše. Njena vizija je da dugovečnost postane dostupnija i prirodno uklopljena u svakodnevicu, kako bi dobar život bio nešto u čemu uživamo, a ne nešto što osećamo kao obavezu.",
+   "ru": "В CADIEUX она привносит этот человекоориентированный взгляд в своё стремление переосмыслить подход к здоровью и долголетию. Она уверена, что забота о себе никогда не должна означать ставить жизнь на паузу или отказываться от того, что приносит радость. Для Габриэль долголетие — это хорошее самочувствие, любопытство, значимые впечатления и здоровье, позволяющее взять от жизни максимум. Её цель — сделать долголетие доступнее и естественной частью повседневности, чтобы жить хорошо стало удовольствием, а не обязанностью."
+  },
+  "member.dzihan-abazovic.name": {
+   "en": "Dr. Dzihan Abazović",
+   "sr": "Dr Džihan Abazović",
+   "ru": "Д-р Джихан Абазович"
+  },
+  "member.dzihan-abazovic.role": {
+   "en": "Medical Director",
+   "sr": "Medicinski direktor",
+   "ru": "Медицинский директор"
+  },
+  "member.dzihan-abazovic.quote": {
+   "en": "From treating illness to understanding the body.",
+   "sr": "Od lečenja bolesti do razumevanja tela.",
+   "ru": "От лечения болезней к пониманию тела."
+  },
+  "member.dzihan-abazovic.bio.1": {
+   "en": "Dr. Dzihan Abazović is an international physician, healthcare innovator, and expert in regenerative medicine, cellular therapies, and longevity. With a background in emergency medicine and extensive experience in advancing modern healthcare, he has dedicated his career to exploring new ways to improve human health, recovery, and quality of life. As President of the Global Regenerative Academy and a board member of the Regenerative Medicine Orthopedic Society, he plays an active role in advancing medical education and bringing innovative healthcare approaches to an international audience. His work has been shared through scientific publications and speaking engagements at leading academic and medical events worldwide.",
+   "sr": "Dr Džihan Abazović je lekar sa međunarodnom karijerom, inovator u zdravstvu i stručnjak za regenerativnu medicinu, ćelijske terapije i dugovečnost. Sa iskustvom u urgentnoj medicini i dugogodišnjim radom na unapređenju savremenog zdravstva, karijeru je posvetio istraživanju novih načina da se poboljšaju zdravlje, oporavak i kvalitet života. Kao predsednik Global Regenerative Academy i član upravnog odbora Regenerative Medicine Orthopedic Society, aktivno doprinosi razvoju medicinskog obrazovanja i približava inovativne pristupe zdravstvu međunarodnoj publici. Njegov rad predstavljen je u naučnim publikacijama i na predavanjima na vodećim akademskim i medicinskim skupovima širom sveta.",
+   "ru": "Д-р Джихан Абазович — врач с международной практикой, новатор в здравоохранении и эксперт в области регенеративной медицины, клеточной терапии и долголетия. Имея опыт в неотложной медицине и многолетнюю работу по развитию современного здравоохранения, он посвятил карьеру поиску новых способов улучшить здоровье, восстановление и качество жизни. Как президент Global Regenerative Academy и член правления Regenerative Medicine Orthopedic Society, он активно развивает медицинское образование и знакомит международную аудиторию с инновационными подходами в медицине. Его работа представлена в научных публикациях и выступлениях на ведущих академических и медицинских мероприятиях по всему миру."
+  },
+  "member.dzihan-abazovic.bio.2": {
+   "en": "At CADIEUX, he brings together medical expertise and a forward-thinking approach to longevity. He believes the future of healthcare lies in moving beyond treating illness towards understanding the body, supporting its natural potential, and helping people live healthier, longer, and more fulfilling lives.",
+   "sr": "U CADIEUX spaja medicinsku stručnost sa vizionarskim pristupom dugovečnosti. Veruje da je budućnost zdravstva u tome da se sa lečenja bolesti pređe na razumevanje tela, podršku njegovom prirodnom potencijalu i pomoć ljudima da žive zdravije, duže i ispunjenije.",
+   "ru": "В CADIEUX он объединяет медицинский опыт и дальновидный подход к долголетию. Он убеждён, что будущее здравоохранения — в переходе от лечения болезней к пониманию тела, поддержке его естественного потенциала и помощи людям жить здоровее, дольше и полнее."
+  },
+  "member.ivan-petrov.name": {
+   "en": "Ivan Petrov",
+   "sr": "Ivan Petrov",
+   "ru": "Иван Петров"
+  },
+  "member.ivan-petrov.role": {
+   "en": "Technology & Architecture",
+   "sr": "Tehnologija i arhitektura",
+   "ru": "Технологии и архитектура"
+  },
+  "member.ivan-petrov.quote": {
+   "en": "Small decisions, made early, compound over decades.",
+   "sr": "Male odluke, donete rano, rastu decenijama.",
+   "ru": "Небольшие решения, принятые рано, складываются в десятилетия."
+  },
+  "member.ivan-petrov.bio.1": {
+   "en": "Ivan is an engineering leader who has built technology at scale. As Senior Vice President of Engineering at Paysafe, one of Europe’s leading payments groups, he led the teams behind platforms that millions of people rely on every day, where security, reliability and privacy are never optional. He is also one of the early backers of CADIEUX.",
+   "sr": "Ivan je inženjerski lider koji je gradio tehnologiju u velikim razmerama. Kao viši potpredsednik za inženjering u kompaniji Paysafe, jednoj od vodećih evropskih platnih grupa, vodio je timove koji stoje iza platformi na koje se milioni ljudi oslanjaju svakog dana, gde bezbednost, pouzdanost i privatnost nikada nisu opcija. On je i jedan od prvih podržavalaca CADIEUX-a.",
+   "ru": "Иван — инженерный руководитель, создававший технологии в больших масштабах. Как старший вице-президент по инжинирингу в Paysafe, одной из ведущих платёжных групп Европы, он руководил командами, стоящими за платформами, на которые каждый день полагаются миллионы людей и где безопасность, надёжность и конфиденциальность никогда не бывают опцией. Он также один из первых, кто поддержал CADIEUX."
+  },
+  "member.ivan-petrov.bio.2": {
+   "en": "Ivan sees longevity the way he sees great systems: small, consistent decisions, made early, that compound over decades. He believes your health data deserves at least the protection we already expect for our money, and that a method like CADIEUX only works when the technology behind it is invisible, secure and always there when you need it. At CADIEUX he leads the architecture and infrastructure of the platform, so that the years you invest in your health are built on something that lasts.",
+   "sr": "Ivan dugovečnost vidi onako kako vidi odlične sisteme: male, dosledne odluke, donete rano, koje rastu decenijama. Veruje da vaši zdravstveni podaci zaslužuju bar onu zaštitu koju već očekujemo za svoj novac i da metod poput CADIEUX-a funkcioniše samo kada je tehnologija iza njega nevidljiva, bezbedna i uvek tu kada vam zatreba. U CADIEUX vodi arhitekturu i infrastrukturu platforme, kako bi godine koje ulažete u svoje zdravlje počivale na nečemu što traje.",
+   "ru": "Иван смотрит на долголетие так же, как на хорошие системы: небольшие последовательные решения, принятые рано, складываются в десятилетия. Он убеждён, что ваши данные о здоровье заслуживают как минимум той защиты, которой мы уже ждём для своих денег, и что такой метод, как CADIEUX, работает только тогда, когда технология за ним незаметна, надёжна и всегда рядом. В CADIEUX он руководит архитектурой и инфраструктурой платформы, чтобы годы, которые вы вкладываете в здоровье, опирались на то, что не подведёт."
+  },
+  "member.ivaylo-yanev.name": {
+   "en": "Ivaylo Yanev",
+   "sr": "Ivajlo Janev",
+   "ru": "Ивайло Янев"
+  },
+  "member.ivaylo-yanev.role": {
+   "en": "Technology & Innovation",
+   "sr": "Tehnologija i inovacije",
+   "ru": "Технологии и инновации"
+  },
+  "member.ivaylo-yanev.quote": {
+   "en": "Technology should make living well feel effortless.",
+   "sr": "Tehnologija treba da učini dobar život lakim.",
+   "ru": "Технологии должны делать хорошую жизнь лёгкой."
+  },
+  "member.ivaylo-yanev.bio.1": {
+   "en": "Ivaylo Yanev is an experienced technology leader and entrepreneur with a background in Communications and Technology from the Technical University of Sofia. With over 20 years of experience across technology, engineering, and business development, his professional journey has been driven by a passion for innovation and the ability to transform complex ideas into practical, scalable solutions.",
+   "sr": "Ivajlo Janev je iskusan tehnološki lider i preduzetnik, sa obrazovanjem iz oblasti komunikacija i tehnologija na Tehničkom univerzitetu u Sofiji. Sa više od 20 godina iskustva u tehnologiji, inženjeringu i razvoju poslovanja, njegov profesionalni put pokreću strast prema inovacijama i sposobnost da složene ideje pretvori u praktična, skalabilna rešenja.",
+   "ru": "Ивайло Янев — опытный технологический руководитель и предприниматель с образованием в области коммуникаций и технологий, полученным в Техническом университете Софии. За более чем 20 лет работы в технологиях, инжиниринге и развитии бизнеса его профессиональный путь определяли страсть к инновациям и умение превращать сложные идеи в практичные масштабируемые решения."
+  },
+  "member.ivaylo-yanev.bio.2": {
+   "en": "Throughout his career, he has founded and developed several companies, led multidisciplinary teams, and managed large-scale technology projects. As a former Senior Engineering Manager at Paysafe, he has gained extensive experience in digital platforms, cybersecurity, software architecture, and technological innovation, combining technical expertise with a strong strategic and entrepreneurial mindset.",
+   "sr": "Tokom karijere osnovao je i razvio nekoliko kompanija, vodio multidisciplinarne timove i upravljao velikim tehnološkim projektima. Kao nekadašnji Senior Engineering Manager u kompaniji Paysafe, stekao je bogato iskustvo u digitalnim platformama, sajber bezbednosti, softverskoj arhitekturi i tehnološkim inovacijama, spajajući tehničku stručnost sa snažnim strateškim i preduzetničkim načinom razmišljanja.",
+   "ru": "За свою карьеру он основал и развил несколько компаний, руководил междисциплинарными командами и управлял крупными технологическими проектами. Как бывший Senior Engineering Manager в Paysafe, он получил обширный опыт в цифровых платформах, кибербезопасности, архитектуре программного обеспечения и технологических инновациях, сочетая техническую экспертизу с сильным стратегическим и предпринимательским мышлением."
+  },
+  "member.ivaylo-yanev.bio.3": {
+   "en": "At CADIEUX, he brings this experience to the intersection of technology, health, and longevity. His approach focuses on making technology a meaningful enabler of better health, connecting people, knowledge, and services through intuitive and reliable digital solutions. His expertise supports the CADIEUX vision of creating a connected ecosystem where innovation makes longevity more accessible, personalised, and seamlessly integrated into everyday life.",
+   "sr": "U CADIEUX ovo iskustvo unosi na presek tehnologije, zdravlja i dugovečnosti. Njegov pristup usmeren je na to da tehnologija bude stvarni pokretač boljeg zdravlja, povezujući ljude, znanje i usluge kroz intuitivna i pouzdana digitalna rešenja. Njegova stručnost podržava viziju CADIEUX-a o povezanom ekosistemu u kome inovacije čine dugovečnost dostupnijom, personalizovanom i neprimetno uklopljenom u svakodnevni život.",
+   "ru": "В CADIEUX он применяет этот опыт на стыке технологий, здоровья и долголетия. Его подход — сделать технологии настоящей опорой для лучшего здоровья, соединяя людей, знания и услуги с помощью интуитивных и надёжных цифровых решений. Его экспертиза поддерживает видение CADIEUX: связанную экосистему, в которой инновации делают долголетие доступнее, персональнее и естественной частью повседневной жизни."
+  },
+  "member.strahil-hadzhiev.name": {
+   "en": "Strahil Hadzhiev",
+   "sr": "Strahil Hadžiev",
+   "ru": "Страхил Хаджиев"
+  },
+  "member.strahil-hadzhiev.role": {
+   "en": "Creative & Product Lead",
+   "sr": "Kreativni i produktni lider",
+   "ru": "Креативный и продуктовый лидер"
+  },
+  "member.strahil-hadzhiev.quote": {
+   "en": "Good design makes the right choice the easy one. Health should too.",
+   "sr": "Dobar dizajn čini pravi izbor lakim. Tako bi trebalo i sa zdravljem.",
+   "ru": "Хороший дизайн делает правильный выбор лёгким. Со здоровьем должно быть так же."
+  },
+  "member.strahil-hadzhiev.bio.1": {
+   "en": "Strahil has spent more than fifteen years designing digital products that people trust with what matters most: their money, their security, their time. Trained in interactive design at New Bulgarian University and ArtCenter College of Design in Pasadena, he has led product design for Paysafe, Skrill and SentinelOne, and created award-winning work for Warner Bros., 20th Century Fox and Sony. Today his focus is healthcare and AI, where clarity is not a nice-to-have but a responsibility.",
+   "sr": "Strahil više od petnaest godina dizajnira digitalne proizvode kojima ljudi poveravaju ono najvažnije: svoj novac, svoju bezbednost, svoje vreme. Školovan za interaktivni dizajn na Novom bugarskom univerzitetu i na ArtCenter College of Design u Pasadeni, vodio je dizajn proizvoda za Paysafe, Skrill i SentinelOne i stvarao nagrađivane radove za Warner Bros., 20th Century Fox i Sony. Danas se bavi zdravstvom i veštačkom inteligencijom, gde jasnoća nije dodatak, već odgovornost.",
+   "ru": "Страхил более пятнадцати лет проектирует цифровые продукты, которым люди доверяют самое важное: свои деньги, свою безопасность, своё время. Он изучал интерактивный дизайн в Новом болгарском университете и в ArtCenter College of Design в Пасадене, руководил дизайном продуктов в Paysafe, Skrill и SentinelOne и создавал отмеченные наградами работы для Warner Bros., 20th Century Fox и Sony. Сегодня его фокус — здравоохранение и ИИ, где ясность не приятное дополнение, а ответственность."
+  },
+  "member.strahil-hadzhiev.bio.2": {
+   "en": "For Strahil, longevity is personal before it is professional. Design taught him that most people already know the right choice; they need it to be simple, beautiful and part of the day. He believes health works the same way. At CADIEUX he shapes how the method looks, feels and flows, so that taking care of yourself feels less like a chore and more like a pleasure, and so that there is more energy left for the adventures still on his list and the people he shares them with.",
+   "sr": "Za Strahila je dugovečnost lična pre nego što je profesionalna. Dizajn ga je naučio da većina ljudi već zna pravi izbor; potrebno je samo da on bude jednostavan, lep i deo dana. Veruje da isto važi i za zdravlje. U CADIEUX oblikuje kako metod izgleda, kako se oseća i kako teče, kako bi briga o sebi bila manje obaveza, a više zadovoljstvo, i kako bi ostalo više energije za avanture koje su mu još na spisku i za ljude sa kojima ih deli.",
+   "ru": "Для Страхила долголетие сначала личное, а уже потом профессиональное. Дизайн научил его, что большинство людей уже знают правильный выбор; им нужно, чтобы он был простым, красивым и частью дня. Он считает, что со здоровьем всё так же. В CADIEUX он определяет, как метод выглядит, ощущается и складывается в путь, чтобы забота о себе была не обязанностью, а удовольствием, и чтобы оставалось больше сил для приключений, которые ещё в его списке, и для людей, с которыми он их разделяет."
+  },
+  "member.predrag-daskalovic.name": {
+   "en": "Predrag Daskalović",
+   "sr": "Predrag Daskalović",
+   "ru": "Предраг Даскалович"
+  },
+  "member.predrag-daskalovic.role": {
+   "en": "Head of Sales",
+   "sr": "Direktor prodaje",
+   "ru": "Руководитель отдела продаж"
+  },
+  "member.predrag-daskalovic.quote": {
+   "en": "Healthy people do their best work, and keep doing it.",
+   "sr": "Zdravi ljudi rade najbolje, i to dugo.",
+   "ru": "Здоровые люди работают лучше всего, и делают это долго."
+  },
+  "member.predrag-daskalovic.bio.1": {
+   "en": "Predrag leads sales at CADIEUX, working with the companies, insurers and partners who want to offer their people more good years. His work is about listening first: understanding what an organisation and its people really need, and building partnerships that last well beyond the first conversation.",
+   "sr": "Predrag vodi prodaju u CADIEUX, radeći sa kompanijama, osiguravajućim kućama i partnerima koji žele da svojim ljudima pruže više dobrih godina. Njegov posao počinje slušanjem: razumevanjem onoga što je organizaciji i njenim ljudima zaista potrebno i građenjem partnerstava koja traju daleko posle prvog razgovora.",
+   "ru": "Предраг руководит продажами в CADIEUX и работает с компаниями, страховщиками и партнёрами, которые хотят подарить своим людям больше хороших лет. Его работа начинается с умения слушать: понять, что действительно нужно организации и её людям, и выстроить партнёрство, которое продлится намного дольше первого разговора."
+  },
+  "member.predrag-daskalovic.bio.2": {
+   "en": "For Predrag, the case for longevity is a simple one: healthy people do their best work, and keep doing it for longer. He believes prevention is the most valuable investment a company can make in its people, and that the best benefit is one employees actually use and talk about at home. At CADIEUX he brings the method to the teams and leaders whose energy moves others, so that looking after your health becomes part of how great organisations work.",
+   "sr": "Za Predraga je argument za dugovečnost jednostavan: zdravi ljudi rade najbolje i to duže. Veruje da je prevencija najvrednija investicija koju kompanija može da napravi u svoje ljude i da je najbolji benefit onaj koji zaposleni zaista koriste i o kome pričaju kod kuće. U CADIEUX donosi metod timovima i liderima čija energija pokreće druge, kako bi briga o zdravlju postala deo načina na koji rade sjajne organizacije.",
+   "ru": "Для Предрага довод в пользу долголетия прост: здоровые люди работают лучше всего и дольше сохраняют форму. Он считает профилактику самой ценной инвестицией компании в своих людей, а лучшей льготой — ту, которой сотрудники действительно пользуются и о которой рассказывают дома. В CADIEUX он приносит метод командам и лидерам, чья энергия вдохновляет других, чтобы забота о здоровье стала частью того, как работают великие организации."
+  }
+ }
+}

@@ -1,8 +1,18 @@
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/kumbh-sans/index.css";
+// Cyrillic fallbacks for Russian (Instrument Serif and Kumbh Sans have no Cyrillic); unicode-range keeps them off EN/SR pages.
+import "@fontsource/cormorant-garamond/cyrillic-400.css";
+import "@fontsource/cormorant-garamond/cyrillic-400-italic.css";
+import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 import { logoSVG, playReveal, bindHover } from "./cadieux-mark.ts";
+import { applyDOM, t, LANG } from "./i18n.js";
+
+applyDOM();
+// The legal text itself stays English until the reviewed translation exists.
+const note = document.querySelector("[data-legal-note]");
+if (note && LANG !== "en") { note.textContent = t("legal.note"); note.hidden = false; }
 
 document.querySelectorAll("[data-logo]").forEach((el) => {
   const svg = logoSVG({ className: "logo" });

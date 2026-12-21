@@ -1,6 +1,10 @@
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/kumbh-sans/index.css";
+// Cyrillic fallbacks for Russian (Instrument Serif and Kumbh Sans have no Cyrillic); unicode-range keeps them off EN/SR pages.
+import "@fontsource/cormorant-garamond/cyrillic-400.css";
+import "@fontsource/cormorant-garamond/cyrillic-400-italic.css";
+import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 
 import gsap from "gsap";
@@ -9,6 +13,8 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { logoSVG, markSVG, prepareReveal, playReveal, bindHover } from "./cadieux-mark.ts";
 import { blastCompletion } from "./intro-blast.ts";
+import { applyDOM, t, has, Q, LANG } from "./i18n.js";
+import SHARED from "./i18n/shared-copy.json";
 import { TEAM } from "./team.js";
 import { REASONS } from "./content.js";
 
@@ -21,6 +27,18 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isTouchLayout = () => matchMedia("(hover: none), (max-width: 900px)").matches;
 const ease = "expo.out";
+
+/* --------------------------------------------------------------- language */
+// Swap copy before anything splits or measures text.
+applyDOM();
+// Team and reasons come from data; localise them by slug / key.
+const SLUGS = SHARED.team_order;
+const TEAM_L = TEAM.map((p, i) => {
+  const k = `member.${SLUGS[i]}`;
+  if (LANG === "en" || !has(`${k}.name`)) return p;
+  return { ...p, name: t(`${k}.name`), role: t(`${k}.role`), quote: t(`${k}.quote`), bio: p.bio.map((b, j) => (has(`${k}.bio.${j + 1}`) ? t(`${k}.bio.${j + 1}`) : b)) };
+});
+const REASONS_L = REASONS.map((r) => (LANG === "en" ? r : { ...r, name: t(`reason.${r.img}.name`).replace("&", "&amp;"), line: t(`reason.${r.img}.line`) }));
 
 /* ------------------------------------------------------------------ logos */
 // Shared CADIEUX "Potential" mark (same module as the alpha teaser and the platform).
@@ -36,7 +54,7 @@ const logoIn = (sel) => $(sel + " svg");
 /* --------------------------------------------------------------- reasons */
 const reasonsEl = $("[data-reasons]");
 reasonsEl.innerHTML =
-  REASONS.map(
+  REASONS_L.map(
     (r, i) => `
   <li class="reason" data-reason>
     <div class="reason__ph-wrap">
@@ -54,36 +72,36 @@ reasonsEl.innerHTML =
       <svg viewBox="0 0 112 112"><circle class="orbit-ring" cx="56" cy="56" r="55.5" /><g class="orbit-spin"><circle class="orbit-dot" cx="108.5" cy="40" r="3.5" /></g></svg>
     </div>
     <i class="rule"></i>
-    <h4 class="reason__name">The rest, <em>we share in person.</em></h4>
-    <p class="eyebrow">CADIEUX. Coming</p>
+    <h4 class="reason__name">${t("rest.title")}</h4>
+    <p class="eyebrow">${t("rest.note")}</p>
   </li>`;
 
 /* ------------------------------------------------------------------ team */
 const teamEl = $("[data-team]");
 const portrait = (p) => `/img/team-${p.photo || "portrait-placeholder"}-640.webp`;
 const plusSVG = `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M0 7h14" /><path class="v" d="M7 0v14" /></svg>`;
-teamEl.innerHTML = TEAM.map(
+teamEl.innerHTML = TEAM_L.map(
   (p, i) => `
-  <button class="member" type="button" data-member="${i}" aria-haspopup="dialog" aria-label="${p.name}, ${p.role}. Read story">
+  <button class="member" type="button" data-member="${i}" aria-haspopup="dialog" aria-label="${p.name}, ${p.role}. ${t("team.read")}">
     <div class="member__arch" data-arch>
       <img src="${portrait(p)}" alt="" loading="lazy" width="640" height="800" />
-      ${p.photo ? "" : `<span class="member__soon">Portrait coming soon</span>`}
+      ${p.photo ? "" : `<span class="member__soon">${t("team.soon")}</span>`}
     </div>
     <div class="member__plus-wrap"><span class="member__plus">${plusSVG}</span></div>
     <div class="member__meta">
       <span class="member__name">${p.name}</span>
       <span class="member__role">${p.role}</span>
-      <span class="member__read">Read story</span>
+      <span class="member__read">${t("team.read")}</span>
     </div>
   </button>`,
 ).join("");
 
 const bioHTML = (p, i, { arch = false } = {}) => `
-  ${arch ? `<div class="member__arch" data-stagger><img src="${portrait(p)}" alt="Portrait of ${p.name}" width="640" height="800" />${p.photo ? "" : `<span class="member__soon">Portrait coming soon</span>`}</div>` : ""}
-  <span class="bio__count" data-stagger>${String(i + 1).padStart(2, "0")} / ${String(TEAM.length).padStart(2, "0")}</span>
+  ${arch ? `<div class="member__arch" data-stagger><img src="${portrait(p)}" alt="${t("team.portraitOf", { name: p.name })}" width="640" height="800" />${p.photo ? "" : `<span class="member__soon">${t("team.soon")}</span>`}</div>` : ""}
+  <span class="bio__count" data-stagger>${String(i + 1).padStart(2, "0")} / ${String(TEAM_L.length).padStart(2, "0")}</span>
   <h3 class="bio__name" id="${arch ? "sheet-name" : `panel-name`}" data-stagger>${p.name}</h3>
   <span class="bio__role" data-stagger>${p.role}</span>
-  ${p.quote ? `<p class="bio__quote" data-stagger>“${p.quote}”</p>` : ""}
+  ${p.quote ? `<p class="bio__quote" data-stagger>${Q[0]}${p.quote}${Q[1]}</p>` : ""}
   <i class="bio__rule" data-stagger></i>
   <div class="bio__text" data-stagger>${p.bio.map((t) => `<p>${t}</p>`).join("")}</div>`;
 
@@ -114,7 +132,7 @@ const say = (msg) => {
   clearTimeout(toastT);
   toastT = setTimeout(() => toast.classList.remove("is-on"), 2600);
 };
-$$("[data-soon]").forEach((a) => a.addEventListener("click", (e) => (e.preventDefault(), say("Coming soon, with the full website."))));
+$$("[data-soon]").forEach((a) => a.addEventListener("click", (e) => (e.preventDefault(), say(t("foot.soon")))));
 
 /* ---------------------------------------------------------------- intro */
 $$(".nav__brand, .foot__brand").forEach((a) => bindHover(a, a.querySelector("svg")));
@@ -403,7 +421,7 @@ function teamPanel() {
     current = i;
     members.forEach((m, k) => m.classList.toggle("is-active", k === i));
     grid.classList.add("has-focus");
-    scroller.innerHTML = bioHTML(TEAM[i], i);
+    scroller.innerHTML = bioHTML(TEAM_L[i], i);
     scroller.scrollTop = 0;
     const left = place(i);
     gsap.killTweensOf(panel);
@@ -444,11 +462,11 @@ const sheetBody = $("[data-sheet-body]");
 let sheetIdx = 0, lastFocus = null;
 function renderSheet(i, dir = 0) {
   sheetIdx = (i + TEAM.length) % TEAM.length;
-  const prev = TEAM[(sheetIdx - 1 + TEAM.length) % TEAM.length];
-  const next = TEAM[(sheetIdx + 1) % TEAM.length];
-  const first = (n) => n.name.replace(/^Dr\.\s*/, "").split(" ")[0];
+  const prev = TEAM_L[(sheetIdx - 1 + TEAM.length) % TEAM.length];
+  const next = TEAM_L[(sheetIdx + 1) % TEAM.length];
+  const first = (n) => n.name.replace(/^(Dr\.?|Д-р)\s*/, "").split(" ")[0];
   const swap = () => {
-    sheetBody.innerHTML = bioHTML(TEAM[sheetIdx], sheetIdx, { arch: true });
+    sheetBody.innerHTML = bioHTML(TEAM_L[sheetIdx], sheetIdx, { arch: true });
     $(".sheet__scroll").scrollTop = 0;
     $("[data-sheet-prev] b").textContent = first(prev);
     $("[data-sheet-next] b").textContent = first(next);
@@ -515,7 +533,7 @@ $$("[data-signup]").forEach((form) => {
       form.classList.remove("is-invalid");
       void form.offsetWidth;
       form.classList.add("is-invalid");
-      err.textContent = "Please enter a valid email address.";
+      err.textContent = t("signup.error");
       input.focus();
       return;
     }
