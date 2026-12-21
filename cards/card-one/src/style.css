@@ -181,7 +181,7 @@ html[data-lang="ru"], html[data-lang="bg"] { --serif: 'Cormorant RU', 'Instrumen
 .final-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.62) 0%, rgba(21,30,41,.38) 42%, rgba(10,10,11,.94) 100%); }
 .final-glow { position: absolute; left: 50%; bottom: -12vh; width: 70vmin; height: 60vmin; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(186,160,132,.42), rgba(186,160,132,0)); pointer-events: none; }
 .final-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(96px, 14vh, 150px) 24px 40px; }
-.final-mono { width: 40px; height: auto; color: var(--mist); margin-bottom: 26px; }
+.final-mono { color: var(--mist); margin-bottom: 26px; overflow: visible; }
 .final-h { margin: 22px 0 0; font-weight: 300; }
 .final-h span { display: block; text-transform: uppercase; font-size: clamp(34px, 5vw, 72px); letter-spacing: .03em; line-height: 1.05; }
 .final-h em { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 88px); line-height: 1; }
@@ -305,3 +305,7 @@ html[data-lang="ru"], html[data-lang="bg"] { --serif: 'Cormorant RU', 'Instrumen
 /* Russian lines run longer: keep each tip line on one line */
 html[data-lang="ru"] .tip, html[data-lang="bg"] .tip { font-size: clamp(46px, 5.4vw, 86px); }
 @media (orientation: portrait), (max-width: 760px) { html[data-lang="ru"] .tip, html[data-lang="bg"] .tip { font-size: clamp(40px, 11vw, 80px); } }
+/* new logo: C + dots, closing into an O */
+.lg-dot { stroke: none; }
+.final-mono { width: 64px; height: 64px; }
+@media (max-width: 760px) { .final-mono { width: 52px; height: 52px; } }

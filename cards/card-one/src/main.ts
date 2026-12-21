@@ -4,7 +4,8 @@ import '@fontsource/jost/500.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import './style.css';
 import { gsap } from 'gsap';
-import { GIFTS, SITE_URL, LOGO_SVG, MONO_SVG } from './content';
+import { GIFTS, SITE_URL, LOGO_SVG, SYMBOL_SVG } from './content';
+import { ARC_LEN, CLOSE_LEN } from './logo';
 import { treeMarkup, makeHelix, openOrnamentMarkup } from './tree';
 import { share } from './share';
 import { sound } from './sound';
@@ -79,7 +80,7 @@ document.querySelector('#app')!.innerHTML = `
   <div class="final-shade"></div>
   <div class="final-glow"></div>
   <div class="final-inner">
-    ${MONO_SVG('final-mono')}
+    ${SYMBOL_SVG('final-mono', true)}
     <p class="eyebrow brass final-eyebrow">${t.finalEyebrow}</p>
     <h2 class="final-h" id="final-h"><span class="f1">${t.finalL1}</span><em class="f2">${t.finalL2}</em></h2>
     <p class="final-body">${t.finalBody}</p>
@@ -153,13 +154,38 @@ if (!RM) {
   gsap.to('.topper-glow', { opacity: 0.9, scale: 1.08, transformOrigin: '50% 50%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 }
 
+// ------------------------------------------------------------------ logo: the C that becomes an O
+/** Draw the C (from the top-right, round the left) and light its dots one by one. */
+function drawC(root: Element | string, dur = 1.6) {
+  const el = typeof root === 'string' ? $(root) : root;
+  const arc = $('.lg-arc', el), dots = $$('.lg-dot', el);
+  return gsap.timeline()
+    .fromTo(arc, { strokeDasharray: ARC_LEN, strokeDashoffset: ARC_LEN }, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, 0)
+    .fromTo(dots, { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.07, ease: 'back.out(3)' }, dur * 0.8);
+}
+/** Close the C into a full O: the dotted side fills in, the dots melt into the line. */
+function closeO(root: Element | string, dur = 1.4) {
+  const el = typeof root === 'string' ? $(root) : root;
+  const close = $('.lg-close', el), dots = $$('.lg-dot', el);
+  return gsap.timeline()
+    .fromTo(close, { strokeDashoffset: CLOSE_LEN }, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, 0)
+    .to(dots, { opacity: 0, duration: 0.3, stagger: dur / 11 }, 0.1);
+}
+function setO(root: Element | string, closed: boolean) {
+  const el = typeof root === 'string' ? $(root) : root;
+  gsap.set($('.lg-arc', el), { strokeDasharray: ARC_LEN, strokeDashoffset: 0 });
+  gsap.set($('.lg-close', el), { strokeDashoffset: closed ? 0 : CLOSE_LEN });
+  gsap.set($$('.lg-dot', el), { opacity: closed ? 0 : 1, scale: 1 });
+}
+
 // ------------------------------------------------------------------ entrance
 function entrance() {
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.from('.top', { opacity: 0, y: -10, duration: 1.2 })
     .from('.intro > *', { opacity: 0, y: 22, duration: 1.4, stagger: 0.09 }, 0.15)
     .from('.helix', { opacity: 0, duration: 2.2, ease: 'power2.out' }, 0.2)
-    .from('.topper, .topper-glow', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 1.6 }, 0.5)
+    .from('.topper-glow', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 1.6 }, 0.5)
+    .add(drawC('.topper'), 0.5)
     .from(orns.map((o) => $('.sway', o)), { opacity: 0, y: -24, duration: 1.3, stagger: { each: 0.1, from: 'end' } }, 0.6)
     .from('.orn-label', { opacity: 0, duration: 1 }, 1.2)
     .from('.gift', { opacity: 0, duration: 1.2 }, 1.4)
@@ -366,6 +392,7 @@ function celebrate(instant = false) {
     tl.add(() => setLit(i, true, true), 0.3 + k * 0.22);
   });
   tl.to('.topper-glow', { opacity: 1, scale: 1.25, transformOrigin: '50% 50%', duration: 1.6 }, 1.5)
+    .add(closeO('.topper'), 1.4)
     .add(swapIntro('done'), 0.4)
     .add(() => {
       $('.hint-t').textContent = window.matchMedia('(max-width: 420px)').matches ? t.hintGiftShort : t.hintGift;
@@ -407,7 +434,10 @@ function openFinal(instant = false) {
     }, 1.95)
     .from('.final-bg img', { scale: 1.12, duration: 3, ease: 'power2.out' }, 1.95)
     .to(flash, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 2.0)
-    .from('.final-inner > *', { opacity: 0, y: 24, duration: 1.4, stagger: 0.12 }, 2.2)
+    .add(() => setO('.final-mono', false), 0)
+    .from('.final-inner > *:not(.final-mono)', { opacity: 0, y: 24, duration: 1.4, stagger: 0.12 }, 2.3)
+    .add(drawC('.final-mono', 1.3), 2.1)
+    .add(closeO('.final-mono', 1.1), 3.5)
     .from('.final-foot > *', { opacity: 0, duration: 1.2, stagger: 0.1 }, 2.9)
     .add(() => { busy = false; focusIfKeyboard($('.final .pill')); }, 2.6);
   if (instant || RM) tl.progress(1);
@@ -429,6 +459,8 @@ function replay() {
       gift.classList.remove('is-ready'); gift.setAttribute('tabindex', '-1'); gift.setAttribute('aria-disabled', 'true');
       hint.classList.remove('is-ready');
       gsap.to('.topper-glow', { scale: 1, opacity: 0.55, duration: 1 });
+      gsap.set($('.topper .lg-close'), { strokeDashoffset: CLOSE_LEN });
+      drawC('.topper', 1.2);
       updateProgress();
       swapIntro('start');
     });

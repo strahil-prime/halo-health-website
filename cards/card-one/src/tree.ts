@@ -1,5 +1,6 @@
 import { t } from './i18n';
-import { GIFTS, MONO_PATHS } from './content';
+import { GIFTS } from './content';
+import { symbolMarkup } from './logo';
 
 const NS = 'http://www.w3.org/2000/svg';
 export const VB = { w: 520, h: 740 };
@@ -63,7 +64,6 @@ function ornamentMarkup(i: number) {
 }
 
 export function treeMarkup() {
-  const mono = MONO_PATHS.map((d) => `<path d="${d}"/>`).join('');
   return `
 <svg class="tree" viewBox="22 0 476 ${VB.h}" preserveAspectRatio="xMidYMid meet" aria-label="${t.tree}">
   <defs>${DEFS}</defs>
@@ -72,7 +72,7 @@ export function treeMarkup() {
     <path class="h-back"/><path class="h-rungs"/><path class="h-front"/>
     <g class="h-nodes"></g>
   </g>
-  <g class="topper" transform="translate(238 16) scale(0.42)" fill="none" stroke="#E3E1E0" stroke-width="2.6" stroke-linecap="round">${mono}</g>
+  <g class="topper" transform="translate(260 44) scale(0.145)" fill="#E3E1E0" stroke="#E3E1E0">${symbolMarkup(true)}</g>
   ${GIFTS.map((_, i) => ornamentMarkup(i)).join('')}
   <g class="gift" transform="translate(205 618) scale(0.55)" tabindex="-1" role="button" aria-label="${t.giftLocked}" aria-disabled="true">
     <ellipse class="gift-glow" cx="100" cy="130" rx="190" ry="130" fill="url(#g-glow)" opacity="0"/>
