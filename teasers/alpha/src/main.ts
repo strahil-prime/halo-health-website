@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { logoSVG, markSVG, prepareReveal, playReveal, loopPotential, bindHover } from './cadieux-mark';
+import { blastCompletion } from './intro-blast';
 import { buildHelix } from './helix';
 import { initTeam } from './team-ui';
 import { initForms } from './forms';
@@ -110,10 +111,12 @@ function intro(): Promise<void> {
     gsap.set(el, { clipPath: 'inset(0 0 0% 0)' });
     const n = { v: 0 };
     const speed = seen ? 2.2 : 1;
-    const minDur = seen ? 1.1 : 2.4;
+    const minDur = seen ? 1.3 : 2.9;
     gsap.to(n, { v: 100, duration: minDur, ease: 'power2.inOut', onUpdate: () => (count.textContent = String(Math.round(n.v)).padStart(2, '0')) });
     const ready = Promise.all([
       playReveal(introMark, { speed, delay: 0.1 }),
+      // The completion moment: blue light closes the C into an O and blasts out.
+      new Promise<void>((r) => setTimeout(() => blastCompletion(el, introMark, { speed }).then(r), (0.1 + 1.42 / speed) * 1000)),
       document.fonts.ready.catch(() => undefined),
       heroImg.complete ? Promise.resolve() : new Promise((r) => { heroImg.addEventListener('load', r, { once: true }); heroImg.addEventListener('error', r, { once: true }); }),
       new Promise((r) => setTimeout(r, minDur * 1000)),
