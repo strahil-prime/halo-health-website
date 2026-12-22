@@ -67,7 +67,7 @@ export function treeMarkup() {
   return `
 <svg class="tree" viewBox="22 0 476 ${VB.h}" preserveAspectRatio="xMidYMid meet" aria-label="${t.tree}">
   <defs>${DEFS}</defs>
-  <circle class="topper-glow" cx="260" cy="44" r="78" fill="url(#g-glow)" opacity="0.55"/>
+  <g class="topper-pulse"><circle class="topper-glow" cx="260" cy="44" r="78" fill="url(#g-glow)" opacity="0.9"/></g>
   <g class="helix">
     <path class="h-back"/><path class="h-rungs"/><path class="h-front"/>
     <g class="h-nodes"></g>

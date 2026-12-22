@@ -133,25 +133,43 @@ window.matchMedia('(orientation: landscape)').addEventListener('change', sizeLab
 const helix = makeHelix(svg);
 let phase = 0;
 helix(0);
+// Slow ambient motion (helix turn, ornament sway, topper pulse, gift bob) is drawn together at
+// ~30 fps from one loop: the tree SVG then repaints 30 times a second instead of 60+, and not at
+// all while an ornament or the final screen covers it. Tap and reveal animations stay at full rate.
+const ambient = gsap.timeline({ paused: true });
+let ambientT = 0;
+let lastOpenDraw = 0;
 let last = performance.now();
 let acc = 0;
 const tick = (now: number) => {
   const dt = Math.min(64, now - last); last = now;
-  if (!loopPaused && !RM) {
+  if (!loopPaused && !RM && !document.hidden) {
     acc += dt;
+    ambientT += dt / 1000;
     phase += (dt / 1000) * (Math.PI * 2 / 44);
-    if (acc >= 32) { acc = 0; helix(phase); } // ~30 fps redraw is plenty for a slow rotation
+    if (acc >= 32) { acc = 0; helix(phase); ambient.time(ambientT); }
+  }
+  if (open.classList.contains('is-open') && !RM && !document.hidden) {
+    openIdleT += dt / 1000;
+    if (now - lastOpenDraw >= 32) { lastOpenDraw = now; openIdle.time(openIdleT); }
   }
   requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
-const snow = startSnow($<HTMLCanvasElement>('#snow'), RM);
+/** Add a looping idle tween to the 30 fps ambient clock. */
+const addAmbient = (tw: gsap.core.Tween) => { ambient.add(tw, ambient.time()); };
+/** Idle loops inside the open ornament (sparks, icon float): same 30 fps clock, only while it is open. */
+const openIdle = gsap.timeline({ paused: true });
+let openIdleT = 0;
+const addOpenIdle = (tw: gsap.core.Tween) => { openIdle.add(tw, openIdle.time()); return tw; };
+const snow = startSnow($<HTMLElement>("#snow"), RM);
 
 if (!RM) {
   orns.forEach((o, i) => {
-    gsap.fromTo($('.sway', o), { rotation: -1.8 }, { rotation: 1.8, duration: 2.6 + (i % 3) * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%', delay: -i * 0.7 });
+    ambient.fromTo($('.sway', o), { rotation: -1.8 }, { rotation: 1.8, duration: 2.6 + (i % 3) * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%' }, 4 - i * 0.7);
   });
-  gsap.to('.topper-glow', { opacity: 0.9, scale: 1.08, transformOrigin: '50% 50%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  ambient.fromTo('.topper-pulse', { opacity: 0.61, scale: 1 }, { opacity: 1, scale: 1.08, transformOrigin: '50% 50%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0);
+  ambientT = 4.2; ambient.time(ambientT);
 }
 
 // ------------------------------------------------------------------ logo: the C that becomes an O
@@ -283,7 +301,7 @@ function revealSequence(i: number) {
     .fromTo(rays, { scale: 0.6, transformOrigin: '50% 50%' }, { scale: 1, duration: 2 }, 0.55)
     .add(() => { if (!RM) startSparks(); }, 0.7)
     .to(iconWrap, { opacity: 1, y: 0, scale: 1, duration: 1.5 }, 0.85)
-    .add(() => { if (!RM) gsap.to(iconWrap, { y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, 2.4)
+    .add(() => { if (!RM) addOpenIdle(gsap.to(iconWrap, { y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 })); }, 2.4)
     .to(copyEls[0], { opacity: 1, y: 0, duration: 1 }, 0.9)
     .fromTo(words, { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.09 }, 1.0)
     .fromTo(copyEls[1], { scaleX: 0, opacity: 1, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.9 }, 1.4)
@@ -295,11 +313,11 @@ function revealSequence(i: number) {
 function startSparks() {
   sparks.forEach((s, k) => {
     const x = (Math.random() - 0.5) * 220;
-    const tw = gsap.fromTo(s, { x, y: 10, opacity: 0 }, {
+    const tw = addOpenIdle(gsap.fromTo(s, { x, y: 10, opacity: 0 }, {
       keyframes: { opacity: [0, 0.95, 0], ease: 'none' },
       x: x + (Math.random() - 0.5) * 60, y: -(80 + Math.random() * 170),
       duration: 2.4 + Math.random() * 2, ease: 'sine.out', repeat: -1, delay: k * 0.12,
-    });
+    }));
     s.setAttribute('fill', k % 3 ? '#BAA084' : '#F6EBDA');
     sparkTweens.push(tw);
   });
@@ -403,8 +421,8 @@ function celebrate(instant = false) {
       gift.setAttribute('aria-label', t.giftReady);
       gsap.to('.gift-glow', { opacity: 1, duration: 1.4 });
       if (!RM) {
-        gsap.fromTo('.gift-pulse', { scale: 0.55, opacity: 0.7, transformOrigin: '50% 50%' }, { scale: 1.35, opacity: 0, duration: 2.4, ease: 'sine.out', repeat: -1, stagger: 1.2 });
-        gsap.to('.gift-box, .gift-lid', { y: -3, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        addAmbient(gsap.fromTo('.gift-pulse', { scale: 0.55, opacity: 0.7, transformOrigin: '50% 50%' }, { scale: 1.35, opacity: 0, duration: 2.4, ease: 'sine.out', repeat: -1, stagger: 1.2 }));
+        addAmbient(gsap.to('.gift-box, .gift-lid', { y: -3, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
       }
     }, 1.6);
   if (instant || RM) tl.progress(1);
@@ -458,7 +476,7 @@ function replay() {
       gsap.set('.gift-bow, .gift-ribbon, .gift-lid, .gift-box', { clearProps: 'all' });
       gift.classList.remove('is-ready'); gift.setAttribute('tabindex', '-1'); gift.setAttribute('aria-disabled', 'true');
       hint.classList.remove('is-ready');
-      gsap.to('.topper-glow', { scale: 1, opacity: 0.55, duration: 1 });
+      gsap.to('.topper-glow', { scale: 1, opacity: 0.9, duration: 1 });
       gsap.set($('.topper .lg-close'), { strokeDashoffset: CLOSE_LEN });
       drawC('.topper', 1.2);
       updateProgress();

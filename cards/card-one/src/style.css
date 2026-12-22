@@ -16,7 +16,9 @@ body {
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; border-radius: 40px; }
-#snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.snow-sway { position: absolute; inset: 0 -12px; will-change: transform; }
+.snow-fall { position: absolute; left: 12px; right: 12px; background-repeat: repeat; will-change: transform; }
 #snow.on-top { z-index: 45; }
 #app { position: relative; z-index: 1; }
 
