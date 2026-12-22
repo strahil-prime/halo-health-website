@@ -18,6 +18,7 @@ function detect(): Lang {
   if (q === 'en' || q === 'sr' || q === 'ru') return q;
   for (const l of navigator.languages || [navigator.language]) {
     const p = l.toLowerCase().split('-')[0];
+    // First supported language in the visitor's list wins.
     if (p === 'sr' || p === 'sh' || p === 'hr' || p === 'bs' || p === 'cnr') return 'sr';
     if (p === 'ru') return 'ru';
     if (p === 'en') return 'en';
@@ -26,6 +27,7 @@ function detect(): Lang {
 }
 
 export const LANG: Lang = detect();
+const EXPLICIT = ['en', 'sr', 'ru'].includes(new URLSearchParams(location.search).get('lang') ?? '');
 
 /** Translate a dictionary key; falls back to the given English text. */
 export function t(key: string, en: string): string {
@@ -38,7 +40,10 @@ export function withLang(href: string, lang: Lang = LANG): string {
   if (!href.startsWith('/')) return href;
   const [pathAndQuery, hash] = href.split('#');
   const [path] = pathAndQuery!.split('?');
-  return `${path}${lang === 'en' ? '' : `?lang=${lang}`}${hash ? `#${hash}` : ''}`;
+  // Once a language is chosen in the URL (even English) it is kept, so the
+  // browser language never overrides the visitor's pick on the next page.
+  const keep = lang !== 'en' || EXPLICIT;
+  return `${path}${keep ? `?lang=${lang}` : ''}${hash ? `#${hash}` : ''}`;
 }
 
 export function applyI18n(root: ParentNode = document) {
@@ -74,3 +79,9 @@ export function applyI18n(root: ParentNode = document) {
     }
   });
 }
+
+// Safari can restore a page from its back/forward cache with the language it
+// was rendered in, even if the URL now asks for another one: reload then.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && detect() !== LANG) location.reload();
+});
