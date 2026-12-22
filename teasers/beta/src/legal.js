@@ -7,8 +7,9 @@ import "@fontsource/cormorant-garamond/cyrillic-400-italic.css";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 import { logoSVG, playReveal, bindHover } from "./cadieux-mark.ts";
-import { applyDOM, t, LANG } from "./i18n.js";
+import { applyDOM, t, LANG, ready } from "./i18n.js";
 
+await ready;
 applyDOM();
 // The legal text itself stays English until the reviewed translation exists.
 const note = document.querySelector("[data-legal-note]");

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { resolve } from "node:path";
 export default defineConfig({
   build: {
-    target: "es2020",
+    target: "es2022",
     cssMinify: true,
     assetsInlineLimit: 0,
     rollupOptions: {

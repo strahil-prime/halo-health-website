@@ -13,8 +13,8 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { logoSVG, markSVG, prepareReveal, playReveal, bindHover } from "./cadieux-mark.ts";
 import { blastCompletion } from "./intro-blast.ts";
-import { applyDOM, t, has, Q, LANG } from "./i18n.js";
-import SHARED from "./i18n/shared-copy.json";
+import { applyDOM, t, has, Q, LANG, ready as i18nReady } from "./i18n.js";
+import * as I18N from "./i18n.js";
 import { TEAM } from "./team.js";
 import { REASONS } from "./content.js";
 
@@ -29,10 +29,11 @@ const isTouchLayout = () => matchMedia("(hover: none), (max-width: 900px)").matc
 const ease = "expo.out";
 
 /* --------------------------------------------------------------- language */
-// Swap copy before anything splits or measures text.
+// Swap copy before anything splits or measures text (SR / RU tables load first).
+await i18nReady;
 applyDOM();
 // Team and reasons come from data; localise them by slug / key.
-const SLUGS = SHARED.team_order;
+const SLUGS = I18N.SHARED.team_order;
 const TEAM_L = TEAM.map((p, i) => {
   const k = `member.${SLUGS[i]}`;
   if (LANG === "en" || !has(`${k}.name`)) return p;
@@ -105,6 +106,12 @@ const bioHTML = (p, i, { arch = false } = {}) => `
   <i class="bio__rule" data-stagger></i>
   <div class="bio__text" data-stagger>${p.bio.map((t) => `<p>${t}</p>`).join("")}</div>`;
 
+/* -------------------------------------- pause looping effects off screen */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)), { rootMargin: "120px 0px" });
+  $$("[data-live]").forEach((el) => io.observe(el));
+}
+
 /* --------------------------------------------------------- smooth scroll */
 let lenis = null;
 if (!reduce) {
@@ -171,7 +178,8 @@ function introTimeline() {
     tl.add(() => root.classList.remove("is-loading"), 0);
   }
   const t0 = seen ? 0 : 4.22;
-  tl.to(heroImg, { scale: 1.06, filter: "brightness(1)", duration: 3.2, ease: "expo.out" }, t0)
+  // drop the filter once it is back to 1: a filter on the big parallax image costs every scroll frame
+  tl.to(heroImg, { scale: 1.06, filter: "brightness(1)", duration: 3.2, ease: "expo.out", onComplete: () => gsap.set(heroImg, { clearProps: "filter" }) }, t0)
     .to(".nav", { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.6)
     .add(() => playReveal(navLogo, { speed: 1.4 }), t0 + 0.6)
     .to($(".hero__eyebrow"), { opacity: 1, y: 0, duration: 1.2 }, t0 + 0.55)

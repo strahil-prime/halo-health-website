@@ -1,8 +1,6 @@
 // EN / SR (Latin) / RU. Language comes from ?lang=, else the browser language.
 // Nothing is stored (no cookies, no localStorage): the URL carries the choice.
-import SHARED from "./i18n/shared-copy.json";
 import { BETA } from "./i18n/beta.js";
-import { ALIGNED } from "./i18n/aligned.js";
 
 export const LANGS = ["en", "sr", "ru"];
 const LABEL = { en: "EN", sr: "SR", ru: "RU" };
@@ -20,6 +18,20 @@ function pick() {
   return "en";
 }
 export const LANG = pick();
+
+// English needs only these shared strings; the full tables load for SR / RU only.
+const EN = {
+  "team.read": "Read story", "team.readShort": "Read", "team.soon": "Portrait coming soon", "team.portraitOf": "Portrait of {name}",
+  "team.close": "Close", "team.members": "Team members", "foot.soon": "Coming soon, with the full website.",
+  "signup.error": "Please enter a valid email address.", "lang.label": "Language",
+};
+export let SHARED = { strings: Object.fromEntries(Object.entries(EN).map(([k, v]) => [k, { en: v }])), team_order: [] };
+let ALIGNED = {};
+/** Resolves once the tables for the current language are in. */
+export const ready =
+  LANG === "en"
+    ? Promise.resolve()
+    : import("./i18n/tables.js").then((m) => { SHARED = m.SHARED; ALIGNED = m.ALIGNED; }).catch(() => undefined);
 
 const table = (id) => BETA[id] || SHARED.strings[id];
 export function t(id, vars) {

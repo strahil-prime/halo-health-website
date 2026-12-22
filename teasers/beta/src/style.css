@@ -164,7 +164,8 @@ ol, ul { list-style: none; }
 @keyframes chrome-spin { to { rotate: 360deg; } }
 .pill__label { display: inline-block; transition: opacity 0.3s, transform 0.4s var(--ease); }
 .pill__dots { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; opacity: 0; pointer-events: none; }
-.pill__dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: dot 1s infinite var(--ease-io); }
+.pill__dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.signup.is-busy .pill__dots i { animation: dot 1s infinite var(--ease-io); }
 .pill__dots i:nth-child(2) { animation-delay: 0.12s; }
 .pill__dots i:nth-child(3) { animation-delay: 0.24s; }
 @keyframes dot { 0%, 100% { transform: translateY(0); opacity: 0.35; } 50% { transform: translateY(-4px); opacity: 1; } }
@@ -179,9 +180,7 @@ ol, ul { list-style: none; }
   padding: 6px 6px 6px 28px;
   border-radius: 999px;
   border: 1px solid rgb(227 225 224 / 0.9);
-  background: rgb(11 12 15 / 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgb(11 12 15 / 0.86);
   transition: border-color 0.4s, box-shadow 0.6s var(--ease), width 0.9s var(--ease), background 0.4s;
 }
 .signup:focus-within { box-shadow: 0 0 0 6px rgb(186 160 132 / 0.12), 0 20px 60px rgb(0 0 0 / 0.35); border-color: var(--mist); }
@@ -257,15 +256,24 @@ html.is-loading body { overflow: hidden; }
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.06;
+  overflow: hidden;
+  opacity: 0.045;
+}
+/* The noise tile moves with transforms (compositor only); no blend mode over the page. */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: -110px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
-  mix-blend-mode: overlay;
+  will-change: transform;
 }
 @keyframes grain {
-  0% { background-position: 0 0; } 20% { background-position: -37px 23px; } 40% { background-position: 51px -61px; }
-  60% { background-position: -83px -17px; } 80% { background-position: 29px 71px; } 100% { background-position: 0 0; }
+  0% { transform: translate(0, 0); } 20% { transform: translate(-37px, 23px); } 40% { transform: translate(51px, -61px); }
+  60% { transform: translate(-83px, -17px); } 80% { transform: translate(29px, 71px); } 100% { transform: translate(0, 0); }
 }
+/* phones: the grain stays, it just doesn't move */
+@media (hover: none) { .grain::before { animation: none; } }
 
 /* ---------- cursor ---------- */
 .cursor { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; display: none; }
@@ -345,8 +353,8 @@ html.is-loading body { overflow: hidden; }
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(232 196 150 / 0.22), rgb(232 196 150 / 0));
   mix-blend-mode: screen;
-  filter: blur(10px);
   animation: breathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.12) translateY(-2%); opacity: 1; } }
@@ -748,3 +756,6 @@ html.is-loading body { overflow: hidden; }
   .legal-page .legal__back { display: none; }
   .legal-page .lang--nav { margin-right: 0; }
 }
+
+/* ---------- performance: looping effects rest while their section is off screen ---------- */
+.is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
