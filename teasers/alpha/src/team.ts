@@ -45,7 +45,7 @@ const TEAM_EN: Member[] = [
   },
   {
     "name": "Ivan Petrov",
-    "role": "Technology & Architecture",
+    "role": "CTO",
     "belief": "Small decisions, made early, compound over decades.",
     "bio": [
       "Ivan is an engineering leader who has built technology at scale. As Senior Vice President of Engineering at Paysafe, one of Europe’s leading payments groups, he led the teams behind platforms that millions of people rely on every day, where security, reliability and privacy are never optional. He is also one of the early backers of CADIEUX.",
