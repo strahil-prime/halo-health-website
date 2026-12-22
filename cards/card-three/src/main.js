@@ -157,7 +157,9 @@ function layout() {
   body.style.setProperty("--beam-x", tcx + finDx + "px");
   body.style.setProperty("--beam-b", H - giftTop - (th * 18) / 900 + "px");
   body.style.setProperty("--beam-h", beamH + "px");
-  body.style.setProperty("--beam-w", Math.min(W * 1.1, beamH * 1.35) + "px");
+  const beamW = Math.min(W * 1.1, beamH * 1.35);
+  body.style.setProperty("--beam-w", beamW + "px");
+  body.style.setProperty("--beam-n", ((((116 / 740) * tw) * 0.46) / beamW) * 100 + "%");
   // sheet height for stacked tips
   body.style.setProperty("--sheet-h", Math.min(H * 0.6, Math.max(360, H * 0.47)) + "px");
   sizeCanvases();
