@@ -1,4 +1,4 @@
-// Generated from team-bios.md (project files). Bios for Ivan, Strahil and Predrag are drafts pending approval.
+// Generated from team-bios.md (project files). Bios from the team docx files (2026-12-22); Ivan and Strahil are still drafts.
 import { LANG } from './i18n';
 import TEAM_I18N from './team-i18n.json';
 export interface Member { name: string; role: string; belief: string; bio: string[]; photo: string | null }
@@ -11,7 +11,7 @@ const TEAM_EN: Member[] = [
       "Maja holds a Master’s degree in Food Technology. She spent almost twenty years in marketing, which means she knows exactly what is in our food, and exactly why we buy it anyway. In 2013 she discovered lifestyle medicine and the idea that health is shaped not only by what we eat, but by how we move, sleep, handle stress and connect with others. She went on to train as a Health & Wellness Coach at Mayo Clinic, studied at Harvard Medical School Executive Education, and completed the American College of Lifestyle Medicine’s Food as Medicine and Food for Longevity programmes. In 2023 she created the MAJAMAYO method, which today is at the heart of CADIEUX.",
       "At CADIEUX, she brings this rare mix of science and real-life understanding to her mission of changing the way the world thinks about ageing and health. She believes you don’t fix one habit, you fix the day around it, and that people change when something becomes part of their day, not when someone lectures them about it. For Maja, longevity is not about one test and a piece of paper left in a drawer, but about a method that follows you home and stays with you. Her vision is a brand that is both luxurious and for everyone, so that more people can enjoy more good years with the people they love."
     ],
-    "photo": null
+    "photo": "team-maja-babic"
   },
   {
     "name": "Jovana Babić",
@@ -21,7 +21,7 @@ const TEAM_EN: Member[] = [
       "Jovana holds a Bachelor of Science in Psychology and a Master’s degree in Research and Experimental Psychology from San José State University. Her work is grounded in behavioural science: how habits form, why they fade, and what helps people stay with a change over time. Her training as a researcher taught her to ask one simple question of every idea: does it actually work? It also showed her something most health advice overlooks: knowing what is good for us and actually doing it are two very different things.",
       "At CADIEUX, Jovana is driven by a simple belief: a long, healthy life should not depend on luck, wealth or waiting until something goes wrong. The science behind it is already well established. What has been missing is a way to make it part of ordinary life, and to begin long before it feels urgent. She sees CADIEUX as that bridge between knowing and living: a method rooted in evidence, a community that keeps people going, and steady guidance that stays with them long after the first assessment. Her hope is that one day, living well will feel less like an effort and more like who we are."
     ],
-    "photo": null
+    "photo": "team-jovana-babic"
   },
   {
     "name": "Gabrielle Laramée",
@@ -55,7 +55,7 @@ const TEAM_EN: Member[] = [
   },
   {
     "name": "Ivaylo Yanev",
-    "role": "Technology & Innovation",
+    "role": "VP Engineering",
     "belief": "Technology should make living well feel effortless.",
     "bio": [
       "Ivaylo Yanev is an experienced technology leader and entrepreneur with a background in Communications and Technology from the Technical University of Sofia. With over 20 years of experience across technology, engineering, and business development, his professional journey has been driven by a passion for innovation and the ability to transform complex ideas into practical, scalable solutions.",
@@ -77,12 +77,13 @@ const TEAM_EN: Member[] = [
   {
     "name": "Predrag Daskalović",
     "role": "Head of Sales",
-    "belief": "Healthy people do their best work, and keep doing it.",
+    "belief": "Lasting success is built on understanding people and earning their trust.",
     "bio": [
-      "Predrag leads sales at CADIEUX, working with the companies, insurers and partners who want to offer their people more good years. His work is about listening first: understanding what an organisation and its people really need, and building partnerships that last well beyond the first conversation.",
-      "For Predrag, the case for longevity is a simple one: healthy people do their best work, and keep doing it for longer. He believes prevention is the most valuable investment a company can make in its people, and that the best benefit is one employees actually use and talk about at home. At CADIEUX he brings the method to the teams and leaders whose energy moves others, so that looking after your health becomes part of how great organisations work."
+      "Predrag holds a Master’s degree in Economics and brings more than twenty years of experience in sales leadership, business development, and commercial strategy across domestic and international markets. Throughout his career, he has held senior sales positions in some of Serbia’s leading companies, including Bambi, Imlek, Marbo, and Ribella, helping businesses strengthen their market positions and expand across the region and the European Union.",
+      "His expertise spans sales strategy, market development, route-to-market implementation, and commercial planning. With a strong understanding of different markets and consumer dynamics, he combines strategic thinking with a hands-on approach to building successful teams, developing partnerships, and achieving sustainable business growth.",
+      "At CADIEUX, Predrag brings his international business experience and passion for building meaningful relationships to support the brand’s growth and expansion. He believes that lasting success comes from understanding people, recognising opportunities, and building trust along the way."
     ],
-    "photo": null
+    "photo": "team-predrag-daskalovic"
   }
 ];
 

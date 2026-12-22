@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { logoSVG, markSVG, prepareReveal, playReveal, loopPotential, bindHover } from './cadieux-mark';
 import { blastCompletion } from './intro-blast';
-import { buildHelix } from './helix';
+import { buildHelixBand } from './helix-band';
 import { initTeam } from './team-ui';
 import { initForms } from './forms';
 import { applyI18n } from './i18n';
@@ -41,6 +41,9 @@ const marks = $$('[data-draw-mark]').map((el) => {
   return { el, svg };
 });
 const headerLogo = logos[0]!;
+const footMarkEl = document.querySelector<HTMLElement>('[data-foot-mark]');
+const footMark = footMarkEl ? { el: footMarkEl, svg: logoSVG({ label: 'CADIEUX' }) } : null;
+if (footMark) { footMark.svg.setAttribute('aria-hidden', 'true'); footMark.el.append(footMark.svg); if (!reduced) prepareReveal(footMark.svg); }
 if (!reduced) prepareReveal(headerLogo);
 
 /* ---------- Split words ---------- */
@@ -116,8 +119,8 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 
 /* ---------- Helix + team + forms ---------- */
-const helixHost = $('[data-helix]');
-const helix = buildHelix(helixHost, reduced);
+const helixHost = $('[data-helix-band]');
+const helix = buildHelixBand(helixHost, reduced, finePointer);
 initTeam(scrollLock, reduced);
 initForms(reduced);
 // Only the visible signup pill keeps its chrome light turning.
@@ -193,7 +196,7 @@ function heroIn() {
 function reveals() {
   if (reduced) {
     $$('[data-reveal], [data-clip], .pillars li').forEach((el) => el.removeAttribute('style'));
-    helix.show();
+    helix.reveal(true);
     return;
   }
   // Word masks
@@ -208,7 +211,7 @@ function reveals() {
   // Fade-ups in batches
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, overwrite: true, clearProps: 'transform' }),
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, overwrite: true, onComplete: () => els.forEach((e) => ((e as HTMLElement).style.transform = 'none')) }),
   });
   // Rules draw across
   $$('[data-rule]').forEach((el) => {
@@ -250,8 +253,14 @@ function reveals() {
   const o = { v: 0 };
   gsap.to(o, { v: 7, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true }, onUpdate: () => (c.textContent = String(Math.round(o.v)).padStart(2, '0')) });
   // Helix
-  ScrollTrigger.create({ trigger: helixHost, start: 'top 85%', end: 'bottom 55%', scrub: 0.6, onUpdate: (st) => helix.progress(st.progress) });
-  ScrollTrigger.create({ trigger: helixHost, start: 'top bottom', end: 'bottom top', onToggle: (st) => helix.live(st.isActive) });
+  ScrollTrigger.create({ trigger: helixHost, start: 'top bottom', end: 'bottom top', onUpdate: (st) => helix.scroll(st.progress), onToggle: (st) => helix.live(st.isActive) });
+  ScrollTrigger.create({ trigger: helixHost, start: 'top 80%', once: true, onEnter: () => helix.reveal() });
+  // Healthspan columns rise one after another
+  gsap.fromTo('[data-col]', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.14, clearProps: 'transform', scrollTrigger: { trigger: '.span-cols', start: 'top 85%', once: true } });
+  // Invitation photo drifts and settles as it scrolls through
+  gsap.fromTo('.join-media img', { yPercent: -10, scale: 1.12 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // The big footer wordmark draws itself
+  if (footMark) ScrollTrigger.create({ trigger: footMark.el, start: 'top 95%', once: true, onEnter: () => void playReveal(footMark.svg, { speed: 0.8 }) });
   // Staggered programme columns (desktop): even columns drift against the scroll
   ScrollTrigger.matchMedia({
     '(min-width: 1025px)': () => {
@@ -263,19 +272,6 @@ function reveals() {
       });
     },
   });
-  // The big monogram leans towards the pointer
-  if (finePointer) {
-    const mark = $('.join-mark');
-    const rx = gsap.quickTo(mark, 'rotationX', { duration: 1.2, ease: 'power3' });
-    const ry = gsap.quickTo(mark, 'rotationY', { duration: 1.2, ease: 'power3' });
-    gsap.set(mark, { transformPerspective: 600 });
-    $('.join').addEventListener('pointermove', (e) => {
-      const r = mark.getBoundingClientRect();
-      ry(((e.clientX - (r.left + r.width / 2)) / innerWidth) * 40);
-      rx(-((e.clientY - (r.top + r.height / 2)) / innerHeight) * 30);
-    });
-    $('.join').addEventListener('pointerleave', () => { rx(0); ry(0); });
-  }
 }
 
 /* ---------- Micro-interactions (fine pointers) ---------- */

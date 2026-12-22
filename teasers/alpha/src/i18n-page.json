@@ -278,5 +278,53 @@
  "helix.span": {
   "sr": "Zdravi vek →",
   "ru": "Здоровая жизнь →"
+ },
+ "span.c1.h": {
+  "sr": "Prošli vek",
+  "ru": "Прошлый век"
+ },
+ "span.c2.h": {
+  "sr": "Duže, ne i bolje",
+  "ru": "Дольше, но не лучше"
+ },
+ "span.c3.h": {
+  "sr": "Drugačije pitanje",
+  "ru": "Другой вопрос"
+ },
+ "fig2": {
+  "sr": "Sl. 02 — Zdravi vek: godine u kojima živite dobro, šire i duže.",
+  "ru": "Рис. 02 — Здоровая жизнь: годы, прожитые хорошо, шире и дольше."
+ },
+ "span.quiet": {
+  "sr": "<span data-split=\"\">Zdravi vek se gradi tiho,</span> <span class=\"accent\" data-split=\"\">dugo pre nego što bilo šta krene naopako.</span>",
+  "ru": "<span data-split=\"\">Здоровая жизнь строится тихо,</span> <span class=\"accent\" data-split=\"\">задолго до того, как что-то пойдёт не так.</span>"
+ },
+ "span.quiet.body": {
+  "sr": "Godine u kojima se osećate dobro su godine koje su najvažnije. Tu mi počinjemo.",
+  "ru": "Годы, когда вы чувствуете себя хорошо, — самые важные. Именно с них мы начинаем."
+ },
+ "alt.invite": {
+  "sr": "Infiniti bazen u sumrak sa pogledom na planinski venac.",
+  "ru": "Бассейн-инфинити в сумерках с видом на горный хребет."
+ },
+ "foot.about.1": {
+  "sr": "Preventivno zdravlje koje vode lekari.",
+  "ru": "Профилактическая медицина под руководством врачей."
+ },
+ "foot.about.2": {
+  "sr": "Beograd · Beč · Onlajn",
+  "ru": "Белград · Вена · Онлайн"
+ },
+ "foot.rights": {
+  "sr": "© 2026 CADIEUX. Sva prava zadržana.",
+  "ru": "© 2026 CADIEUX. Все права защищены."
+ },
+ "foot.privacy": {
+  "sr": "Privatnost",
+  "ru": "Конфиденциальность"
+ },
+ "foot.imprint": {
+  "sr": "Impresum",
+  "ru": "Выходные данные"
  }
 }
