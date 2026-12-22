@@ -31,7 +31,7 @@ const TEAM_EN: Member[] = [
       "Gabrielle holds a Bachelor’s degree in Social Science – Criminology from the University of Montreal. Her professional journey has been shaped by a genuine interest in people, human behaviour, and the many ways we can support one another. With experience in social services and people management, she has always been drawn to work that makes a meaningful difference in people’s lives.",
       "At CADIEUX, she brings this people-centred perspective to her passion for redefining how we approach health and longevity. She believes that taking care of ourselves should never mean putting life on hold or giving up the things that bring us joy. For Gabrielle, longevity is about feeling good, staying curious, enjoying meaningful experiences, and having the health to make the most of life. Her vision is to make longevity more accessible and naturally integrated into everyday life, so that living well becomes something we enjoy, not something we feel obligated to do."
     ],
-    "photo": "team-gabrielle-laramee-c2"
+    "photo": "team-gabrielle-laramee-c3"
   },
   {
     "name": "Dr. Dzihan Abazović",
@@ -51,7 +51,7 @@ const TEAM_EN: Member[] = [
       "Ivan is an engineering leader who has built technology at scale. As Senior Vice President of Engineering at Paysafe, one of Europe’s leading payments groups, he led the teams behind platforms that millions of people rely on every day, where security, reliability and privacy are never optional. He is also one of the early backers of CADIEUX.",
       "Ivan sees longevity the way he sees great systems: small, consistent decisions, made early, that compound over decades. He believes your health data deserves at least the protection we already expect for our money, and that a method like CADIEUX only works when the technology behind it is invisible, secure and always there when you need it. At CADIEUX he leads the architecture and infrastructure of the platform, so that the years you invest in your health are built on something that lasts."
     ],
-    "photo": "team-ivan-petrov-c2"
+    "photo": "team-ivan-petrov-c3"
   },
   {
     "name": "Ivaylo Yanev",
