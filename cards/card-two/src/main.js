@@ -100,6 +100,8 @@ function setDraw(p) {
   S.drawP = p;
   for (const g of segs) {
     const f = Math.min(1, Math.max(0, (p - g.s0) / (g.s1 - g.s0)));
+    if (f === g.f) continue; // only touch segments that changed (saves style work every frame)
+    g.f = f;
     g.el.style.strokeDashoffset = String(g.len * (1 - f));
   }
 }
@@ -195,7 +197,13 @@ function layout() {
 /* ------------------------------------------------------------- canvases */
 const snowC = $(".snow"), lightC = $(".lights");
 const snowX = snowC.getContext("2d"), lightX = lightC.getContext("2d");
-const DPR = Math.min(devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.5 : 2);
+// Performance: snow is soft glow sprites, so it renders at 1x (4x fewer pixels on retina, looks the same).
+// Tree lights keep a little more resolution. The loop is capped at ~60 fps (120 Hz screens drew twice as often)
+// and drops to ~30 fps on low-power devices.
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
+const SNOW_DPR = 1;
+const LOW = (navigator.hardwareConcurrency || 8) <= 4 || navigator.connection?.saveData;
+const MIN_DT = LOW ? 1000 / 31 : 1000 / 61;
 function sprite(color, size = 64) {
   const c = document.createElement("canvas"); c.width = c.height = size;
   const x = c.getContext("2d"); const g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
@@ -205,9 +213,9 @@ function sprite(color, size = 64) {
 const BRASS = sprite("214,190,160"), MIST = sprite("236,234,232"), WHITE = sprite("255,250,240");
 let flakes = [], lights = [], sparks = [];
 function sizeCanvases() {
-  snowC.width = Math.round(L.W * DPR); snowC.height = Math.round(L.H * DPR);
+  snowC.width = Math.round(L.W * SNOW_DPR); snowC.height = Math.round(L.H * SNOW_DPR);
   lightC.width = Math.round(L.tw * DPR); lightC.height = Math.round(L.th * DPR);
-  const n = Math.round(Math.min(150, (L.W * L.H) / (S.stacked ? 6500 : 9500)));
+  const n = Math.round(Math.min(LOW ? 90 : 130, (L.W * L.H) / (S.stacked ? 6500 : 9500)));
   flakes = Array.from({ length: reduced ? Math.round(n / 3) : n }, () => newFlake(true));
 }
 function newFlake(anywhere) {
@@ -231,15 +239,16 @@ const toTree = (x, y) => [((x - 560) / 740) * L.tw * DPR, ((y - 30) / 900) * L.t
 let last = performance.now(), running = true, T = 0;
 function frame(now) {
   if (!running) return;
+  if (now - last < MIN_DT) { requestAnimationFrame(frame); return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
   // snow
   snowX.clearRect(0, 0, snowC.width, snowC.height);
   for (const f of flakes) {
     f.y += f.vy * dt; f.x += Math.sin(T * 0.6 + f.ph) * 8 * dt;
     if (f.y > L.H + 10) Object.assign(f, newFlake(false));
-    const s = f.r * 5 * DPR;
+    const s = f.r * 5 * SNOW_DPR;
     snowX.globalAlpha = f.a * (0.75 + 0.25 * Math.sin(T * 1.3 + f.ph));
-    snowX.drawImage(f.brass ? BRASS : MIST, f.x * DPR - s / 2, f.y * DPR - s / 2, s, s);
+    snowX.drawImage(f.brass ? BRASS : MIST, f.x * SNOW_DPR - s / 2, f.y * SNOW_DPR - s / 2, s, s);
   }
   // sparks (gift)
   for (let i = sparks.length - 1; i >= 0; i--) {
@@ -247,9 +256,9 @@ function frame(now) {
     p.life -= dt; if (p.life <= 0) { sparks.splice(i, 1); continue; }
     p.vy -= 8 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.99;
     const k = Math.min(1, p.life / p.max * 1.6);
-    const s = p.r * 6 * DPR;
+    const s = p.r * 6 * SNOW_DPR;
     snowX.globalAlpha = k * p.a;
-    snowX.drawImage(p.brass ? BRASS : WHITE, p.x * DPR - s / 2, p.y * DPR - s / 2, s, s);
+    snowX.drawImage(p.brass ? BRASS : WHITE, p.x * SNOW_DPR - s / 2, p.y * SNOW_DPR - s / 2, s, s);
   }
   snowX.globalAlpha = 1;
   // tree lights + drawing head
