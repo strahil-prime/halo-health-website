@@ -329,8 +329,8 @@ section { position: relative; }
 .trow.has-open .tcard-media { height: 100%; }
 .trow.has-open .tcard-meta, .trow.has-open .tcard-soon, .trow.has-open .read { opacity: 0; pointer-events: none; }
 .trow.has-open .tcard:not(.is-open) .tcard-strip { opacity: 1; transition-delay: 0.35s; }
-.trow.has-open .tcard:not(.is-open) .tcard-media img { filter: grayscale(1) brightness(0.55); }
-.trow.has-open .tcard:not(.is-open):hover .tcard-media img { filter: grayscale(1) brightness(0.8); }
+.trow.has-open .tcard:not(.is-open) .tcard-media img { filter: saturate(0.55) brightness(0.55); }
+.trow.has-open .tcard:not(.is-open):hover .tcard-media img { filter: saturate(0.7) brightness(0.8); }
 .tcard.is-open .tcard-media { border: 1px solid rgba(255, 255, 255, 0.14); background: #121318; }
 .tcard.is-open .tcard-media img { width: var(--pw); right: auto; transform: none; }
 .tcard.is-open .tcard-bio { pointer-events: auto; }
