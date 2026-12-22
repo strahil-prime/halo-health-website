@@ -34,16 +34,22 @@ export function t(id, vars) {
 export const has = (id) => !!table(id);
 export const Q = LANG === "ru" ? ["«", "»"] : LANG === "sr" ? ["„", "”"] : ["“", "”"];
 
-/** Same page in another language (keeps the path, drops the hash). */
+/** Same page in another language (keeps the path, drops the hash). Always explicit,
+ *  English included: without ?lang the browser language would win again. */
 export const hrefFor = (l) => {
   const u = new URL(location.href);
   u.hash = "";
-  if (l === "en") u.searchParams.delete("lang");
-  else u.searchParams.set("lang", l);
+  u.searchParams.set("lang", l);
   return u.pathname + u.search;
 };
-/** Internal link that keeps the current language. */
-const withLang = (href) => (LANG === "en" ? href : href + (href.includes("?") ? "&" : "?") + "lang=" + LANG);
+/** Internal link that keeps the current language (English too, once it has been chosen). */
+const explicit = new URLSearchParams(location.search).has("lang");
+const withLang = (href) => {
+  if (LANG === "en" && !explicit) return href;
+  const u = new URL(href, location.href);
+  u.searchParams.set("lang", LANG);
+  return u.pathname + u.search + u.hash;
+};
 
 /** The language switch: three tiny letters, the current one lit. */
 export const switchHTML = (cls = "") =>
@@ -57,6 +63,10 @@ export const switchHTML = (cls = "") =>
 export function applyDOM(root = document) {
   document.documentElement.lang = LANG === "sr" ? "sr-Latn" : LANG;
   root.querySelectorAll("[data-lang-switch]").forEach((el) => (el.outerHTML = switchHTML(el.dataset.langSwitch || "")));
+  // carry the language to the other pages (never touch the switch's own links)
+  root.querySelectorAll('a[href^="/privacy/"], a[href^="/imprint/"], a[href="/"]').forEach((a) => {
+    if (!a.closest(".lang")) a.setAttribute("href", withLang(a.getAttribute("href")));
+  });
   if (LANG === "en") return;
   root.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
   root.querySelectorAll("[data-i18n-attr]").forEach((el) =>
@@ -65,7 +75,6 @@ export function applyDOM(root = document) {
       el.setAttribute(attr.trim(), t(id.trim()));
     }),
   );
-  root.querySelectorAll('a[href^="/privacy/"], a[href^="/imprint/"], a[href="/"]').forEach((a) => a.setAttribute("href", withLang(a.getAttribute("href"))));
   const title = document.querySelector("[data-i18n-title]");
   if (title) document.title = t(title.dataset.i18nTitle);
   const desc = document.querySelector('meta[name="description"][data-i18n-content]');
