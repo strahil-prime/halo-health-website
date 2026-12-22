@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="preload">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0C0F" />
+    <title>Something is taking shape · CADIEUX</title>
+    <meta name="description" content="A holiday card from CADIEUX. Open the six ornaments, then the gift." />
+    <link rel="canonical" href="https://cadieux-card-three.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CADIEUX" />
+    <meta property="og:title" content="Something is taking shape" />
+    <meta property="og:description" content="A holiday card from CADIEUX. Open the six ornaments, then the gift under the tree." />
+    <meta property="og:url" content="https://cadieux-card-three.vercel.app/" />
+    <meta property="og:image" content="https://cadieux-card-three.vercel.app/og.jpg?v=1" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A tree of light shaped like a DNA double helix, with six glass ornaments and the CADIEUX circle as its star." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Something is taking shape" />
+    <meta name="twitter:description" content="A holiday card from CADIEUX." />
+    <meta name="twitter:image" content="https://cadieux-card-three.vercel.app/og.jpg?v=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/img/bg-1280.webp" media="(max-width: 900px)" />
+    <link rel="preload" as="image" href="/img/bg-2400.webp" media="(min-width: 901px)" />
+  </head>
+  <body data-state="intro">
+    <div class="bg" aria-hidden="true"></div>
+    <canvas class="snow" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <a class="brand" href="#" aria-label="CADIEUX" data-logo></a>
+    </header>
+
+    <main class="stage">
+      <section class="copy" aria-live="polite">
+        <div class="copy-block" data-for="intro">
+          <h1 class="display" data-i18n-html="introTitle">Something is <em>taking shape.</em></h1>
+          <button class="pill pill--signature" type="button" data-start data-i18n="start">Open your card</button>
+        </div>
+        <div class="copy-block" data-for="tree">
+          <h2 class="display" data-i18n-html="treeTitle">Open them <em>one by one.</em></h2>
+        </div>
+        <div class="copy-block" data-for="complete">
+          <h2 class="display" data-i18n-html="completeTitle">One more, <em>just for you.</em></h2>
+          <button class="pill pill--signature" type="button" data-open-gift data-i18n="openGift">Open the gift</button>
+        </div>
+      </section>
+
+      <div class="tree-wrap" data-i18n-aria="treeAria" aria-label="A tree shaped like a DNA helix, with six ornaments">
+        <div class="tree">
+          <div class="topper" aria-hidden="true"><div class="topper-glow"></div><span data-mono></span></div>
+          <svg class="garland" viewBox="560 30 740 900" aria-hidden="true"><g class="rings"></g></svg>
+          <canvas class="lights" aria-hidden="true"></canvas>
+          <div class="ornaments"></div>
+          <button class="gift" type="button" data-open-gift data-i18n-aria="giftAria" aria-label="Open the gift under the tree" tabindex="-1">
+            <span class="gift-glow"></span>
+            <span class="gift-box"></span>
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-lid"><span class="gift-ribbon-l"></span><span class="gift-bow"><i></i><i></i><b></b></span></span>
+          </button>
+        </div>
+      </div>
+
+      <section class="finale" aria-live="polite">
+        <div class="beam" aria-hidden="true"></div>
+        <div class="finale-inner">
+          <h2 class="display display--center" data-i18n-html="finTitle">Something new<br /><em>is waiting.</em></h2>
+          <div class="actions">
+            <a class="pill pill--signature" data-site href="#" target="_blank" rel="noopener" data-i18n="visit">Visit Cadieux</a>
+            <button class="pill pill--signature pill--quiet" type="button" data-share data-i18n="shareThis">Share This</button>
+          </div>
+          <p class="finale-greeting"><em data-i18n="greet">Happy holidays.</em><span data-i18n="sign">The CADIEUX team</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="progress" aria-label="0 of 6 ornaments opened">
+        <span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="greeting">
+        <em data-i18n="greet">Happy holidays.</em>
+        <span data-i18n="sign">The CADIEUX team</span>
+      </div>
+      <div class="corner"><div class="lang" data-lang></div><button class="sound" type="button" aria-pressed="false" data-sound><span class="sound-dot"></span><span class="sound-label">Sound off</span></button></div>
+    </footer>
+
+    <div class="tip" role="dialog" aria-modal="true" aria-labelledby="tip-title" hidden>
+      <div class="tip-scrim" data-close></div>
+      <div class="tip-panel">
+        <span class="tip-grab" aria-hidden="true"></span>
+        <div class="tip-media">
+          <span class="tip-ripple"></span><span class="tip-ripple"></span>
+          <span class="tip-cap"></span>
+          <div class="tip-orb"><img alt="" /></div>
+        </div>
+        <div class="tip-text">
+          <p class="eyebrow tip-pillar"></p>
+          <h2 class="display tip-title" id="tip-title"></h2>
+                    <div class="actions">
+            <button class="pill pill--signature" type="button" data-next data-i18n="next">Next ornament</button>
+            <button class="pill pill--ghost" type="button" data-close data-i18n="back">Back to the tree</button>
+          </div>
+        </div>
+        <button class="tip-x" type="button" data-close data-i18n-aria="close" aria-label="Close"><span data-i18n="close">Close</span> <span aria-hidden="true">✕</span></button>
+      </div>
+    </div>
+
+    <div class="share-pop" role="dialog" data-i18n-aria="sharePanel" aria-label="Share this card" hidden>
+      <div class="share-scrim" data-share-close></div>
+      <div class="share-panel">
+        <p class="eyebrow" data-i18n="sharePanel">Share this card</p>
+        <div class="share-grid">
+          <button type="button" data-copy data-i18n="copy">Copy link</button>
+          <a data-net="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-net="viber">Viber</a>
+          <a data-net="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-net="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a data-net="x" target="_blank" rel="noopener">X</a>
+          <a data-net="email" data-i18n="email">Email</a>
+        </div>
+        <button class="text-btn" type="button" data-share-close data-i18n="close">Close</button>
+      </div>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <noscript><p class="noscript">This holiday card needs JavaScript. Visit cadieux-teaser-website-alpha.vercel.app</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
