@@ -81,7 +81,7 @@ ol, ul { list-style: none; }
 
 /* split words */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; padding-right: 0.06em; margin-right: -0.06em; }
-.wi { display: inline-block; will-change: transform; }
+.wi { display: inline-block; }
 .sw { transition: none; }
 
 /* ---------- Intro ---------- */
@@ -93,7 +93,7 @@ ol, ul { list-style: none; }
 html:not(.is-loading) .intro { pointer-events: none; }
 
 /* grain */
-.grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1.2s steps(6) infinite; }
+.grain { position: fixed; inset: -8%; z-index: 90; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1.2s steps(6) infinite; }
 @keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } }
 
 /* progress */
@@ -160,8 +160,11 @@ section { position: relative; }
 .hero-title .accent { display: block; font-size: var(--fs-accent); line-height: 1.04; margin-top: 0.04em; }
 .hero-sub { margin: 30px auto 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
 .scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); padding-left: 0.4em; }
-.scroll-cue i { width: 1px; height: 44px; background: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,0)); transform-origin: 50% 0; animation: cue 2.4s var(--ease-io) infinite; }
-@keyframes cue { 0% { transform: scaleY(0); transform-origin: 50% 0; } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+.scroll-cue i { position: relative; width: 1px; height: 44px; overflow: hidden; background: rgba(255, 255, 255, 0.1); }
+/* A light runs down the line: transform only, so it stays on the compositor. */
+.scroll-cue i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation: cue 2.4s var(--ease-io) infinite; }
+.is-offscreen .scroll-cue i::after { animation-play-state: paused; }
+@keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
 
 /* Signup */
 .signup { position: relative; width: min(560px, 100%); margin: 40px auto 0; display: grid; grid-template-columns: 1fr auto; align-items: center; border: 1px solid rgba(255, 255, 255, 0.42); border-radius: 99px; padding: 4px; transition: border-color 0.4s, background 0.4s, box-shadow 0.6s; }
@@ -187,15 +190,19 @@ section { position: relative; }
 /* Chrome ring: a thin polished-metal outline around the pill with light and
    small cyan / Dusk navy glints travelling round it (a rotating conic light,
    masked to a 1.5px ring; transform-only animation). */
-.pill-ring, .pill-glow { position: absolute; inset: -3px; border-radius: 99px; pointer-events: none; overflow: hidden; z-index: -2; }
-.pill-ring { padding: 1.5px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.pill-glow { inset: -5px; padding: 3.5px; filter: blur(5px); opacity: 0.45; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.6s var(--ease); }
-.pill-ring-light { position: absolute; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+/* Chrome ring: a rounded clip with a conic light turning inside it. The white
+   pill covers the middle, and a thin dark edge on the pill leaves a 1.5px
+   metal line. Rotation is a transform, so it runs on the compositor. */
+.pill-ring { position: absolute; inset: -3px; border-radius: 99px; pointer-events: none; z-index: -3; overflow: hidden; }
+.pill-ring::before { content: ''; position: absolute; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; margin: -70% 0 0 -70%; border-radius: 50%; will-change: transform;
   background: conic-gradient(#3a3d48 0deg, #80858f 28deg, #e6e9ef 46deg, #fff 52deg, #9fe3ee 57deg, #b9b2df 61deg, #5b6380 70deg, #2c3541 98deg, #6d7280 145deg, #d9dde5 172deg, #44485a 196deg, #7d8290 236deg, #f4f6fa 258deg, #fff 262deg, #9fe3ee 266deg, #e6d3c2 270deg, #393e50 284deg, #2c3541 318deg, #3a3d48 360deg);
   animation: chrome-spin 5.5s linear infinite; }
-.pill-glow .pill-ring-light { animation-delay: -0.15s; }
-.pill:hover .pill-glow, .pill:focus-visible .pill-glow { opacity: 0.8; }
-@keyframes chrome-spin { to { rotate: 360deg; } }
+/* The pill's face, drawn above the ring: white fill, the thin dark gap and a
+   soft static halo (no blur filter). The brass hover fill sits above it. */
+.pill-glow { position: absolute; inset: 0; border-radius: 99px; pointer-events: none; z-index: -2; background: var(--white); box-shadow: 0 0 0 1.5px rgba(10, 10, 11, 0.72), 0 0 12px 3px rgba(159, 227, 238, 0.08); transition: box-shadow 0.6s var(--ease); }
+.pill:hover .pill-glow, .pill:focus-visible .pill-glow { box-shadow: 0 0 0 1.5px rgba(10, 10, 11, 0.72), 0 0 16px 4px rgba(159, 227, 238, 0.16); }
+.is-offscreen .pill-ring::before { animation-play-state: paused; }
+@keyframes chrome-spin { to { transform: rotate(360deg); } }
 .pill-label { position: relative; display: inline-block; }
 .pill-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; overflow: hidden; position: relative; }
 .pill-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--white); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.6s var(--ease); }
@@ -254,7 +261,8 @@ section { position: relative; }
 .span-copy .body + .body { margin-top: 22px; }
 .span-copy { max-width: 520px; }
 .helix { position: relative; margin-top: -40px; }
-.helix svg { width: 100%; height: auto; display: block; overflow: visible; }
+.helix svg { position: relative; width: 100%; height: auto; display: block; overflow: visible; }
+.helix-canvas { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 680 / 560; pointer-events: none; }
 .helix .strand { fill: none; stroke: rgba(255, 255, 255, 0.82); stroke-width: 1.1; }
 .helix .hatch line { stroke: rgba(255, 255, 255, 0.24); stroke-width: 0.7; }
 .helix .axis { stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; }
@@ -530,9 +538,9 @@ section { position: relative; }
 @media (min-width: 761px) { .sheet { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .scroll-cue i { animation: none; }
+  .grain, .scroll-cue i::after { animation: none; }
   .js [data-reveal], .js .pillars li { opacity: 1; transform: none; }
-  .pill-ring-light { animation: none; }
+  .pill-ring::before { animation: none; }
   .js [data-clip] { clip-path: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

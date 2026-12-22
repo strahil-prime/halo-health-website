@@ -36,23 +36,24 @@ function offset(x: number, t: number) {
 
 export function buildHelix(host: HTMLElement, reduced: boolean) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
-  const defs = el('defs');
-  const clip = el('clipPath', { id: 'hx-clip' });
-  const clipRect = el('rect', { x: 0, y: 0, width: 0, height: H });
-  clip.append(clipRect);
-  defs.append(clip);
-  svg.append(defs);
 
-  const g = el('g', { 'clip-path': 'url(#hx-clip)' });
-  const hatch = el('g', { class: 'hatch' });
+  // Strands and hatching are drawn on a canvas under the SVG: redrawing ~120
+  // lines there costs a fraction of rewriting as many SVG attributes per frame.
+  const canvas = document.createElement('canvas');
+  canvas.className = 'helix-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d')!;
   const xs: number[] = [];
   for (let x = X0 + 2; x < X1; x += STEP) xs.push(x);
-  const lines = xs.map(() => el('line'));
-  hatch.append(...lines);
-  const a = el('path', { class: 'strand' });
-  const b = el('path', { class: 'strand' });
-  const ends = el('path', { class: 'strand' });
-  g.append(hatch, a, b, ends);
+  let scale = 1;
+  const resize = () => {
+    const w = host.clientWidth || W;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scale = w / W;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(w * (H / W) * dpr);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  };
 
   const todayG = el('g', { class: 'today' });
   const label = el('text', { x: TODAY, y: 52, 'text-anchor': 'middle' });
@@ -70,43 +71,57 @@ export function buildHelix(host: HTMLElement, reduced: boolean) {
   hs.textContent = tr('helix.span', 'Healthspan →');
   const probe = el('line', { class: 'probe', x1: 0, x2: 0, y1: 20, y2: AXIS });
 
-  svg.append(g, axis, age, hs, todayG, probe);
-  host.append(svg);
+  svg.append(axis, age, hs, todayG, probe);
+  host.append(canvas, svg);
+  resize();
+  new ResizeObserver(() => { resize(); draw(); }).observe(host);
 
   let t = 0;
   let prog = reduced ? 1 : 0;
   let pointerX = -999;
 
   function draw() {
-    let pa = '';
-    let pb = '';
-    for (let x = X0; x <= X1; x += 2) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, prog * (W + 10), H);
+    ctx.clip();
+    // hatching
+    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = 'rgba(255,255,255,0.24)';
+    ctx.beginPath();
+    const lit: [number, number, number][] = [];
+    for (const x of xs) {
       const o = offset(x, t);
-      pa += `${x === X0 ? 'M' : 'L'}${x} ${(CY - o).toFixed(2)}`;
-      pb += `${x === X0 ? 'M' : 'L'}${x} ${(CY + o).toFixed(2)}`;
+      const d = Math.abs(x - pointerX);
+      if (d < 70) { lit.push([x, o, 0.85 - (d / 70) * 0.6]); continue; }
+      ctx.moveTo(x, CY - o);
+      ctx.lineTo(x, CY + o);
     }
-    a.setAttribute('d', pa);
-    b.setAttribute('d', pb);
+    ctx.stroke();
+    for (const [x, o, al] of lit) {
+      ctx.strokeStyle = `rgba(186,160,132,${al.toFixed(2)})`;
+      ctx.beginPath(); ctx.moveTo(x, CY - o); ctx.lineTo(x, CY + o); ctx.stroke();
+    }
+    // strands and end caps
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+    ctx.beginPath();
+    for (let x = X0; x <= X1; x += 2) { const o = offset(x, t); if (x === X0) ctx.moveTo(x, CY - o); else ctx.lineTo(x, CY - o); }
+    for (let x = X0; x <= X1; x += 2) { const o = offset(x, t); if (x === X0) ctx.moveTo(x, CY + o); else ctx.lineTo(x, CY + o); }
     const o0 = offset(X0, t);
     const o1 = offset(X1, t);
-    ends.setAttribute('d', `M${X0} ${CY - o0}L${X0} ${CY + o0}M${X1} ${CY - o1}L${X1} ${CY + o1}`);
-    xs.forEach((x, i) => {
-      const o = offset(x, t);
-      const ln = lines[i]!;
-      ln.setAttribute('x1', String(x));
-      ln.setAttribute('x2', String(x));
-      ln.setAttribute('y1', (CY - o).toFixed(2));
-      ln.setAttribute('y2', (CY + o).toFixed(2));
-      const d = Math.abs(x - pointerX);
-      ln.style.stroke = d < 70 ? `rgba(186,160,132,${(0.85 - (d / 70) * 0.6).toFixed(2)})` : '';
-    });
+    ctx.moveTo(X0, CY - o0); ctx.lineTo(X0, CY + o0);
+    ctx.moveTo(X1, CY - o1); ctx.lineTo(X1, CY + o1);
+    ctx.stroke();
+    ctx.restore();
     const ot = offset(TODAY, t);
     d1.setAttribute('cy', (CY - ot).toFixed(2));
     d2.setAttribute('cy', (CY + ot).toFixed(2));
   }
 
   function applyProgress() {
-    clipRect.setAttribute('width', String(prog * (W + 10)));
+    draw();
     const todayOn = Math.min(1, Math.max(0, (prog * W - TODAY + 30) / 60));
     todayG.style.opacity = String(todayOn);
     todayG.style.transform = `translateY(${(1 - todayOn) * 10}px)`;
@@ -119,9 +134,10 @@ export function buildHelix(host: HTMLElement, reduced: boolean) {
 
   let raf = 0;
   let running = false;
+  let last = 0;
   const tick = (now: number) => {
-    t = now / 1000;
-    draw();
+    // The breathing is slow: 30 frames a second is plenty.
+    if (now - last > 32) { last = now; t = now / 1000; draw(); }
     if (running) raf = requestAnimationFrame(tick);
   };
 

@@ -56,13 +56,32 @@ $$('[data-scrub-words]').forEach((el) => splitWords(el, 'scrub'));
 
 /* ---------- Smooth scroll ---------- */
 let lenis: Lenis | null = null;
+let wakeScroll = () => {};
 if (!reduced) {
   lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), touchMultiplier: 1.4 });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis!.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  // Lenis only needs frames while the page moves. Let it sleep when idle so an
+  // untouched page stops asking for a new frame 60 times a second.
+  const raf = (t: number) => lenis!.raf(t * 1000);
+  let awake = false;
+  let idle = 0;
+  const sleep = () => {
+    if (lenis!.isScrolling) { idle = window.setTimeout(sleep, 400); return; }
+    awake = false;
+    gsap.ticker.remove(raf);
+  };
+  const wake = () => {
+    if (!awake) { awake = true; gsap.ticker.add(raf); }
+    clearTimeout(idle);
+    idle = window.setTimeout(sleep, 1600);
+  };
+  for (const ev of ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'scroll']) addEventListener(ev, wake, { passive: true, capture: true });
+  wake();
+  wakeScroll = wake;
 }
 export const scrollLock = (on: boolean) => {
+  wakeScroll();
   if (lenis) (on ? lenis.stop() : lenis.start());
   document.body.style.overflow = on ? 'hidden' : '';
 };
@@ -72,6 +91,7 @@ $$<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
     const target = id === '#top' ? 0 : $(id);
     if (target === null) return;
     e.preventDefault();
+    wakeScroll();
     if (lenis) lenis.scrollTo(target as HTMLElement | number, { duration: 1.8, offset: id === '#join' ? -40 : 0 });
     else if (typeof target === 'number') scrollTo({ top: 0 }); else (target as HTMLElement).scrollIntoView();
     if (id === '#join') setTimeout(() => $<HTMLInputElement>('#email-join').focus({ preventScroll: true }), 1700);
@@ -100,6 +120,9 @@ const helixHost = $('[data-helix]');
 const helix = buildHelix(helixHost, reduced);
 initTeam(scrollLock, reduced);
 initForms(reduced);
+// Only the visible signup pill keeps its chrome light turning.
+const offscreen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)));
+$$('[data-signup], .hero').forEach((f) => offscreen.observe(f));
 
 /* ---------- Intro ---------- */
 function intro(): Promise<void> {
@@ -153,8 +176,8 @@ function heroIn() {
   const tl = gsap.timeline();
   tl.to(heroMedia, { scale: 1, duration: 2.8, ease: 'expo.out' }, 0)
     .to('.hero-eyebrow', { opacity: 1, y: 0, duration: 1.2, ease: EASE }, 0.25)
-    .to('.hero-title .display .wi', { yPercent: 0, duration: 1.5, ease: EASE, stagger: 0.07 }, 0.35)
-    .to('.hero-title .accent .wi', { yPercent: 0, duration: 1.6, ease: EASE, stagger: 0.09 }, 0.6)
+    .to('.hero-title .display .wi', { yPercent: 0, duration: 1.5, ease: EASE, stagger: 0.07, clearProps: 'transform' }, 0.35)
+    .to('.hero-title .accent .wi', { yPercent: 0, duration: 1.6, ease: EASE, stagger: 0.09, clearProps: 'transform' }, 0.6)
     .to('.hero-sub, .hero-content .signup', { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.12 }, 0.95)
     .to(header, { opacity: 1, y: 0, duration: 1.2, ease: EASE, clearProps: 'transform,opacity' }, 0.9)
     .add(() => void playReveal(headerLogo, { speed: 1.4 }), 0.8)
@@ -179,13 +202,13 @@ function reveals() {
     gsap.set(words, { yPercent: 115, rotate: 3 });
     ScrollTrigger.create({
       trigger: el, start: 'top 88%', once: true,
-      onEnter: () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 1.5, ease: EASE, stagger: 0.055 }),
+      onEnter: () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 1.5, ease: EASE, stagger: 0.055, clearProps: 'transform' }),
     });
   });
   // Fade-ups in batches
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, overwrite: true }),
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, overwrite: true, clearProps: 'transform' }),
   });
   // Rules draw across
   $$('[data-rule]').forEach((el) => {
@@ -210,7 +233,11 @@ function reveals() {
       trigger: el, start: 'top 82%', end: 'bottom 52%', scrub: true,
       onUpdate: (st) => {
         const lit = st.progress * words.length;
-        words.forEach((w, k) => (w.style.opacity = String(0.16 + 0.84 * Math.min(1, Math.max(0, lit - k)))));
+        words.forEach((w, k) => {
+          // Write only when a word's light actually changes.
+          const v = (0.16 + 0.84 * Math.min(1, Math.max(0, lit - k))).toFixed(2);
+          if (w.dataset.o !== v) { w.dataset.o = v; w.style.opacity = v; }
+        });
       },
     });
   });
