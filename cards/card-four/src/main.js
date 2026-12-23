@@ -60,6 +60,7 @@ async function onDone() {
   sound.finale();
   await wait(700);
   setState("finale");
+  refit();
   $("[data-share]").tabIndex = 0; $("[data-replay]").tabIndex = 0;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -70,6 +71,7 @@ function replay() {
   dots.forEach((d) => d.classList.remove("on", "now"));
   $("[data-share]").tabIndex = -1; $("[data-replay]").tabIndex = -1;
   setState("film");
+  refit();
   if (film) film.replay(); else fb.replay();
 }
 $("[data-replay]").addEventListener("click", replay);
@@ -103,17 +105,18 @@ function fallback() {
 /* ------------------------------------------------------------ layout */
 // Phones: the tree fills the space between the tallest headline (opening or closing) and the buttons,
 // keeping room for the Share button that slides in under "Save your seat" at the end.
-let onLangChange = null;
+let onLangChange = null, refit = () => {};
 function mobileBounds() {
   const w = innerWidth, h = innerHeight;
   const stacked = w / h < 0.9 || w < 760;
   body.classList.toggle("stacked", stacked);
   if (!stacked) return null;
   const textBottom = Math.max(...[".line-open", ".closing-lines"].map((s) => $(s).getBoundingClientRect().bottom));
-  const ctaTop = $(".pill--cta").getBoundingClientRect().top;
-  const shareRoom = body.dataset.state === "finale" ? 0 : 56;
-  const top = textBottom + Math.min(28, h * 0.03);
-  const bottom = ctaTop - shareRoom - 34;
+  // the bar's bottom edge never moves; at the end it holds Save your seat (50) + gap (10) + Share (46)
+  const fin = body.dataset.state === "finale";
+  const ctaTop = $(".cta-bar").getBoundingClientRect().bottom - (fin ? 106 : 50);
+  const top = textBottom + Math.min(10, h * 0.012);
+  const bottom = ctaTop - (fin ? 38 : Math.min(26, h * 0.03)); // at the end, "Watch again" sits in the gap
   return { top, bottom: Math.max(bottom, top + h * 0.3) };
 }
 function applyLayout(L) {
@@ -205,10 +208,12 @@ async function boot() {
   if (!ok) { fallback(); fallbackLayout(); addEventListener("resize", fallbackLayout); }
   else {
     film.on("layout", applyLayout);
+    film.on("star", (s) => { star.style.setProperty("--x", `${s.x}px`); star.style.setProperty("--y", `${s.y}px`); star.style.setProperty("--s", `${Math.max(22, s.size)}px`); });
     const fit = () => film.setBounds(mobileBounds());
     fit(); addEventListener("resize", () => requestAnimationFrame(fit));
     document.fonts?.ready.then(fit);
     onLangChange = fit;
+    refit = () => film.setBounds(mobileBounds(), true);
     film.on("reveal", onReveal); film.on("hold", onHold); film.on("leave", onLeave); film.on("settled", onSettled); film.on("done", onDone);
     film.on("drawn", () => star.classList.add("on"));
     await Promise.race([film.ready.catch(() => {}), wait(2500)]);
@@ -222,7 +227,7 @@ async function boot() {
   if (params.get("state") === "finale") {
     if (film) { film.drawT = 1; film.U.uDraw.value = 1.02; film.orns.forEach((o) => { o.pop = 1; o.openTo = 1; o.open = 1; }); film.next = 5; film.done = true; film.auto = false; film.warmTo = 1; film.emit("drawn"); }
     dots.forEach((d) => d.classList.add("on"));
-    setTimeout(() => { star.classList.add("whole"); setState("finale"); }, 1600);
+    setTimeout(() => { star.classList.add("whole"); setState("finale"); refit(); }, 1600);
     return;
   }
   if (!ok) { star.classList.add("on"); fb.start(); return; }

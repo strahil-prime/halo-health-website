@@ -360,8 +360,8 @@ export class Film {
   }
 
   /* ------------------------------------------------------------ layout */
-  setBounds(b) { this.bounds = b; this.resize(); }
-  resize() {
+  setBounds(b, ease = false) { this.bounds = b; this.resize(ease); }
+  resize(ease = false) {
     const w = innerWidth, h = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, w < 760 ? 1.75 : 2);
     this.renderer.setPixelRatio(dpr);
@@ -375,24 +375,33 @@ export class Film {
       : { cx: w / h > 1.5 ? 0.665 : 0.7, cy: 0.5, frac: 0.8, fracW: 0.5 };
     let dist = span / (2 * t * L.frac);
     dist = Math.max(dist, (2 * (RB + 0.5)) / (2 * t * (w / h) * L.fracW));
-    const cam = this.camera;
-    cam.aspect = w / h;
-    cam.position.set(0, mid + dist * 0.11, dist);
-    cam.lookAt(0, mid, 0);
-    cam.setViewOffset(w, h, (0.5 - L.cx) * w, (0.5 - L.cy) * h, w, h);
-    cam.updateProjectionMatrix();
-    cam.updateMatrixWorld();
+    this.camT = { dist, cx: L.cx, cy: L.cy };
+    if (!ease || !this.camC) this.camC = { ...this.camT };
     this.U.uPx.value = (h * dpr) / (2 * t);
     this.dist = dist;
+    this.applyCam();
     // where an ornament comes forward to, in CSS px
     const top = B ? B.top : h * 0.3, avail = B ? B.bottom - B.top : h * 0.52;
     const d = stacked ? Math.min(w * 0.62, avail * 0.56) : Math.min(h * 0.46, w * 0.3);
     const target = stacked ? { x: w * 0.5, y: top + avail * 0.34, d } : { x: w * L.cx, y: h * 0.48, d };
-    // the star on screen
-    const sp = this.starPos.clone().project(cam), sp2 = this.starPos.clone().add(new THREE.Vector3(0.36, 0, 0)).project(cam);
-    const star = { x: (sp.x + 1) / 2 * w, y: (1 - sp.y) / 2 * h, size: Math.abs(sp2.x - sp.x) / 2 * w * 2 };
-    this.layout = { w, h, stacked, target, star, treeX: L.cx * w };
+    this.layout = { w, h, stacked, target, star: this.starScreen(), treeX: L.cx * w };
     this.emit("layout", this.layout);
+  }
+  // camera framing (eased when the bounds change, e.g. when Share slides in on phones)
+  applyCam() {
+    const w = innerWidth, h = innerHeight, c = this.camC, cam = this.camera;
+    const mid = (H + 0.85 - 0.3) / 2;
+    cam.aspect = w / h;
+    cam.position.set(0, mid + c.dist * 0.11, c.dist);
+    cam.lookAt(0, mid, 0);
+    cam.setViewOffset(w, h, (0.5 - c.cx) * w, (0.5 - c.cy) * h, w, h);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+  }
+  starScreen() {
+    const w = innerWidth, h = innerHeight, cam = this.camera;
+    const sp = this.starPos.clone().project(cam), sp2 = this.starPos.clone().add(new THREE.Vector3(0.36, 0, 0)).project(cam);
+    return { x: (sp.x + 1) / 2 * w, y: (1 - sp.y) / 2 * h, size: Math.abs(sp2.x - sp.x) / 2 * w * 2 };
   }
 
   targetWorld() {
@@ -470,6 +479,14 @@ export class Film {
     this.time += dt;
     const U = this.U;
     U.uTime.value = this.time;
+    const cc = this.camC, ct = this.camT;
+    if (Math.abs(cc.dist - ct.dist) > 1e-3 || Math.abs(cc.cy - ct.cy) > 1e-4) {
+      const k = Math.min(1, dt * 2.2);
+      cc.dist += (ct.dist - cc.dist) * k; cc.cy += (ct.cy - cc.cy) * k; cc.cx += (ct.cx - cc.cx) * k;
+      this.applyCam();
+      this.layout.star = this.starScreen();
+      this.emit("star", this.layout.star);
+    }
 
     // intro: the helix draws itself from the root up
     if (this.drawT >= 0 && this.drawT < 1) {

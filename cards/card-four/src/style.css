@@ -188,7 +188,7 @@ body.stacked .corner { position: fixed; z-index: 21; right: var(--pad); top: cal
 body.stacked .lang-btn .chev { transform: none; }
 body.stacked .lang.open .chev { transform: rotate(180deg); }
 body.stacked .lang-menu { top: calc(100% + 14px); bottom: auto; transform-origin: 85% 0; animation-name: langIn; background: rgba(21,30,41,.96); }
-body.stacked .replay { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--bot) + 120px); }
+body.stacked .replay { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--bot) + 114px); }
 
 @media (prefers-reduced-motion: reduce) {
   .line-open, .rt, .cl { filter: none !important; transform: none !important; }
