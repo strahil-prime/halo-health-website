@@ -52,7 +52,9 @@ body.stacked .bg::after { background: linear-gradient(180deg, rgba(11,12,15,.92)
 .star { position: fixed; z-index: 3; left: var(--x, 50%); top: var(--y, 10%); width: var(--s, 40px); height: var(--s, 40px); transform: translate(-50%, -50%); color: var(--mist); pointer-events: none; opacity: 0; transition: opacity 1s var(--ease); }
 .star.on { opacity: 1; }
 .star .mono { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 6px rgba(201,207,230,.55)); }
-.star .complete { fill: none; stroke: var(--complete); stroke-width: 14.47; stroke-linecap: butt; opacity: 0; filter: drop-shadow(0 0 6px rgba(159,227,238,.6)); }
+body.veiled .star { opacity: .25; }
+.star .mono { transition: filter 1.6s var(--ease); }
+.star.whole .mono { filter: drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 18px rgba(201,207,230,.5)); }
 body.veiled .star { opacity: .25; }
 
 /* ---------- header / footer ---------- */
@@ -117,8 +119,8 @@ body.ready .cta-bar { opacity: 1; transform: none; }
 .pill--cta:hover { background: var(--base); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9); }
 .pill--cta:hover svg { transform: translateX(3px); }
 .pill:active { transform: scale(.97); }
-.pill--share { background: rgba(57,62,80,.72); color: var(--mist); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; max-width: 0; padding: 0; overflow: hidden; }
-.pill--share:hover { background: #454b60; }
+.pill--share { background: rgba(11,12,15,.25); color: var(--mist); box-shadow: inset 0 0 0 1px rgba(227,225,224,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; max-width: 0; padding: 0; overflow: hidden; }
+.pill--share:hover { background: rgba(227,225,224,.1); box-shadow: inset 0 0 0 1px rgba(227,225,224,.95); }
 body[data-state="finale"] .pill--share { opacity: 1; pointer-events: auto; max-width: 260px; padding: 0 26px; transition-delay: 0s, 0s, 0s, 2s, 1.6s, 1.6s; }
 
 /* ---------- fallback orb (no WebGL) ---------- */
@@ -174,21 +176,19 @@ body.stacked .rt-line { font-size: clamp(26px, 7.4vw, 38px); }
 body.stacked .closing-greet { display: none; }
 body.stacked .closing { width: auto; }
 body.stacked .closing-lines { font-size: clamp(26px, 7.2vw, 38px); gap: 0; }
-body.stacked .pill { padding: 0 22px; }
-body.stacked .pill--cta { min-width: 0; }
-body.stacked .cta-bar { left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) + 4px); width: calc(100% - 2 * var(--pad)); max-width: 420px; justify-content: center; }
-body.stacked.ready .cta-bar { transform: translateX(-50%); }
-body.stacked .pill--cta { flex: 1 1 auto; height: 56px; }
-body.stacked[data-state="finale"] .pill--share { padding: 0; width: 56px; height: 56px; flex: none; }
-body.stacked .pill--share span { display: none; }
-body.stacked .pill--share svg { width: 18px; height: 18px; }
+
+/* phones: one smaller centred button; Share slides in underneath it, outlined, at the end */
+body.stacked .cta-bar { left: 0; right: 0; margin: 0 auto; width: max-content; bottom: var(--bot); flex-direction: column; gap: 0; }
+body.stacked .pill--cta { height: 50px; padding: 0 30px; min-width: 216px; font-size: 15px; }
+body.stacked .pill--share { max-width: none; min-width: 216px; height: 0; margin-top: 0; padding: 0 26px; font-size: 15px; transition: opacity .8s 1.2s, height .8s var(--ease), margin .8s var(--ease), background .3s; }
+body.stacked[data-state="finale"] .pill--share { height: 46px; margin-top: 10px; padding: 0 26px; transition-delay: 1.4s, .8s, .8s, 0s; }
 body.stacked .progress { display: none; }
 /* language + sound sit top right on phones, level with the logo; menu opens down */
 body.stacked .corner { position: fixed; z-index: 21; right: var(--pad); top: calc(var(--top) + clamp(26px, 3.8vh, 34px) / 2 - 8px); height: 16px; gap: 20px; }
 body.stacked .lang-btn .chev { transform: none; }
 body.stacked .lang.open .chev { transform: rotate(180deg); }
 body.stacked .lang-menu { top: calc(100% + 14px); bottom: auto; transform-origin: 85% 0; animation-name: langIn; background: rgba(21,30,41,.96); }
-body.stacked .replay { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--bot) + 76px); }
+body.stacked .replay { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--bot) + 120px); }
 
 @media (prefers-reduced-motion: reduce) {
   .line-open, .rt, .cl { filter: none !important; transform: none !important; }

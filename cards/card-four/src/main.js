@@ -1,6 +1,6 @@
 import "./style.css";
 import { logoSVG, monogramSVG } from "./logo.js";
-import { prepLogo, drawLogo, showLogo, closeAgain, hoverLogo } from "./logo-motion.js";
+import { prepLogo, drawLogo, hoverLogo } from "./logo-motion.js";
 import { LANGS, pickLang, saveLang, dict, fmt } from "./i18n.js";
 import { initShare, setShareData, share } from "./share.js";
 import { sound } from "./sound.js";
@@ -23,27 +23,9 @@ hoverLogo(brand);
 brand.addEventListener("click", (e) => e.preventDefault());
 if (!reduced) prepLogo(brandSVG);
 
-// the star: the CADIEUX circle, and the completion arc that closes the C into an O
+// the star: the CADIEUX circle, shown as it is (no reveal)
 const star = $(".star");
-const monoBox = $("[data-mono]", star);
-monoBox.innerHTML = monogramSVG(14.47);
-const monoSVG = $("svg", monoBox);
-// from the bottom tip, through the open side, to the top tip (ring centre 178.46, 178.48, r 171.24)
-const arc = document.createElementNS("http://www.w3.org/2000/svg", "path");
-arc.setAttribute("d", "M288.569 309.66A171.24 171.24 0 0 0 288.569 47.3075");
-arc.setAttribute("class", "complete");
-monoSVG.querySelector(".logo-mono").appendChild(arc);
-prepLogo(monoSVG);
-const arcLen = 171.24 * (100 / 180) * Math.PI;
-arc.style.strokeDasharray = `${arcLen}`; arc.style.strokeDashoffset = `${arcLen}`;
-function completeO(on) {
-  arc.getAnimations().forEach((a) => a.cancel());
-  if (!on) { arc.animate([{ strokeDashoffset: 0, opacity: 1 }, { strokeDashoffset: 0, opacity: 0 }], { duration: 900, easing: "ease", fill: "forwards" }); return; }
-  closeAgain(monoSVG, { stagger: 45 });
-  arc.animate([{ strokeDashoffset: arcLen, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }],
-    { duration: 900, delay: 380, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
-  star.classList.add("whole");
-}
+$("[data-mono]", star).innerHTML = monogramSVG(14.47);
 
 /* ------------------------------------------------------------ the film */
 let film = null;
@@ -74,7 +56,7 @@ function onSettled(i) { dots[i].classList.add("on"); dots[i].classList.remove("n
 async function onDone() {
   setState("closing");
   await (film ? film.pulse(reduced ? 1.2 : 2.8) : wait(1200));
-  completeO(true);
+  star.classList.add("whole");
   sound.finale();
   await wait(700);
   setState("finale");
@@ -84,7 +66,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function replay() {
   if (body.dataset.state !== "finale") return;
-  completeO(false);
   star.classList.remove("whole");
   dots.forEach((d) => d.classList.remove("on", "now"));
   $("[data-share]").tabIndex = -1; $("[data-replay]").tabIndex = -1;
@@ -120,6 +101,21 @@ function fallback() {
 }
 
 /* ------------------------------------------------------------ layout */
+// Phones: the tree fills the space between the tallest headline (opening or closing) and the buttons,
+// keeping room for the Share button that slides in under "Save your seat" at the end.
+let onLangChange = null;
+function mobileBounds() {
+  const w = innerWidth, h = innerHeight;
+  const stacked = w / h < 0.9 || w < 760;
+  body.classList.toggle("stacked", stacked);
+  if (!stacked) return null;
+  const textBottom = Math.max(...[".line-open", ".closing-lines"].map((s) => $(s).getBoundingClientRect().bottom));
+  const ctaTop = $(".pill--cta").getBoundingClientRect().top;
+  const shareRoom = body.dataset.state === "finale" ? 0 : 56;
+  const top = textBottom + Math.min(28, h * 0.03);
+  const bottom = ctaTop - shareRoom - 34;
+  return { top, bottom: Math.max(bottom, top + h * 0.3) };
+}
 function applyLayout(L) {
   body.classList.toggle("stacked", L.stacked);
   const s = L.star;
@@ -159,6 +155,7 @@ function applyLang(code, save = true) {
   $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", TX[el.dataset.i18nAria]));
   $$("[data-site]").forEach((a) => (a.href = siteURL()));
   if (shown >= 0) showText(shown);
+  onLangChange?.();
   $(".sound-label", soundBtn).textContent = soundBtn.getAttribute("aria-pressed") === "true" ? TX.soundOn : TX.soundOff;
   setShareData(shareData());
   const btn = $(".lang-btn");
@@ -201,15 +198,19 @@ async function boot() {
   try {
     const { Film, webglOK } = await import("./film.js");
     if (webglOK()) {
-      film = new Film($(".gl"), { photos: PHOTOS, logoSvg: monogramSVG(14.47).replace('stroke="currentColor"', 'stroke="#E3E1E0"').replace('fill="currentColor"', 'fill="#E3E1E0"').replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '), reduced });
+      film = new Film($(".gl"), { photos: PHOTOS, reduced });
       ok = true;
     }
   } catch (e) { console.warn("3D unavailable", e); }
   if (!ok) { fallback(); fallbackLayout(); addEventListener("resize", fallbackLayout); }
   else {
-    film.on("layout", applyLayout); applyLayout(film.layout);
+    film.on("layout", applyLayout);
+    const fit = () => film.setBounds(mobileBounds());
+    fit(); addEventListener("resize", () => requestAnimationFrame(fit));
+    document.fonts?.ready.then(fit);
+    onLangChange = fit;
     film.on("reveal", onReveal); film.on("hold", onHold); film.on("leave", onLeave); film.on("settled", onSettled); film.on("done", onDone);
-    film.on("drawn", () => { star.classList.add("on"); reduced ? showLogo(monoSVG) : drawLogo(monoSVG, { speed: 1.1 }); });
+    film.on("drawn", () => star.classList.add("on"));
     await Promise.race([film.ready.catch(() => {}), wait(2500)]);
   }
   await document.fonts?.ready;
@@ -221,10 +222,10 @@ async function boot() {
   if (params.get("state") === "finale") {
     if (film) { film.drawT = 1; film.U.uDraw.value = 1.02; film.orns.forEach((o) => { o.pop = 1; o.openTo = 1; o.open = 1; }); film.next = 5; film.done = true; film.auto = false; film.warmTo = 1; film.emit("drawn"); }
     dots.forEach((d) => d.classList.add("on"));
-    setTimeout(() => { completeO(true); setState("finale"); }, 1600);
+    setTimeout(() => { star.classList.add("whole"); setState("finale"); }, 1600);
     return;
   }
-  if (!ok) { star.classList.add("on"); showLogo(monoSVG); fb.start(); return; }
+  if (!ok) { star.classList.add("on"); fb.start(); return; }
   setTimeout(() => film.start(), reduced ? 200 : 700);
 }
 boot();

@@ -51,12 +51,15 @@ void main(){
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
 const strandFS = `
-uniform float uDraw, uPulse, uWarm; uniform vec3 uColor;
+uniform float uDraw, uPulse, uWarm, uTime; uniform vec3 uColor;
 varying float vU; varying float vF;
 void main(){
   if (vU > uDraw) discard;
-  float front = pow((vF + 1.0) * 0.5, 1.6);
-  vec3 c = uColor * mix(0.12, 1.0, front);
+  float front = pow((vF + 1.0) * 0.5, 1.3);
+  // pearl: white with a faint iridescent sheen that drifts along the strand
+  vec3 sheen = 0.5 + 0.5 * cos(6.2831 * (vU * 2.4 + vF * 0.4 + uTime * 0.04 + vec3(0.0, 0.33, 0.67)));
+  vec3 pearl = mix(vec3(0.98, 0.97, 0.96), vec3(0.9, 0.92, 0.98) * 0.55 + sheen * 0.45, 0.2 + 0.12 * (1.0 - front));
+  vec3 c = pearl * mix(0.3, 1.1, front);
   float head = exp(-pow((uDraw - vU) / 0.03, 2.0)) * (1.0 - step(0.999, uDraw));
   float p = exp(-pow((vU - uPulse) / 0.045, 2.0)) * mix(1.0, 0.3, smoothstep(0.7, 1.0, vU));
   c += vec3(1.0, 0.96, 0.9) * (head * 0.8 + p * 1.1) * mix(0.35, 1.0, front);
@@ -78,9 +81,9 @@ varying float vU; varying float vF; varying float vSide;
 void main(){
   float on = smoothstep(vU, vU + 0.06, uDraw);
   float front = pow((vF + 1.0) * 0.5, 1.6);
-  vec3 c = mix(vec3(0.89, 0.88, 0.88), vec3(0.72, 0.69, 0.65), vSide);
+  vec3 c = mix(vec3(0.97, 0.96, 0.95), vec3(0.86, 0.88, 0.95), vSide);
   float p = exp(-pow((vU - uPulse) / 0.05, 2.0));
-  float a = on * mix(0.035, 0.4, front) * (1.0 + p * 1.6 + uWarm * 0.25);
+  float a = on * mix(0.05, 0.42, front) * (1.0 + p * 1.6 + uWarm * 0.25);
   gl_FragColor = vec4(c, a);
 }`;
 const pointsVS = `${RAD_GLSL}
@@ -94,9 +97,10 @@ void main(){
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float on = smoothstep(aU, aU + 0.03, uDraw);
-  float tw = aKind > 0.5 ? 0.6 + 0.4 * sin(uTime * 1.3 + aTw) : 1.0;
+  float tw = aKind > 1.5 ? 0.1 + pow(0.5 + 0.5 * sin(uTime * (1.4 + fract(aTw) * 2.2) + aTw), 10.0) * 1.6
+    : (aKind > 0.5 ? 0.65 + 0.35 * sin(uTime * 1.3 + aTw) : 1.0);
   float p = exp(-pow((aU - uPulse) / 0.06, 2.0)) * mix(1.0, 0.25, smoothstep(0.7, 1.0, aU));
-  vA = on * mix(0.1, 1.0, front) * tw * (1.0 + p * 2.2 + uWarm * aKind * 0.5);
+  vA = on * mix(aKind > 1.5 ? 0.35 : 0.12, 1.0, front) * tw * (1.0 + p * 2.2 + uWarm * min(aKind, 1.0) * 0.5);
   vCol = aCol;
   gl_PointSize = aSize * (1.0 + p * 0.9) * uPx / -mv.z;
 }`;
@@ -156,15 +160,6 @@ const glowTex = () => canvasTex(128, (g, s) => {
 function loadImage(src) {
   return new Promise((res, rej) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = rej; im.src = src; });
 }
-// the closed ornament: the CADIEUX circle, drawn from the logo SVG
-async function logoTex(svgMarkup) {
-  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
-  const im = await loadImage(url);
-  return canvasTex(512, (g, s) => {
-    g.shadowColor = "rgba(227,225,224,.55)"; g.shadowBlur = 18;
-    g.drawImage(im, s * 0.12, s * 0.12, s * 0.76, s * 0.76);
-  });
-}
 // the opened ornament: the photo in a round window with a thin white ring
 async function photoTex(src) {
   const im = await loadImage(src);
@@ -198,7 +193,7 @@ export function webglOK() {
 }
 
 export class Film {
-  constructor(canvas, { photos, logoSvg, reduced = false }) {
+  constructor(canvas, { photos, reduced = false }) {
     this.canvas = canvas;
     this.reduced = reduced;
     this.listeners = {};
@@ -236,7 +231,6 @@ export class Film {
     this.slots = ornamentSlots();
     this.orns = this.slots.map((sl, i) => this.buildOrnament(sl, i));
     this.ready = Promise.all([
-      logoTex(logoSvg).then((t) => this.orns.forEach((o) => { o.logo.material.map = t; o.logo.material.needsUpdate = true; o.logo.visible = true; })),
       ...photos.map((src, i) => photoTex(src).then((t) => { const m = this.orns[i].photo.material; m.map = t; m.needsUpdate = true; this.orns[i].photo.visible = true; })),
     ]);
 
@@ -250,8 +244,8 @@ export class Film {
     this.tmp = new THREE.Vector3(); this.tmp2 = new THREE.Vector3();
     this.ray = new THREE.Raycaster();
     this.bindInput();
+    this.bounds = null;
     this.resize();
-    addEventListener("resize", () => this.resize());
     this.clock = new THREE.Timer();
     this.renderer.setAnimationLoop(() => this.frame());
   }
@@ -286,21 +280,26 @@ export class Film {
     rung.frustumCulled = false;
     this.tree.add(rung);
 
-    // glow along the strands + twinkling lights (brass and mist)
+    // pearly glow along the strands, twinkling white lights, and white glitter around the tree
     const pos = [], au = [], size = [], tw = [], kind = [], col = [];
     const P = new THREE.Vector3();
-    const mist = [0.89, 0.88, 0.88], brass = [0.73, 0.63, 0.52], soft = [0.62, 0.66, 0.8];
+    const white = [1, 0.99, 0.98], ice = [0.9, 0.93, 1.0], soft = [0.92, 0.93, 1.0];
     for (const s of [0, 1]) {
       for (let i = 0; i <= 520; i++) {
         const u = i / 520; helixPoint(u, s, P);
-        pos.push(P.x, P.y, P.z); au.push(u); size.push(0.3); tw.push(0); kind.push(0); col.push(...soft.map((c) => c * 0.11));
+        pos.push(P.x, P.y, P.z); au.push(u); size.push(0.3); tw.push(0); kind.push(0); col.push(...soft.map((c) => c * 0.13));
       }
       const L = Math.round(TURNS * 13);
       for (let i = 0; i < L; i++) {
         const u = (i + 0.5 + s * 0.5) / L * 0.985; helixPoint(u, s, P, 0.02);
-        const c = i % 3 === 0 ? brass : mist;
-        pos.push(P.x, P.y, P.z); au.push(u); size.push(i % 3 === 0 ? 0.16 : 0.11); tw.push(Math.random() * TAU); kind.push(1); col.push(...c);
+        const c = i % 3 === 0 ? ice : white;
+        pos.push(P.x, P.y, P.z); au.push(u); size.push(i % 3 === 0 ? 0.15 : 0.11); tw.push(Math.random() * TAU); kind.push(1); col.push(...c);
       }
+    }
+    for (let i = 0; i < 900; i++) {
+      const u = Math.pow(Math.random(), 0.85) * 1.02, a = Math.random() * TAU, rr = radius(Math.min(u, 1)) * (0.55 + Math.random() * 0.8) + 0.08;
+      pos.push(rr * Math.sin(a), u * H + (Math.random() - 0.5) * 0.25, rr * Math.cos(a)); au.push(Math.min(u, 1));
+      size.push(0.035 + Math.random() * 0.06); tw.push(Math.random() * 100); kind.push(2); col.push(...(Math.random() < 0.25 ? ice : white));
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -355,13 +354,13 @@ export class Film {
     };
     g.add(sphere, cap);
     const halo = sprite(this.glow, 0, R_ORN * 5, THREE.AdditiveBlending); halo.material.color.set(0xd7dbea);
-    const logo = sprite(null, 1, R_ORN * 1.5);
     const photo = sprite(null, 0, R_ORN * 1.72);
     this.scene.add(g);
-    return { i, g, sphere, mat, cap, halo, logo, photo, local, world: new THREE.Vector3(), open: 0, openTo: 0, pop: 0, fly: null, scale: 1 };
+    return { i, g, sphere, mat, cap, halo, photo, local, world: new THREE.Vector3(), open: 1, openTo: 1, pop: 0, fly: null, scale: 1 };
   }
 
   /* ------------------------------------------------------------ layout */
+  setBounds(b) { this.bounds = b; this.resize(); }
   resize() {
     const w = innerWidth, h = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, w < 760 ? 1.75 : 2);
@@ -370,8 +369,9 @@ export class Film {
     const stacked = w / h < 0.9 || w < 760;
     const span = H + 1.15, mid = (H + 0.85 - 0.3) / 2;
     const t = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    const B = this.bounds;
     const L = stacked
-      ? { cx: 0.5, cy: 0.6, frac: 0.5, fracW: 0.9 }
+      ? (B ? { cx: 0.5, cy: (B.top + B.bottom) / 2 / h, frac: (B.bottom - B.top) / h, fracW: 0.9 } : { cx: 0.5, cy: 0.56, frac: 0.52, fracW: 0.9 })
       : { cx: w / h > 1.5 ? 0.665 : 0.7, cy: 0.5, frac: 0.8, fracW: 0.5 };
     let dist = span / (2 * t * L.frac);
     dist = Math.max(dist, (2 * (RB + 0.5)) / (2 * t * (w / h) * L.fracW));
@@ -385,8 +385,9 @@ export class Film {
     this.U.uPx.value = (h * dpr) / (2 * t);
     this.dist = dist;
     // where an ornament comes forward to, in CSS px
-    const d = stacked ? Math.min(w * 0.62, h * 0.33) : Math.min(h * 0.46, w * 0.3);
-    const target = stacked ? { x: w * 0.5, y: h * 0.4, d } : { x: w * L.cx, y: h * 0.48, d };
+    const top = B ? B.top : h * 0.3, avail = B ? B.bottom - B.top : h * 0.52;
+    const d = stacked ? Math.min(w * 0.62, avail * 0.56) : Math.min(h * 0.46, w * 0.3);
+    const target = stacked ? { x: w * 0.5, y: top + avail * 0.34, d } : { x: w * L.cx, y: h * 0.48, d };
     // the star on screen
     const sp = this.starPos.clone().project(cam), sp2 = this.starPos.clone().add(new THREE.Vector3(0.36, 0, 0)).project(cam);
     const star = { x: (sp.x + 1) / 2 * w, y: (1 - sp.y) / 2 * h, size: Math.abs(sp2.x - sp.x) / 2 * w * 2 };
@@ -456,7 +457,6 @@ export class Film {
     this.emit("reveal", i);
   }
   replay() {
-    this.orns.forEach((o) => { o.openTo = 0; });
     this.next = 0; this.done = false; this.auto = true; this.readyAt = this.time + 1.2;
     this.warmTo = 0;
   }
@@ -514,7 +514,7 @@ export class Film {
       if (k >= 1) { this.pulseAnim = null; U.uPulse.value = -1; p.res(); }
     }
     U.uWarm.value += ((this.warmTo || 0) - U.uWarm.value) * Math.min(1, dt * 0.9);
-    const starOn = this.drawT >= 1 ? 0.18 + U.uWarm.value * 0.4 : 0;
+    const starOn = this.drawT >= 1 ? 0.1 + U.uWarm.value * 0.2 : 0;
     this.starHalo.material.opacity += (starOn - this.starHalo.material.opacity) * Math.min(1, dt * 2);
 
     // ornaments
@@ -560,10 +560,8 @@ export class Film {
       if (!(a && a.o === o)) o.open += ((o.openTo) - o.open) * Math.min(1, dt * 3);
       // sprites sit on the face of the sphere that looks at the camera
       const dir = this.tmp2.subVectors(cam, pos).normalize().multiplyScalar(R_ORN * 1.02);
-      o.logo.position.copy(dir); o.photo.position.copy(dir); o.halo.position.copy(dir).multiplyScalar(-0.2);
+      o.photo.position.copy(dir); o.halo.position.copy(dir).multiplyScalar(-0.2);
       const op = o.open;
-      o.logo.material.opacity = 1 - smooth(0, 0.6, op);
-      o.logo.scale.setScalar(R_ORN * 1.5 * (1 + op * 0.25));
       o.photo.material.opacity = smooth(0.1, 0.75, op);
       o.photo.scale.setScalar(R_ORN * 1.72 * (0.55 + 0.45 * easeOut(clamp01(op))));
       const isActive = a && a.o === o;
