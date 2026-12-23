@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { t, LANG } from './i18n';
 
 const ENDPOINT = (import.meta.env.VITE_WAITLIST_ENDPOINT as string | undefined) || '/api/subscribe';
-export const CONSENT_VERSION = 'teaser-2026-12-21-draft';
+export const CONSENT_VERSION = 'teaser-2026-12-23-draft';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const DONE = `<div class="done-wrap">
