@@ -626,3 +626,4 @@ html:not([lang='en']) .pillars li { letter-spacing: 0.14em; font-size: 14px; }
   /* Legal pages on phones: back link only; the switch lives on the homepage header. */
   .legal-page .hdr-left .lang { display: none; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
