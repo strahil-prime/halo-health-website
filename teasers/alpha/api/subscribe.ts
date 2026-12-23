@@ -16,7 +16,9 @@ function brevo(path: string, key: string, init: RequestInit) {
   return fetch(BREVO + path, { ...init, headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' } });
 }
 
-// Brevo rejects contacts that carry attributes the account doesn't have yet: create them once.
+// Brevo silently drops attributes the account doesn't have yet, so make sure they exist once per
+// cold start (creating one that already exists just returns 400, which we ignore).
+let ready: Promise<unknown> | null = null;
 async function ensureAttributes(key: string) {
   await Promise.all(Object.entries(ATTRS).map(([name, type]) =>
     brevo(`/contacts/attributes/normal/${name}`, key, { method: 'POST', body: JSON.stringify({ type }) }).catch(() => null)));
@@ -47,11 +49,12 @@ export async function POST(request: Request): Promise<Response> {
     attributes: { LANGUAGE: lang.toUpperCase(), SIGNUP_DATE: new Date().toISOString().slice(0, 10), SIGNUP_SOURCE: source, CONSENT_VERSION: version },
   });
 
-  let res = await brevo('/contacts', key, { method: 'POST', body: contact });
+  ready ??= ensureAttributes(key);
+  await ready;
+  const res = await brevo('/contacts', key, { method: 'POST', body: contact });
   if (res.status === 400) {
-    const err = await res.text();
-    if (/attribute/i.test(err)) { await ensureAttributes(key); res = await brevo('/contacts', key, { method: 'POST', body: contact }); }
-    else { console.error('brevo 400', err.slice(0, 300)); return json(400, { ok: false, error: 'rejected' }); }
+    console.error('brevo 400', (await res.text()).slice(0, 300));
+    return json(400, { ok: false, error: 'rejected' });
   }
   if (res.ok || res.status === 204) return json(200, { ok: true });
   console.error('brevo', res.status, (await res.text()).slice(0, 300));
